@@ -1,0 +1,305 @@
+# Scanner SQLi Java com interpretação por IA
+
+Scanner estático **próprio**, escrito em Python, que sinaliza possíveis casos de **SQL Injection (CWE 89)** em código Java. Ele gera um relatório técnico estruturado, e uma IA lê esse relatório para explicar os achados em linguagem acessível.
+
+Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
+
+> **Estado em 20/10/2026:** fase de planejamento e fundação. Nenhum parser, regra, teste ou integração com IA foi implementado ainda. As seções "Como executar" e "Stack" descrevem o que está **planejado**, não o que já funciona.
+
+---
+
+## Sumário
+
+- [Visão geral da arquitetura](#visão-geral-da-arquitetura)
+- [O que são "os logs" neste projeto](#o-que-são-os-logs-neste-projeto)
+- [O que o projeto não é](#o-que-o-projeto-não-é)
+- [Stack](#stack)
+- [Estrutura planejada](#estrutura-planejada)
+- [Primeira regra: SQLI001 (rascunho)](#primeira-regra-sqli001-rascunho)
+- [Formato do relatório técnico](#formato-do-relatório-técnico)
+- [Escopo e limites](#escopo-e-limites)
+- [Avaliação](#avaliação)
+- [Como executar (planejado)](#como-executar-planejado)
+- [Visão futura](#visão-futura)
+- [Plano e marcos](#plano-e-marcos)
+- [Princípios do projeto](#princípios-do-projeto)
+- [Referências](#referências)
+
+---
+
+## Visão geral da arquitetura
+
+```
+ Código Java          Scanner próprio            Relatório técnico           Camada de IA            Interface
+ (não executado) ──▶  parser + fluxo + regras ──▶ JSON/CSV de achados   ──▶  explica os achados ──▶  relatório + explicação
+                      (sem IA)                    ("os logs")                (não detecta nada)      lado a lado, exportável
+```
+
+| Componente | Responsabilidade |
+|---|---|
+| **Parser** | Ler o código Java e obter a árvore sintática (AST), com linhas e erros de sintaxe. Usa uma biblioteca auxiliar. |
+| **Fluxo de dados** | Acompanhar, dentro de um método, de onde vem o valor de cada variável. |
+| **Regras** | Decidir se há possível SQL Injection. Lógica escrita neste projeto. |
+| **Relatório técnico** | Registrar achados, evidências, versões e cobertura. Funciona sem IA. |
+| **Interpretador de IA** | Explicar achados já existentes. Não cria, remove nem altera achados. |
+| **Interface** | Mostrar o relatório original e a explicação separadamente; exportar. |
+
+**A IA não é o motor de detecção.** Ferramentas como Semgrep, SonarQube e ModSecurity servem apenas como inspiração de design (formato de relatório, organização por CWE, apresentação de evidências). Elas não são instaladas nem chamadas pelo projeto.
+
+## O que são "os logs" neste projeto
+
+"Os logs" que a IA interpreta são **o relatório de achados gerado pelo próprio scanner**: IDs de achado, versão das regras, arquivo, linhas, trecho de evidência e cobertura da análise.
+
+- **Não** são logs operacionais (erros, stack traces, andamento). Esses ficam em arquivo separado, só para depurar o scanner.
+- **Não** são logs de acesso ou tráfego de uma aplicação.
+
+## O que o projeto não é
+
+- Não é WAF, IDS/IPS nem detector de ataques em tempo real.
+- Não analisa requisições HTTP nem datasets de tráfego.
+- Não corrige código automaticamente.
+- Não pretende substituir ferramentas profissionais de análise estática.
+
+## Stack
+
+| Camada | Tecnologia | Status |
+|---|---|---|
+| Linguagem | Python 3 | Planejado |
+| Parsing de Java | Biblioteca a escolher no piloto do M1 (candidatos a testar: `javalang`, `tree-sitter` com gramática Java) | **Pendente** |
+| Esquemas e validação | Pydantic | Planejado |
+| Interface | Streamlit (local) | Planejado |
+| Formatos de saída | JSON (relatório), CSV (avaliação) | Planejado |
+| IA para interpretação | Gemini via API (candidato; modelo, limites e custos não testados) | **Pendente** |
+| Testes | pytest | Planejado |
+| Versionamento | Git | Planejado |
+| Dados de avaliação | OWASP Benchmark Java, commit fixado, filtro CWE 89 | Planejado |
+
+O parser fornece apenas a estrutura do código. Fontes, destinos, propagação e critérios de SQL Injection são implementados neste projeto.
+
+## Estrutura planejada
+
+```
+scanner-sqli-java/
+├── README.md
+├── requirements.txt           # dependências com versões fixadas
+├── .gitignore                 # inclui .venv/, .env, resultados/brutos
+├── .env.example               # modelo de variáveis (sem segredos)
+├── app.py                     # interface Streamlit
+├── src/
+│   ├── parser_java.py         # adapta a biblioteca de parsing; preserva linhas e erros
+│   ├── fluxo.py               # estado das variáveis: externa, conhecida, desconhecida
+│   ├── regras/
+│   │   ├── base.py            # interface Regra + registro REGRAS (regras plugáveis)
+│   │   └── sqli.py            # regra SQLI001: fontes, destinos, critérios
+│   ├── scanner.py             # coordena arquivos e regras; roda sem IA
+│   ├── schemas.py             # modelos Pydantic do relatório e da explicação
+│   ├── relatorio.py           # exportação JSON/CSV
+│   ├── interpretador_ia.py    # envia relatório à API; valida IDs da resposta
+│   └── avaliador.py           # TP/FP/TN/FN, métricas e cobertura
+├── tests/                     # testes automatizados (pytest)
+├── exemplos_dev/              # exemplos Java próprios, rotulados à mão
+├── dados/
+│   └── benchmark/             # cópia do OWASP Benchmark (commit fixado), fora do desenvolvimento
+├── resultados/                # relatórios gerados, métricas, revisões da IA
+└── docs/
+    ├── contrato_SQLI001.md    # contrato da primeira regra
+    ├── decisoes.md            # decisões e justificativas (base do artigo do TCC 2)
+    └── progresso.md           # registro de progresso por sessão
+```
+
+`exemplos_dev/` (desenvolvimento) e `dados/benchmark/` (avaliação) ficam separados para que a avaliação não seja contaminada pelos ajustes das regras.
+
+## Primeira regra: SQLI001 (rascunho)
+
+> Sinalizar **possível** SQL Injection quando, dentro de um único método, um valor vindo de uma **fonte externa reconhecida** alcança, por atribuição, cópia ou concatenação, a **string de consulta** passada a um **destino SQL reconhecido**.
+
+| Elemento | Comportamento inicial |
+|---|---|
+| Fontes | `request.getParameter(...)`, `request.getHeader(...)`, `request.getCookies()` (lista a confirmar contra o Benchmark) |
+| Destinos | `Statement.execute`, `executeQuery`, `executeUpdate`; `Connection.prepareStatement(sql)` quando `sql` já está contaminada |
+| Propagação | Atribuição simples, cópia de variável, concatenação com `+` |
+| Redefinição | Variável que recebe um novo valor perde a marca anterior |
+| Não sinaliza | Consulta constante; valor passado por `setString(...)` e similares |
+| Análise parcial | Chamada desconhecida, `if`, laço, fluxo vindo de outro método |
+
+Exemplo contrastante:
+
+```java
+// Esperado: achado SQLI001
+String id = request.getParameter("id");
+String sql = "SELECT * FROM users WHERE id = '" + id + "'";
+stmt.executeQuery(sql);
+
+// Esperado: sem achado
+String id = request.getParameter("id");
+PreparedStatement ps = conn.prepareStatement("SELECT * FROM users WHERE id = ?");
+ps.setString(1, id);
+```
+
+O contrato completo ficará em `docs/contrato_SQLI001.md`.
+
+## Formato do relatório técnico
+
+Exemplo **ilustrativo** (não é resultado de execução):
+
+```json
+{
+  "execucao_id": "2026-11-05T14:00:00-03:00_ab12",
+  "versao_scanner": "0.1.0",
+  "versao_regras": "SQLI001@0.1.0",
+  "arquivo": "exemplos_dev/01_vulneravel.java",
+  "hash_arquivo": "sha256:...",
+  "estado": "concluido",
+  "achados": [
+    {
+      "id": "F-0001",
+      "regra": "SQLI001",
+      "cwe": 89,
+      "linhas": [3, 4, 5],
+      "fonte": "request.getParameter(\"id\") (linha 3)",
+      "destino": "stmt.executeQuery(sql) (linha 5)",
+      "percurso": ["id <- fonte", "sql <- concatenação com id"],
+      "evidencia": "stmt.executeQuery(sql);",
+      "motivo": "Valor externo concatenado na consulta que chega a executeQuery."
+    }
+  ],
+  "limitacoes": []
+}
+```
+
+Estados possíveis: `concluido`, `parcial`, `erro_parsing`, `nao_suportado`. **Um relatório sem achados e com estado `parcial` não significa código seguro.**
+
+## Escopo e limites
+
+**Dentro do escopo**
+
+- SQL Injection (CWE 89) em um subconjunto documentado de Java.
+- Fluxo linear dentro de um único método.
+- Registro explícito de construções não suportadas e análise parcial.
+- Interpretação por IA do relatório, preservando o original.
+
+**Fora do escopo (TCC 1)**
+
+- XSS (CWE 79), proposto como trabalho futuro do TCC 2, ainda a confirmar com o orientador.
+- Fluxos entre métodos ou arquivos, laços e desvios arbitrários.
+- Hotspots, complexidade, duplicação, esforço de correção.
+- Correção automática, treinamento de modelo próprio.
+- Comparação formal com outros scanners.
+- Qualquer análise de logs de acesso, tráfego ou ataque.
+
+O código analisado **nunca é executado**.
+
+## Avaliação
+
+Scanner e IA são avaliados **separadamente**.
+
+**Scanner**, com o OWASP Benchmark Java (commit fixado, CWE 89):
+
+- Piloto com cerca de 20 casos; a amostra final é definida depois de medir a cobertura.
+- TP, FP, TN, FN, precisão, recall, F1 e taxa de falsos positivos, só nos casos com análise concluída.
+- Cobertura sobre todos os casos planejados; parciais e falhas aparecem à parte, nunca contados como negativos.
+- O gabarito é usado apenas pelo avaliador, nunca pelas regras.
+
+**IA**, por revisão humana de cerca de 20 relatórios selecionados previamente:
+
+- Critérios: fidelidade, correção técnica, informações inventadas e clareza (atende / parcialmente / não atende, com justificativa).
+- Prompt, modelo, entrada, saída bruta, tempo e consumo registrados.
+- Métricas de detecção pertencem ao scanner, nunca à IA.
+
+## Como executar (planejado)
+
+Ambiente inicial no Windows (em macOS ou Linux, use `python3` e `.venv/bin/python`):
+
+```bash
+py -m venv .venv
+.venv\Scripts\python.exe -m pip install --upgrade pip
+.venv\Scripts\python.exe -m pip install pydantic streamlit pytest
+```
+
+A biblioteca de parsing será instalada após o piloto de seleção, e o SDK da IA só na etapa de interpretação.
+
+Uso previsto (comandos ainda não implementados):
+
+```bash
+# Só o scanner, sem IA
+.venv\Scripts\python.exe -m src.scanner exemplos_dev/ --saida resultados/
+
+# Interface completa
+.venv\Scripts\streamlit.exe run app.py
+```
+
+A chave de API ficará em `.env` (fora do Git). Sem chave, o scanner e o relatório técnico continuam funcionando.
+
+## Visão futura
+
+A interface deve permitir escolher o **tipo de revisão**:
+
+- **Revisão dedicada:** o usuário escolhe uma ou mais vulnerabilidades (por exemplo, SQL Injection).
+- **Revisão geral:** executa todas as regras registradas.
+
+Para isso, o motor de fluxo de dados (`fluxo.py`) é genérico, e cada vulnerabilidade é uma **regra plugável** registrada em `src/regras/`. Uma nova vulnerabilidade (XSS, por exemplo) entra como uma regra nova, com suas fontes, destinos e proteções, sem reescrever o scanner.
+
+```python
+# src/regras/base.py  (esboço, ainda não implementado)
+class Regra:
+    id: str          # "SQLI001"
+    cwe: int         # 89
+    nome: str        # "SQL Injection"
+    def analisar(self, metodo, fluxo) -> list[Achado]: ...
+
+REGRAS = {"SQLI001": RegraSQLi()}   # novas regras entram aqui
+
+def escanear(arquivo, regras_escolhidas=None):
+    regras = regras_escolhidas or REGRAS.keys()   # None = revisão geral
+    ...
+```
+
+**O que entra no TCC 1**
+
+- Estrutura de regras plugáveis desde o M2, com apenas SQLI001 registrada.
+- Seletor de revisão na interface, com só SQL Injection habilitado. A revisão geral informa quais regras estão disponíveis, por exemplo: *"Revisão geral: regras disponíveis SQLI001 (CWE 89)"*.
+- O relatório registra quais regras foram executadas, porque "nenhum achado" só vale para o que foi verificado.
+- Entradas aceitas: código Java e, opcionalmente, um relatório JSON já gerado pelo scanner, para ser reinterpretado pela IA sem reescanear.
+
+**Trabalho futuro (TCC 2 ou depois)**
+
+- XSS (CWE 79) e outras CWEs como novas regras. XSS exige tratar o contexto de saída (HTML, atributo, JavaScript), não só fontes e destinos.
+- Análise de logs de acesso ou tráfego de aplicações. É um problema diferente (detecção de ataques em tempo de execução), com técnicas, dados e avaliação próprios, e só entraria como objetivo separado.
+
+## Plano e marcos
+
+O plano detalhado está no documento **"Plano de Marcos do TCC 1"**. Resumo:
+
+| Marco | Período (2026) | Entrega | Horas |
+|---|---|---|---|
+| M1 | 20 a 26/10 | Fundação: estudo, repositório, contrato SQLI001, exemplos, escolha do parser | ~16 |
+| M2 | 27/10 a 02/11 | Interface `Regra` plugável, primeira regra e propagação linear, com testes | ~20 |
+| M3 | 03 a 09/11 | Scanner em lote sem IA, avaliador e piloto no Benchmark | ~20 |
+| M4 | 10 a 16/11 | Interpretação dos relatórios por IA | ~14 |
+| M5 | 17 a 23/11 | Interface e avaliações (scanner e IA) | ~16 |
+| M6 | 24 a 30/11 | Análise de erros e documentação | ~10 |
+| M7 | 01 a 07/12 | Instalação limpa e ensaio da apresentação | ~8 |
+| M8 | 08 a 14/12 | Correções finais e pacote de entrega | ~8 |
+| — | 15/12 | **Entrega do TCC 1** | — |
+
+Total aproximado: 112 h. Se faltar tempo, reduzem-se as construções Java suportadas; a detecção própria nunca é substituída por detecção via IA.
+
+## Princípios do projeto
+
+1. **O scanner funciona sem IA.** Falha da API não impede o relatório técnico.
+2. **A IA explica, não detecta.** Explicações ficam vinculadas a IDs existentes; IDs inventados são rejeitados.
+3. **Incerteza é declarada.** Análise parcial nunca vira "seguro".
+4. **Evidência antes de conclusão.** Cada achado liga fonte, percurso e destino com linhas do arquivo.
+5. **Desenvolvimento e avaliação separados.** As regras não consultam rótulos nem IDs do Benchmark.
+6. **Tudo versionado.** Parser, regras, scanner, dados, prompt e configuração ficam registrados.
+7. **Nada é marcado como concluído sem evidência.** Teste executado, arquivo no repositório ou confirmação explícita.
+
+## Referências
+
+- [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+- [OWASP Benchmark Java](https://github.com/OWASP-Benchmark/BenchmarkJava)
+- [Streamlit: instalação](https://docs.streamlit.io/get-started/installation)
+- [Gemini API: documentação](https://ai.google.dev/gemini-api/docs)
+- [CWE-89: SQL Injection](https://cwe.mitre.org/data/definitions/89.html)
+
+Versões e links devem ser reconferidos na documentação oficial no momento da implementação.
