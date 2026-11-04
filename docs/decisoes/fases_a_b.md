@@ -90,3 +90,29 @@ Não avaliados na final: 25 (14 vulneráveis, 11 seguros), todos `parcial` pela 
 
 ### Limitações
 As do contrato. Observação: precisão e recall 1,00 valem só para os 75% avaliados; os 25% parciais podem esconder erros.
+
+## COOKIE001 (CWE 614, categoria securecookie)
+
+**Data: 03/11/2026.** Contrato: `docs/contrato_COOKIE001.md`. Código: `src/regras/cookie.py`. Exemplos: `exemplos_dev/cookie001/` (8). Testes: `tests/test_cookie.py` (12).
+
+### Decisões
+- **Viável, sem cortar**: a regra de ausência foi feita rastreando o objeto `Cookie` **por variável local** (estado: Secure ligado/desligado/não definido/indeterminado), em ordem linear. Isso dependeu da extensão do parser que converte `new Cookie(...)` em chamada, e das chamadas dentro de construções (`Instrucao.chamadas`). `fluxo.py` não foi alterado: a regra percorre `metodo.instrucoes` ela mesma.
+- Achado em `X.addCookie(c)` quando `c` não teve `setSecure(true)` antes, ou teve `setSecure(false)`, ou é `new Cookie(...)` inline.
+- Indeterminado (limitação, nunca "seguro"): `setSecure` dentro de if/for/catch; cookie passado a outro método, copiado, reatribuído ou escrito em construção opaca; cookie vindo de parâmetro/campo/`getCookies`; `setSecure(true)` **depois** de `addCookie` (o momento em que o contêiner monta o cabeçalho não é garantido pela API). Nesse último caso o achado já emitido é retirado e substituído por limitação.
+- Fora do escopo: `Set-Cookie` via `setHeader/addHeader`; imposição de Secure por `web.xml`/servidor (possível FP).
+- Erro encontrado e corrigido durante os testes (antes de qualquer piloto): `setSecure` após `addCookie` gerava achado em vez de limitação, contra o contrato; corrigido com retirada do achado.
+
+### Tentativas
+Uma versão (com a correção acima, anterior ao piloto). Regra **não ajustada** após o piloto.
+
+### Resultados (Benchmark, CWE 614: 67 casos, 36 vulneráveis, 31 seguros)
+O pool seguro é pequeno (31): piloto usou 10 por classe e a avaliação final **20 por classe** (n reduzido de 50, o máximo disjunto era 21 seguros).
+| Execução | n por classe | TP | FP | TN | FN | Avaliados/planejados | Cobertura | Precisão | Recall |
+|---|---|---|---|---|---|---|---|---|---|
+| piloto (semente 42) | 10 | 10 | 0 | 10 | 0 | 20/20 | 100% | 1,00 | 1,00 |
+| **avaliação final** (semente 2026, disjunta) | 20 | 20 | 0 | 20 | 0 | 40/40 | **100%** | 1,00 | 1,00 |
+
+Zero limitações nas duas amostras. Resultado perfeito em 60 dos 67 casos (89%); amostra pequena e Benchmark sintético, não generalizável. Os 7 casos restantes não foram avaliados.
+
+### Limitações
+As do contrato. Em código real, a configuração do servidor pode forçar Secure (FP) e cookies configurados por métodos auxiliares geram `parcial`.

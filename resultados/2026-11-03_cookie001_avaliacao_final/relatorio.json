@@ -1,0 +1,823 @@
+{
+  "execucao_id": "20261103T235312",
+  "iniciado_em": "2026-11-03T23:53:12-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "COOKIE001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe614",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest00087.java",
+      "hash_arquivo": "sha256:2196f7f3fa9b99552ef19bbc3dae65371f34dda8479cc8db833b708751906b1f",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0001",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            90,
+            96
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 90)",
+          "destino": "response.addCookie(cookie) (linha 96)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 90)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest00170.java",
+      "hash_arquivo": "sha256:e79660ecc3728825fea44a714b19cf4a96a07ee4224a4c5bc6c49e6ec05b3d12",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0002",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            89,
+            95
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 89)",
+          "destino": "response.addCookie(cookie) (linha 95)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 89)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest00242.java",
+      "hash_arquivo": "sha256:160a36f84c828e36bcc65b694df0d969845a822cb4b6591f70365d6dab82ff37",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest00403.java",
+      "hash_arquivo": "sha256:1996d25a9d81ba2f1a673cea00a8ddf75057ae406e28279d06fbe1b9f6877010",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0003",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            68,
+            74
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 68)",
+          "destino": "response.addCookie(cookie) (linha 74)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 68)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest00404.java",
+      "hash_arquivo": "sha256:6755598b99299d1179ca65d0950bcd2a14ddf316d9effe864621c3aa3fac8d8e",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest00405.java",
+      "hash_arquivo": "sha256:76974c850beb569c7ffd25c6e8ac7358840f6c67c346153fa9acbeecc8f493d6",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest00565.java",
+      "hash_arquivo": "sha256:6b63205837a37bee8d74dd0b4213cdc9e712be808a078133c187269c3d526cbb",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0004",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            77,
+            83
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 77)",
+          "destino": "response.addCookie(cookie) (linha 83)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 77)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest00820.java",
+      "hash_arquivo": "sha256:146c6f44e00d1348a13f15c9eb859eb7ac04d57e92d1818c784789c561faa7a3",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0005",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            87,
+            93
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 87)",
+          "destino": "response.addCookie(cookie) (linha 93)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 87)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest00903.java",
+      "hash_arquivo": "sha256:f41e30c4802ec58c87f55936a48948f3a2432bff5a2a96178e5036a18d9b3d6d",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0006",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            83,
+            89
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 83)",
+          "destino": "response.addCookie(cookie) (linha 89)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 83)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01134.java",
+      "hash_arquivo": "sha256:badedaf6f6253edf68859587bf629435ab27534f968f63b9249e11becdeea15c",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0007",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            78,
+            84
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 78)",
+          "destino": "response.addCookie(cookie) (linha 84)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 78)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01186.java",
+      "hash_arquivo": "sha256:4d1e46c4bff8e449211572fe1d7e1f6734c1df0c3c29631dee27dd8bbdc454f7",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0008",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            70,
+            76
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 70)",
+          "destino": "response.addCookie(cookie) (linha 76)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 70)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01280.java",
+      "hash_arquivo": "sha256:65d54c3f6cb16c4ae247cf716e66d0a809f682efe9d29f4a678d53b0eece95b8",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0009",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            63,
+            69
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 63)",
+          "destino": "response.addCookie(cookie) (linha 69)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 63)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01282.java",
+      "hash_arquivo": "sha256:e7ad3eae53da7fcbd345c84772abc62c72eafa98211f290105c24997f6f0140e",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0010",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            63,
+            69
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 63)",
+          "destino": "response.addCookie(cookie) (linha 69)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 63)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01359.java",
+      "hash_arquivo": "sha256:776df47b10ea31a8995ec11e2431aa689767e1ad67a89a196f65e32b71c5ead3",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01436.java",
+      "hash_arquivo": "sha256:e74cb89755fc1344b95a52fee8f29a26c90c35c894a0f4009689dbaf3869e43f",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01521.java",
+      "hash_arquivo": "sha256:a82a911b91da233917182d3098fdd3e2c7eafb0fac34d8ad1e69aeb037182920",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0011",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            65,
+            71
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 65)",
+          "destino": "response.addCookie(cookie) (linha 71)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 65)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01522.java",
+      "hash_arquivo": "sha256:4d01d1710b3460d3afc713c521f7269944d90893bfb903b3560ea3189dc8a899",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01523.java",
+      "hash_arquivo": "sha256:f007e805e2ef88ecbc27454f051fc1cd84672c05138661e1f2f85727ca730240",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01604.java",
+      "hash_arquivo": "sha256:d21612d9f217945ccfd93efa0145461e4efa2ffe2fdf90671e4555e6db6aff75",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01605.java",
+      "hash_arquivo": "sha256:b3679d0d7dba28ac52803527f89f376a555f2e9e30bc8dea12879935a8bd10d1",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01682.java",
+      "hash_arquivo": "sha256:0e0474f54ce8147ce6ea2aa4141378715bf68ca30b025c472b7f49e97a5afc6f",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0012",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            87,
+            93
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 87)",
+          "destino": "response.addCookie(cookie) (linha 93)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 87)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01683.java",
+      "hash_arquivo": "sha256:ae286ebec338daa37371f8c8be390ec041eeb8e3587d9476ab624e9fa3963b4b",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0013",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            87,
+            93
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 87)",
+          "destino": "response.addCookie(cookie) (linha 93)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 87)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01684.java",
+      "hash_arquivo": "sha256:f9fe56c68fcb0c5131a36383b4b227c787e12f465272199d0b74508a3b1cd830",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01789.java",
+      "hash_arquivo": "sha256:a19361173235368703c55c26c33513f40b8fe600e7472e559cebb6ea02d6133b",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0014",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            64,
+            70
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 64)",
+          "destino": "response.addCookie(cookie) (linha 70)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 64)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01861.java",
+      "hash_arquivo": "sha256:2655e3c9e9ba3cbab206b649239bec13bd3abb6d31b6b934ad050c16ee0795ab",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0015",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            83,
+            89
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 83)",
+          "destino": "response.addCookie(cookie) (linha 89)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 83)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest01935.java",
+      "hash_arquivo": "sha256:df0dfee15bf706236aae7d184a0cbd75ada79f0ef63da3185a6ac3ddd1dd4b87",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02006.java",
+      "hash_arquivo": "sha256:0d338113bac8530b485969b5ca858fdf4fc31addfe3a8372d32d2e7232eaa833",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02064.java",
+      "hash_arquivo": "sha256:6afdd6baf7f161f853c0f0aeb8cdb04118f92aac69f5cef820fb706400a059be",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02065.java",
+      "hash_arquivo": "sha256:bf1315c2dd87bb74c602b3c3b0210a1e823a1e786324c1a56d7e5bb267f9bb6d",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02066.java",
+      "hash_arquivo": "sha256:527a5f98a7ddd7c087ed74b34f70ebea9768af9a2645e7442070dee4809a3af2",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02142.java",
+      "hash_arquivo": "sha256:29dfc475989ecc7ae5d08c1de374ba58b3ba91fa0fa1558cdd8650e2e79b3bc0",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0016",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            63,
+            69
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 63)",
+          "destino": "response.addCookie(cookie) (linha 69)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 63)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02143.java",
+      "hash_arquivo": "sha256:7cd2a041fdbca716a27b5adeada871ef6c7399867be8468ac3e3327534dd8fd4",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02144.java",
+      "hash_arquivo": "sha256:5865bc6b0c75f449e6c7853a365a50ac0091748a5b87cdb72084e78b734dedff",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02247.java",
+      "hash_arquivo": "sha256:730816f68b3062433a6a7cfadc83edd1f8693a068f81f1d4c0bd5243f950d9ac",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02248.java",
+      "hash_arquivo": "sha256:fe81ed38238d618a27436e32b65c9c5928a1368a3eea0e973d5de5cd149b7f22",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02339.java",
+      "hash_arquivo": "sha256:f1061ffcb50561ad84b1d2785c4cd270eeb7bfc8945a419a629c2c4017287516",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0017",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            77,
+            83
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 77)",
+          "destino": "response.addCookie(cookie) (linha 83)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 77)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02507.java",
+      "hash_arquivo": "sha256:b42f80952b3ed4d4fe0cb1595227379f75b1333c0c34f9e51986922ef4622742",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0018",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            65,
+            71
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 65)",
+          "destino": "response.addCookie(cookie) (linha 71)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 65)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02607.java",
+      "hash_arquivo": "sha256:44f6372f0e9cb6c1e924b730fa1fb0911ea6c83fae222bf575571d2e4d826f18",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02709.java",
+      "hash_arquivo": "sha256:ece2de07eecae59a1676907c834e5479479376e8885d135d881271610f14f7dc",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0019",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            64,
+            70
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 64)",
+          "destino": "response.addCookie(cookie) (linha 70)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 64)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe614/BenchmarkTest02710.java",
+      "hash_arquivo": "sha256:f30e31957b18d18cec7de465260bdb7e786f0e96b2f7dc50beab07223fd2f96b",
+      "estado": "concluido",
+      "regras_executadas": [
+        "COOKIE001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0020",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "doPost",
+          "linhas": [
+            64,
+            70
+          ],
+          "fonte": "new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 64)",
+          "destino": "response.addCookie(cookie) (linha 70)",
+          "percurso": [
+            "cookie <- new javax.servlet.http.Cookie(\"SomeCookie\", str) (linha 64)"
+          ],
+          "evidencia": "response.addCookie(cookie)",
+          "motivo": "Cookie 'cookie' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 40,
+    "concluido": 40,
+    "parcial": 0,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}
