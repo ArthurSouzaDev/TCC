@@ -82,3 +82,9 @@
 - **Informações relatadas ainda não verificadas:** o agente afirma não ter lido `.java` do Benchmark (não verificável por mim); aprovação do orientador.
 - **Pendências ou bloqueios:** cobertura 0% em XSS; agente das Fases A e B ainda em andamento.
 - **Próxima tarefa:** integrar a entrega das Fases A e B.
+
+## 2026-11-03 (issues e GitHub)
+
+- **Autorização do usuário:** commits, pushes, merges e issues conforme as demandas terminam.
+- **Feito:** branch `ArthurSouzaDev/staghorn` publicada; busca da chave de API no histórico não encontrou nada (o `.env` nunca foi versionado). Issues criadas em `ArthurSouzaDev/TCC`: #1 a #10 (trabalho concluído, fechadas), #11 a #18 (pendentes/em andamento, abertas: aprovação do orientador, cobertura baixa, Fase A, Fase B, revisão humana da IA, cronometrar demo, modelo de IA final, rótulos do `analise_erros.py`).
+- **Convenção daqui em diante:** cada demanda concluída ganha issue (fechada com evidência), commit, push e PR/merge para `main`.
