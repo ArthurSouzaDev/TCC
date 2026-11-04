@@ -147,3 +147,23 @@ Sem isso, regras de fluxo medidas neste Benchmark têm cobertura próxima de zer
 
 ### Limitações
 As do contrato. Os exemplos em `exemplos_dev/cmdi001/` mostram que a regra funciona em código linear simples (achados em 01, 03, 04), mas isso **não** mede desempenho em código real.
+
+## PATH001 (CWE 22, categoria pathtraver)
+
+**Data: 03/11/2026.** Contrato: `docs/contrato_PATH001.md`. Código: `src/regras/pathtraver.py`. Exemplos: `exemplos_dev/path001/` (5). Testes: `tests/test_pathtraver.py` (7).
+
+### Decisões
+- Destinos: `new File(...)` (todos os argumentos), `new FileInputStream/FileOutputStream/FileReader/FileWriter/RandomAccessFile(...)` (só o 1º argumento), `Paths.get/Path.of(...)` (todos). Fontes da SQLI001. Critério de limitação por construção restrito a destinos escondidos (igual à CMDI001).
+- Possível FP assumido por seguir o roadmap: `new File(x)` com `x` externo é sinalizado mesmo se usado só para `getName()` (exemplo 04). `Files.*` e `getResourceAsStream` fora desta versão.
+- Sem normalização/validação modelada: chamadas de método tornam o valor desconhecido (limitação).
+
+### Tentativas
+Uma versão. Não ajustada após o piloto.
+
+### Resultados (Benchmark, CWE 22: 268 casos, 133 vulneráveis, 135 seguros)
+| Execução | n por classe | TP | FP | TN | FN | Avaliados/planejados | Cobertura |
+|---|---|---|---|---|---|---|---|
+| piloto (semente 42) | 10 | 0 | 0 | 0 | 0 | 0/20 | 0% |
+| **avaliação final** (semente 2026, disjunta) | 50 | 0 | 0 | 0 | 0 | 0/100 | **0%** |
+
+Todos os 100 arquivos da final são `parcial`: "origem do argumento" em `new File(fileName)` (22), `new FileInputStream(new File(...))` (14), `new FileOutputStream(...)` (10), `Paths.get(...)` (10); também argumentos que são campos estáticos qualificados (`Classe.CONSTANTE`, tratados como desconhecidos) e `try-with-resources` (6). Precisão e recall **não calculáveis**. Mesma causa de fundo da CMDI001 (ver "Necessidades registradas para o motor de fluxo"), mais o fato de o motor tratar acesso a campo estático (`A.B`) como desconhecido.
