@@ -1,6 +1,6 @@
 # Roadmap de vulnerabilidades (além de SQL Injection)
 
-Estado em 03/11/2026. **Nada além da SQLI001 está implementado.** Este documento planeja as próximas regras e *não* altera o escopo do TCC 1 (ver `README.md`, "Escopo e limites"): o recorte do plano continua sendo SQL Injection; as demais vulnerabilidades são trabalho do TCC 2 ou depois, e só entram no TCC 1 se o orientador aprovar e houver folga.
+Estado em 03/11/2026. **Implementadas: SQLI001 e XSS001** (esta antecipada em 03/11/2026; ver `decisoes/xss.md`). As demais regras abaixo são planejamento. Este documento planeja as próximas regras e *não* altera o escopo do TCC 1 (ver `README.md`, "Escopo e limites"): o recorte do plano continua sendo SQL Injection; as demais vulnerabilidades são trabalho do TCC 2 ou depois, e só entram no TCC 1 se o orientador aprovar e houver folga.
 
 ## Por que estas vulnerabilidades
 
@@ -52,7 +52,9 @@ Hipótese **não medida**: regras de padrão devem ter cobertura bem maior que a
 
 Cada uma precisa de: contrato em `docs/contrato_<ID>.md`, exemplos rotulados à mão em `exemplos_dev/`, testes, e piloto/avaliação em amostra disjunta.
 
-### Fase C: XSS (CWE 79)
+### Fase C: XSS (CWE 79) — primeira versão implementada (XSS001)
+
+**Atualização 03/11/2026:** XSS001 trata só saída HTML genérica (sem distinguir contexto), com sanitizadores reconhecidos; no Benchmark: piloto 0/20 e avaliação final 0/100 concluídos (todos `parcial`). Contrato: `docs/contrato_XSS001.md`. O texto abaixo é o plano original.
 
 Exige tratar **contexto de saída** (HTML, atributo, JavaScript) e sanitizadores, não só fonte e destino; por isso fica por último. Destinos prováveis: `response.getWriter().print/println/write/format`. Já estava previsto como trabalho do TCC 2.
 

@@ -73,3 +73,12 @@
 - **Informações relatadas ainda não verificadas:** guia não testou a interface em navegador nem a IA real.
 - **Pendências ou bloqueios:** agentes XSS e Fases A/B em andamento em worktrees; integração (merge, conflito esperado em `src/regras/__init__.py`) depois.
 - **Próxima tarefa:** validar e integrar as entregas dos agentes.
+
+## 2026-11-03 (XSS integrado)
+
+- **Marco e objetivo da sessão:** antecipar XSS (decisão do autor) via agente; integrar.
+- **Arquivos alterados e commit:** merge `aad6cc6` (XSS001, motor, testes, resultados); docs integradas (README, roadmap, limitações, plano 1.1, decisões).
+- **Verificações executadas e evidências:** `pytest` 40 passed após o merge; exemplos XSS com o resultado esperado; revisão geral lista `['SQLI001', 'XSS001']`; métricas conferidas nos `metricas.json` (cobertura 0.0).
+- **Informações relatadas ainda não verificadas:** o agente afirma não ter lido `.java` do Benchmark (não verificável por mim); aprovação do orientador.
+- **Pendências ou bloqueios:** cobertura 0% em XSS; agente das Fases A e B ainda em andamento.
+- **Próxima tarefa:** integrar a entrega das Fases A e B.

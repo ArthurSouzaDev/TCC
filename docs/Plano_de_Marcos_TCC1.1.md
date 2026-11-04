@@ -19,7 +19,7 @@ Entrega: **15/12/2026**. Restam 6 semanas (~14 h por semana, ~84 h).
 
 ## Mudanças em relação ao plano original
 
-1. **Novas vulnerabilidades entram no TCC 1.1**, em fases (A, B e C do roadmap), **condicionadas à aprovação do orientador**. XSS (Fase C) continua no TCC 2.
+1. **Novas vulnerabilidades entram no TCC 1.1**, em fases (A, B e C do roadmap), **condicionadas à aprovação do orientador**. XSS (Fase C): **antecipado em 03/11/2026 por decisão do autor** (ver `decisoes/xss.md`); a regra XSS001 já foi implementada (cobertura 0% no Benchmark). O tratamento de contexto de saída fica para o TCC 2.
 2. **Motivo técnico:** a SQLI001 tem cobertura de 2% no Benchmark por causa do recorte linear. Regras de padrão (Fase A) não dependem de fluxo; a hipótese (não medida) é que cubram mais casos. O piloto de cada regra mede isso.
 3. **A revisão humana da IA** (M5) passa a usar relatórios das regras novas, que devem produzir achados.
 4. **Mantidos:** scanner próprio sem IA, relatório JSON rastreável, avaliador com gabarito, avaliação separada de scanner e IA, amostra final disjunta do piloto, nenhuma regra ajustada olhando a amostra de avaliação.
@@ -72,7 +72,7 @@ A detecção própria nunca é trocada por detecção via IA. Se a aprovação d
 
 ## Decisões pendentes
 
-- [ ] Orientador aprovar o recorte original (XSS fora, fluxo linear em um método)
+- [ ] Orientador aprovar o recorte original (fluxo linear em um método) **e a antecipação do XSS**, já implementado
 - [ ] Orientador aprovar a inclusão das Fases A e B no TCC 1.1
 - [ ] Escolher o modelo de IA final (hoje `gemini-3.5-flash`)
 - [ ] Definir o tamanho da amostra final por regra após cada piloto

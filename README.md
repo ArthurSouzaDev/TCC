@@ -211,7 +211,8 @@ Estados possíveis por arquivo: `concluido`, `parcial`, `erro_parsing`, `nao_sup
 
 **Fora do escopo (TCC 1)**
 
-- XSS (CWE 79) e demais vulnerabilidades do [roadmap](docs/roadmap_vulnerabilidades.md), propostas como trabalho futuro do TCC 2, ainda a confirmar com o orientador.
+- Demais vulnerabilidades do [roadmap](docs/roadmap_vulnerabilidades.md), propostas como trabalho futuro, ainda a confirmar com o orientador.
+- **XSS (CWE 79): decisão alterada em 03/11/2026.** Estava previsto para o TCC 2; o autor decidiu implementá-lo agora (regra XSS001, só saída HTML genérica, sem distinguir contexto). Decisão, riscos e resultados em [docs/decisoes/xss.md](docs/decisoes/xss.md). **Aprovação do orientador ainda pendente.** Cobertura no Benchmark: 0% (0/120 casos concluídos).
 - Fluxos entre métodos ou arquivos, laços e desvios arbitrários.
 - Hotspots, complexidade, duplicação, esforço de correção.
 - Correção automática, treinamento de modelo próprio.
@@ -304,7 +305,7 @@ def escanear(arquivo, regras_escolhidas=None):
 - Novas vulnerabilidades como regras plugáveis, em fases, com avaliação por regra no OWASP Benchmark. Plano completo em [docs/roadmap_vulnerabilidades.md](docs/roadmap_vulnerabilidades.md):
   - **Fase A (regras de padrão):** aleatoriedade fraca (CWE 330), hash fraco (CWE 328), criptografia fraca (CWE 327), cookie sem `Secure` (CWE 614).
   - **Fase B (fluxo, reaproveitando `fluxo.py`):** injeção de comando (CWE 78), path traversal (CWE 22), injeção LDAP (CWE 90), injeção XPath (CWE 643), violação de limite de confiança (CWE 501).
-  - **Fase C:** XSS (CWE 79), que exige tratar o contexto de saída (HTML, atributo, JavaScript), não só fontes e destinos.
+  - **Fase C:** XSS (CWE 79): **primeira versão (XSS001) já implementada** (ver acima); falta tratar o contexto de saída (HTML, atributo, JavaScript), não só fontes e destinos.
 - Análise de logs de acesso ou tráfego de aplicações. É um problema diferente (detecção de ataques em tempo de execução), com técnicas, dados e avaliação próprios, e só entraria como objetivo separado.
 
 ## Plano e marcos

@@ -127,3 +127,11 @@ Não encontrado: arquivos faltando no clone, dependências fora do `requirements
   5. `docs/estrutrura.md` (erro de digitação) renomeado para `docs/estrutura.md`, com referências atualizadas.
   7. Erro de parsing com trecho vazio (`erro de sintaxe na linha 3: ''`): agora mostra a linha do erro.
 - Pendente (item 6 do agente): cada regra nova exige uma linha em `src/regras/__init__.py`; as branches paralelas (XSS e demais regras) vão conflitar nessa linha no merge. Será resolvido manualmente na integração.
+
+## 2026-11-03 · XSS antecipado para o TCC 1.1 (decisão do autor) — integração
+- O autor decidiu implementar XSS agora, em vez de deixar para o TCC 2. **Decisão, motivos, riscos, alternativas e diário completo em `docs/decisoes/xss.md`** (escrito pelo agente que implementou; leia lá).
+- Entregue por agente em worktree isolada e integrado por merge (`aad6cc6`): `src/regras/xss.py`, `docs/contrato_XSS001.md`, `exemplos_dev/xss/` (5 exemplos), `tests/test_xss.py` (14 testes), gancho genérico `Regra.sanitizador` no motor, e o scanner passou a rodar **um fluxo por regra**. Total: 40 testes passando (verificado após o merge).
+- Resultado no Benchmark: **cobertura 0%** (piloto 0/20, final 0/100), pior que a SQLI001 (2%). Regra não foi ajustada após o piloto.
+- Problemas do agente registrados: a worktree nasceu de um commit antigo (`82cf7d5`) e foi avançada até `529f0f9`; erro no contrato sobre codificadores não reconhecidos, pego pelos testes antes do piloto e corrigido no contrato.
+- Observação: os rótulos de `tools/analise_erros.py` falam em "consulta" (herdado da SQLI001); pendente ajustar.
+- **Pendente: aprovação do orientador** do escopo ampliado.

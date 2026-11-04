@@ -22,3 +22,11 @@ Declaração e atribuição de variáveis locais, cópia, concatenação com `+`
 
 ## Evidência no Benchmark (OWASP Benchmark 1fa16b8, CWE 89)
 Ver `resultados/2026-11-03_avaliacao_final/analise_erros.md`. Em 100 casos: 2 concluídos (2%), 98 parciais; **em 79 deles há ao menos um `if`**, em 14 `while`, em 13 `switch`, em 9 `for`; em 19 o destino `execute` e em 18 `prepareStatement` receberam consulta de origem indeterminada (ternários e métodos auxiliares). Nenhum FP ou FN, porque nenhum caso vulnerável foi concluído: o scanner **não sinalizou nenhum dos 50 casos vulneráveis** (todos parciais). Esse é um resultado negativo real do recorte do TCC 1, não um erro de medição.
+
+## XSS001 (CWE 79) — acrescentado em 03/11/2026
+Contrato em `docs/contrato_XSS001.md`; diário e limitações detalhadas em `docs/decisoes/xss.md`.
+- Só saída HTML genérica: **não distingue contexto** (atributo, JavaScript, URL, CSS). Um valor escapado para HTML é tratado como seguro mesmo em contexto onde isso não basta.
+- Mesmas limitações de fluxo da SQLI001 (linear, um método; `if`/laços/`switch` tornam o arquivo `parcial`).
+- Sanitizadores reconhecidos por lista fixa; codificador não reconhecido resulta em valor desconhecido (limitação), não em achado.
+- **Evidência no Benchmark (CWE 79, commit 1fa16b8): piloto 0/20 e avaliação final 0/100 concluídos; todos `parcial`.** Na amostra final, `if` em 85 arquivos, `while` em 14, `switch` em 4; escrita na resposta (`getWriter`) de origem indeterminada em 83. TP/FP/TN/FN = 0, métricas indefinidas. A regra só foi verificada nos exemplos rotulados à mão e nos testes.
+- Em revisão geral cada regra usa o seu próprio fluxo (fontes e sanitizadores próprios), para que um sanitizador de uma regra não torne seguro um valor perigoso para outra.
