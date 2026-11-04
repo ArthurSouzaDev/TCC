@@ -33,6 +33,8 @@ DESCONHECIDO = Valor(Estado.DESCONHECIDA)
 
 # Recebe uma expressão e devolve a descrição da fonte, ou None se não for fonte.
 ReconhecedorFonte = Callable[[Expr], str | None]
+# Recebe uma expressão e diz se é um sanitizador (o resultado vira 'conhecido').
+ReconhecedorSanitizador = Callable[[Expr], bool]
 
 
 @dataclass(frozen=True)
@@ -49,13 +51,18 @@ class ResultadoFluxo:
     limitacoes: list[tuple[int, str]] = field(default_factory=list)
 
 
-def analisar_fluxo(metodo: Metodo, fontes: Iterable[ReconhecedorFonte]) -> ResultadoFluxo:
-    return _Fluxo(list(fontes)).percorrer(metodo)
+def analisar_fluxo(
+    metodo: Metodo,
+    fontes: Iterable[ReconhecedorFonte],
+    sanitizadores: Iterable[ReconhecedorSanitizador] = (),
+) -> ResultadoFluxo:
+    return _Fluxo(list(fontes), list(sanitizadores)).percorrer(metodo)
 
 
 class _Fluxo:
-    def __init__(self, fontes: list[ReconhecedorFonte]):
+    def __init__(self, fontes: list[ReconhecedorFonte], sanitizadores: list[ReconhecedorSanitizador]):
         self._fontes = fontes
+        self._sanitizadores = sanitizadores
         self._estado: dict[str, Valor] = {}
         self._res = ResultadoFluxo()
 
@@ -89,6 +96,8 @@ class _Fluxo:
             receptor = self._avaliar(expr.receptor) if expr.receptor is not None else None
             args = tuple(self._avaliar(a) for a in expr.args)
             self._res.chamadas.append(ChamadaObservada(expr, receptor, args))
+            if any(eh_sanitizador(expr) for eh_sanitizador in self._sanitizadores):
+                return CONHECIDO  # valor tratado por um sanitizador da regra
             for reconhece in self._fontes:
                 descricao = reconhece(expr)
                 if descricao is not None:
