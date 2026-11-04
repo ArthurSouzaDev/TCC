@@ -66,6 +66,10 @@ class Instrucao:
     construcao: str | None = None  # controle: "if", "for", "catch"...
     escreve: tuple[str, ...] = ()  # controle: variáveis atribuídas lá dentro
     parcial: bool = True  # controle: torna a análise parcial?
+    texto: str = ""  # controle: código-fonte da construção (para regras de padrão)
+    # controle: todas as chamadas (e `new X(...)`) dentro da construção, SEM fluxo de dados.
+    # O motor de fluxo as ignora; regras de padrão (argumento literal) podem usá-las.
+    chamadas: tuple[Expr, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -166,9 +170,9 @@ def _converter_comando(no: Node, saida: list[Instrucao]) -> None:
             if esquerda.type == "identifier":
                 saida.append(_converter_atribuicao(expr, esquerda))
             # atribuição a campo/array: ignorada
-        elif expr.type == "method_invocation":
+        elif expr.type in ("method_invocation", "object_creation_expression"):
             saida.append(Instrucao("chamada", linha, expr=_converter_expr(expr)))
-        # demais expressões (i++, new X()): ignoradas
+        # demais expressões (i++ etc.): ignoradas
     elif tipo == "block":
         _converter_bloco(no, saida)
     elif tipo == "try_statement":
@@ -181,11 +185,13 @@ def _converter_comando(no: Node, saida: list[Instrucao]) -> None:
                 saida.append(
                     Instrucao("controle", filho.start_point[0] + 1,
                               construcao=filho.type.split("_")[0],
-                              escreve=_escritas(filho), parcial=False)
+                              escreve=_escritas(filho), parcial=False,
+                              texto=_texto(filho), chamadas=_chamadas_dentro(filho))
                 )
     elif tipo in _CONTROLE:
         saida.append(
-            Instrucao("controle", linha, construcao=_CONTROLE[tipo], escreve=_escritas(no))
+            Instrucao("controle", linha, construcao=_CONTROLE[tipo], escreve=_escritas(no),
+                      texto=_texto(no), chamadas=_chamadas_dentro(no))
         )
     # return, throw, break, declarações locais de classe etc.: ignorados
 
@@ -203,6 +209,20 @@ def _converter_atribuicao(no: Node, esquerda: Node) -> Instrucao:
     else:
         expr = Expr("outro", linha, _texto(no))
     return Instrucao("atribuicao", linha, alvo=alvo, expr=expr)
+
+
+def _chamadas_dentro(no: Node) -> tuple[Expr, ...]:
+    """Toda invocação de método ou criação de objeto dentro de `no`, em ordem de aparição."""
+    saida: list[Expr] = []
+
+    def visitar(n: Node) -> None:
+        if n.type in ("method_invocation", "object_creation_expression"):
+            saida.append(_converter_expr(n))
+        for filho in n.children:
+            visitar(filho)
+
+    visitar(no)
+    return tuple(saida)
 
 
 def _escritas(no: Node) -> tuple[str, ...]:
@@ -250,6 +270,15 @@ def _converter_expr(no: Node) -> Expr:
             nome=_texto(no.child_by_field_name("name")),
             receptor=_converter_expr(objeto) if objeto is not None else None,
             args=tuple(_converter_expr(a) for a in argumentos.named_children),
+        )
+    if tipo == "object_creation_expression":
+        # `new X(args)` vira uma chamada de nome "new X" (sem receptor), de modo que o
+        # motor de fluxo a registre sem alteração. O nome é o último segmento do tipo.
+        nome_tipo = _texto(no.child_by_field_name("type")).split("<")[0].split(".")[-1].strip()
+        argumentos = no.child_by_field_name("arguments")
+        return Expr(
+            "chamada", linha, texto, nome=f"new {nome_tipo}",
+            args=tuple(_converter_expr(a) for a in argumentos.named_children) if argumentos is not None else (),
         )
     return Expr("outro", linha, texto)
 

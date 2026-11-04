@@ -8,7 +8,7 @@ EX = Path(__file__).resolve().parent.parent / "exemplos_dev"
 
 
 def relatorio():
-    return analisar_pasta(EX)
+    return analisar_pasta(EX, ["SQLI001"])  # isola a SQLI001 dos exemplos de outras regras
 
 
 def resposta(*ids):

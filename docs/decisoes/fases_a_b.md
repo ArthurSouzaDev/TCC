@@ -1,0 +1,46 @@
+# Diário das Fases A e B (regras além de SQLI001)
+
+Escrito durante a execução, sem omitir resultados ruins. O orquestrador integra o que for necessário a `docs/decisoes.md`, `docs/limitacoes.md` e `README.md` (este arquivo não os edita).
+
+## Pendências e condições (03/11/2026)
+
+- **Aprovação do orientador para ampliar o escopo: NÃO existe.** Segundo `docs/Plano_de_Marcos_TCC1.1.md`, M8 a M11 dependem dela (prazo 10/11). Todo o trabalho abaixo é feito sob essa condição; nada aqui afirma aprovação.
+- Regra de processo cumprida: contratos escritos antes do código, a partir de documentação Java/OWASP/CWE; **nenhum arquivo `.java` do Benchmark foi aberto ou lido**. O Benchmark foi tocado só por `tools/piloto_benchmark.py`, `tools/analise_erros.py` e pelo gabarito via avaliador.
+- Ambiente: a worktree do agente nasceu de um `main` antigo (sem `src/regras`, tools, tests). Foi movida (`git reset --hard`) para a branch `ArthurSouzaDev/staghorn` (commit 529f0f9), que contém o trabalho real do projeto. Nenhum commit anterior foi reescrito.
+
+## Mudanças de infraestrutura (compartilhadas)
+
+Todas retrocompatíveis; `src/fluxo.py` e `src/regras/base.py` **não foram alterados**.
+
+1. `src/parser_java.py` (aditivo):
+   - `new X(args)` passou a ser convertido em `Expr("chamada", nome="new X", receptor=None, args=...)` (antes era `outro`, ignorado). Assim o motor de fluxo existente registra a criação de objeto como chamada observada, sem mexer em `fluxo.py`. Necessário para `new Random()`, `new Cookie(...)`, `new File(...)`, `new ProcessBuilder(...)`. A SQLI001 não é afetada (nenhum destino dela tem esse nome; `x = new Y()` continua desconhecido).
+   - `Instrucao` ganhou `texto` e `chamadas` (opcionais, só em `controle`): código da construção e **todas as chamadas dentro de if/for/while/switch/catch/finally...**, sem fluxo de dados. Motivo: o parser original descarta o corpo dessas construções, e regras de padrão (argumento literal) não precisam de fluxo para ver `MessageDigest.getInstance("MD5")` dentro de um `if`/`catch`.
+2. `src/regras/comum.py` (novo): fontes web compartilhadas, `RegraFluxo` (base fonte->destino, mesmo comportamento da SQLI001), `chamadas_visiveis`, `resolver_literal`, `achado_padrao`.
+3. `tests/test_interpretador.py`: `relatorio()` passou a usar `analisar_pasta(EX, ["SQLI001"])`. Motivo: o teste varre `exemplos_dev/` recursivamente com todas as regras e esperava exatamente os achados da SQLI001; as novas pastas `exemplos_dev/<id>/` quebrariam a contagem. Se outro agente editar a mesma linha, a resolução é manter o filtro `["SQLI001"]`.
+4. `src/regras/__init__.py`: uma linha de import por regra.
+
+## HASH001 (CWE 328, categoria hash)
+
+**Data: 03/11/2026.** Contrato: `docs/contrato_HASH001.md`. Código: `src/regras/hash.py`. Exemplos: `exemplos_dev/hash001/` (7). Testes: `tests/test_hash.py`.
+
+### Decisões
+- Algoritmos fracos: MD2, MD4, MD5, SHA-1, SHA1 e SHA (alias Java de SHA-1), segundo a lista de nomes padrão de algoritmos do Java e CWE-328. Complemento `DigestUtils.md5Hex` etc.
+- Argumento resolvido só se literal, ou variável cuja última atribuição é literal e que nenhuma construção opaca escreve; senão limitação (`parcial`), nunca "seguro".
+- Propósito do hash (senha x checksum) não é distinguido: MD5/SHA-1 é sempre sinalizado. Possível FP, declarado.
+
+### Tentativas e erros (em ordem)
+1. **Versão 1** (aplicava a regra só ao trecho linear + limitação sempre que um `if/catch` mencionava `MessageDigest`/`DigestUtils`). Piloto (n=10 por classe, semente 42, `resultados/2026-11-03_hash001_piloto_v1`): TP 6, FP 0, TN 0, FN 0, **cobertura 30%** (17 de 20 arquivos parciais; **todos os 10 seguros ficaram parciais**, logo TN = 0). Causa lida em `analise_erros.py`: 11 arquivos tinham limitação por `catch`, 6 por algoritmo indeterminado, 2 por `if`.
+2. **Versão 1b**: limitação só se a construção contém a chamada (`MessageDigest.getInstance(`), não só o nome da classe. Resultado idêntico (30%). Hipótese de "apenas citar o nome em texto" refutada; os `catch` contêm chamadas de fato.
+3. **Versão 2** (atual): chamadas dentro de construções passam a ser vistas sem fluxo (extensão do parser descrita acima). Motivo registrado: esta é a hipótese do roadmap ("regras de padrão não dependem de atravessar if/catch"), que só se realiza se o parser expuser essas chamadas. **Esta alteração foi motivada pelo resultado do piloto** (cobertura e TN = 0), não por leitura de código do Benchmark; o piloto é a amostra de desenvolvimento e continua sendo reportado como tal.
+
+### Resultados (Benchmark, CWE 328: 236 casos, 129 vulneráveis, 107 seguros)
+| Execução | Regra | n por classe | TP | FP | TN | FN | Avaliados/planejados | Cobertura | Precisão | Recall |
+|---|---|---|---|---|---|---|---|---|---|---|
+| piloto v1 (semente 42) | v1 | 10 | 6 | 0 | 0 | 0 | 6/20 | 30% | 1,00 | 1,00 |
+| piloto v2 (semente 42) | v2 | 10 | 7 | 0 | 7 | 0 | 14/20 | 70% | 1,00 | 1,00 |
+| **avaliação final** (semente 2026, disjunta do piloto) | v2 | 50 | 36 | 0 | 36 | 0 | 72/100 | **72%** | 1,00 | 1,00 |
+
+Os 28 arquivos não avaliados (14 vulneráveis, 14 seguros) são todos `parcial` por uma única causa: **algoritmo em `getInstance` não é literal nem variável com literal** (`analise_erros.py`: "indeterminada em destino: getInstance", 28). O rótulo do relatório diz "consulta" por ser texto da ferramenta feita para SQLI. A causa de fundo não foi investigada lendo o Benchmark (proibido); fica como limitação: o valor vem de fora do método (chamada/campo/configuração).
+
+### Limitações
+Ver contrato. Em especial: propósito do hash não distinguido; origem do algoritmo fora do método vira `parcial`; código fora de `method_declaration` não é visto; precisão 1,00 e recall 1,00 valem **só para os 72% avaliados** em amostra de 100 casos de um único benchmark sintético.
