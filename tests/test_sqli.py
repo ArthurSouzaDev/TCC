@@ -8,8 +8,8 @@ from src.scanner import analisar_codigo
 EX = Path(__file__).resolve().parent.parent / "exemplos_dev"
 
 
-def rodar(nome, regras=None):
-    return analisar_codigo((EX / nome).read_text(encoding="utf-8"), nome, regras)
+def rodar(nome, regras=("SQLI001",)):
+    return analisar_codigo((EX / nome).read_text(encoding="utf-8"), nome, list(regras))
 
 
 def test_concatenado_gera_achado():
@@ -55,7 +55,7 @@ def test_prepare_statement_com_consulta_contaminada():
         String sql = "SELECT * FROM t WHERE id = " + id;
         java.sql.PreparedStatement ps = conn.prepareStatement(sql);
     } }"""
-    r = analisar_codigo(codigo)
+    r = analisar_codigo(codigo, regras=["SQLI001"])
     assert len(r.achados) == 1 and "prepareStatement" in r.achados[0].destino
 
 
@@ -67,7 +67,7 @@ def test_copia_e_concatenacao_incremental():
         sql += b;
         stmt.executeUpdate(sql);
     } }"""
-    r = analisar_codigo(codigo)
+    r = analisar_codigo(codigo, regras=["SQLI001"])
     assert len(r.achados) == 1
     assert r.achados[0].linhas == [2, 3, 5, 6]
 
@@ -78,7 +78,7 @@ def test_if_torna_parcial_e_invalida_variavel():
         if (cond) { s = request.getParameter("x"); }
         stmt.executeQuery(s);
     } }"""
-    r = analisar_codigo(codigo)
+    r = analisar_codigo(codigo, regras=["SQLI001"])
     assert r.estado == "parcial"
     assert r.achados == []  # não conclui nada: variável virou desconhecida
     assert any("if" in lim.motivo for lim in r.limitacoes)
@@ -89,13 +89,13 @@ def test_try_catch_e_analisado_linearmente():
         String s = request.getParameter("x");
         try { stmt.executeQuery("SELECT " + s); } catch (Exception e) { }
     } }"""
-    r = analisar_codigo(codigo)
+    r = analisar_codigo(codigo, regras=["SQLI001"])
     assert len(r.achados) == 1 and r.estado == "concluido"
 
 
 def test_fonte_direta_no_destino():
     codigo = 'class A { void f(Object request, Object stmt) { stmt.execute(request.getParameter("q")); } }'
-    assert len(analisar_codigo(codigo).achados) == 1
+    assert len(analisar_codigo(codigo, regras=["SQLI001"]).achados) == 1
 
 
 def test_relatorio_registra_regras_executadas():

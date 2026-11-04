@@ -1,6 +1,6 @@
 """Classifica por que os casos do Benchmark ficaram parciais. Só lê relatório e gabarito; não altera regras.
 
-Uso: python tools/analise_erros.py resultados/<execucao>
+Uso: python tools/analise_erros.py resultados/<execucao> [--cwe 89] [--benchmark pasta]
 """
 import collections
 import json
@@ -11,11 +11,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.avaliador import carregar_gabarito  # noqa: E402
 
-if len(sys.argv) != 2 or not (Path(sys.argv[1]) / "relatorio.json").exists():
-    sys.exit("uso: analise_erros.py <pasta com relatorio.json (saída de piloto_benchmark.py)>")
-pasta = Path(sys.argv[1])
+import argparse  # noqa: E402
+
+ap = argparse.ArgumentParser()
+ap.add_argument("pasta", type=Path, help="pasta com relatorio.json (saída de piloto_benchmark.py)")
+ap.add_argument("--cwe", type=int, default=89)
+ap.add_argument("--benchmark", type=Path, default=Path("dados/benchmark/BenchmarkJava"))
+args = ap.parse_args()
+pasta = args.pasta
+if not (pasta / "relatorio.json").exists():
+    sys.exit(f"relatorio.json não encontrado em {pasta}")
 rel = json.loads((pasta / "relatorio.json").read_text(encoding="utf-8"))
-gab = carregar_gabarito(Path("dados/benchmark/BenchmarkJava/expectedresults-1.2.csv"))
+gab = carregar_gabarito(args.benchmark / "expectedresults-1.2.csv", args.cwe)
 
 
 def categoria(motivo: str) -> str:
