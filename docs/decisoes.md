@@ -82,3 +82,10 @@ Outros erros e ocorrências do dia:
 - **Achado importante:** o scanner não sinalizou nenhum dos 50 casos vulneráveis da amostra (todos parciais). Não há FP/FN porque nenhum caso foi concluído como negativo errado. É resultado do recorte, não bug de medição, e vai para o texto do TCC como limitação principal.
 - Novo `docs/limitacoes.md` (regras, fontes, destinos, construções suportadas, limitações). README atualizado (estado, stack, instruções reais de instalação/execução, como reproduzir a avaliação).
 - Ainda **sem** decisão do orientador sobre o recorte. Corte de escopo previsto no plano ainda não aplicado.
+
+## 2026-11-03 · Roadmap de novas vulnerabilidades
+- Criado `docs/roadmap_vulnerabilidades.md`: 10 vulnerabilidades além de SQL Injection, todas com categoria no OWASP Benchmark (contagens extraídas do `expectedresults-1.2.csv`), em fases: A (regras de padrão: CWE 330, 328, 327, 614), B (fluxo reaproveitando `fluxo.py`: CWE 78, 22, 90, 643, 501) e C (XSS, CWE 79).
+- **Não altera o escopo do TCC 1** (continua só SQLI001; XSS e demais são TCC 2, a confirmar com o orientador). README e `docs/estrutrura.md` atualizados para apontar o roadmap.
+- Hipótese registrada, **não medida**: regras de padrão devem ter cobertura maior que as de fluxo no Benchmark. Precisa de piloto antes de ser afirmada.
+- Mudanças de arquitetura identificadas e não feitas: regras de ausência (COOKIE001), rastrear objeto por variável, tipos, parametrizar `tools/piloto_benchmark.py` por CWE.
+- Pendente: decidir com o orientador se alguma regra da Fase A entra no TCC 1 (poderia mitigar a cobertura de 2%).

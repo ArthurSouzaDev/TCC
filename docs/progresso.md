@@ -46,3 +46,11 @@
 - **Informações relatadas ainda não verificadas:** aprovação do orientador do recorte; comandos do README em instalação limpa (será o M7).
 - **Pendências ou bloqueios:** cobertura 2% e 0/50 vulneráveis detectados; decidir com o orientador se amplia o suporte a `if`/`while` ou muda o corpus. Revisão humana da IA ainda não feita.
 - **Próxima tarefa:** M7 (instalação limpa e ensaio), com modo sem API e caso não suportado na demonstração.
+
+## 2026-11-03 (roadmap de vulnerabilidades)
+
+- **Marco e objetivo da sessão:** planejamento a pedido do usuário: incluir mais vulnerabilidades nos planos totais.
+- **Arquivos alterados e commit:** `docs/roadmap_vulnerabilidades.md` (novo), `README.md`, `docs/estrutrura.md`, `docs/decisoes.md`.
+- **Verificações executadas e evidências:** contagens por categoria/CWE extraídas do gabarito do Benchmark.
+- **Pendências ou bloqueios:** aprovação do orientador. O PDF "Plano de Marcos do TCC 1" é externo e **não foi alterado**.
+- **Próxima tarefa:** M7 (instalação limpa e ensaio).

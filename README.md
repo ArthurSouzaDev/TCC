@@ -180,7 +180,7 @@ Estados possíveis: `concluido`, `parcial`, `erro_parsing`, `nao_suportado`. **U
 
 **Fora do escopo (TCC 1)**
 
-- XSS (CWE 79), proposto como trabalho futuro do TCC 2, ainda a confirmar com o orientador.
+- XSS (CWE 79) e demais vulnerabilidades do [roadmap](docs/roadmap_vulnerabilidades.md), propostas como trabalho futuro do TCC 2, ainda a confirmar com o orientador.
 - Fluxos entre métodos ou arquivos, laços e desvios arbitrários.
 - Hotspots, complexidade, duplicação, esforço de correção.
 - Correção automática, treinamento de modelo próprio.
@@ -263,7 +263,10 @@ def escanear(arquivo, regras_escolhidas=None):
 
 **Trabalho futuro (TCC 2 ou depois)**
 
-- XSS (CWE 79) e outras CWEs como novas regras. XSS exige tratar o contexto de saída (HTML, atributo, JavaScript), não só fontes e destinos.
+- Novas vulnerabilidades como regras plugáveis, em fases, com avaliação por regra no OWASP Benchmark. Plano completo em [docs/roadmap_vulnerabilidades.md](docs/roadmap_vulnerabilidades.md):
+  - **Fase A (regras de padrão):** aleatoriedade fraca (CWE 330), hash fraco (CWE 328), criptografia fraca (CWE 327), cookie sem `Secure` (CWE 614).
+  - **Fase B (fluxo, reaproveitando `fluxo.py`):** injeção de comando (CWE 78), path traversal (CWE 22), injeção LDAP (CWE 90), injeção XPath (CWE 643), violação de limite de confiança (CWE 501).
+  - **Fase C:** XSS (CWE 79), que exige tratar o contexto de saída (HTML, atributo, JavaScript), não só fontes e destinos.
 - Análise de logs de acesso ou tráfego de aplicações. É um problema diferente (detecção de ataques em tempo de execução), com técnicas, dados e avaliação próprios, e só entraria como objetivo separado.
 
 ## Plano e marcos
