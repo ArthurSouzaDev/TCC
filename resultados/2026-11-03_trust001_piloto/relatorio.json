@@ -1,0 +1,383 @@
+{
+  "execucao_id": "20261104T000052",
+  "iniciado_em": "2026-11-04T00:00:52-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "TRUST001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe501",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest00099.java",
+      "hash_arquivo": "sha256:a090489dde88ca3934d1afbe3a1017f05db4e2cec66dd3a414b43fc0ad0ac26e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 79,
+          "motivo": "origem do argumento em request.getSession().setAttribute(\"userid\", bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest00189.java",
+      "hash_arquivo": "sha256:c5f0a044750c66c3eff441dc84742ad01a8febedda7e04342b6eb697ef36a95e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 75,
+          "motivo": "origem do argumento em request.getSession().setAttribute(\"userid\", bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest00251.java",
+      "hash_arquivo": "sha256:91436b6a7798165bcc03ff4aee15886e4f3ebcc0706acbc7cef06f6e84490164",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "origem do argumento em request.getSession().putValue(\"userid\", bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest00253.java",
+      "hash_arquivo": "sha256:0c6a7af233d3dfca62ed3030b9d592004cbdca1b5d3b0a81f0de4b5318d5ce2f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 83,
+          "motivo": "origem do argumento em request.getSession().setAttribute(\"userid\", bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest00426.java",
+      "hash_arquivo": "sha256:cee4f256ca0400c085ff801c2a57e32d3b46e172477dd168b5624302e517d221",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem do argumento em request.getSession().setAttribute(bar, \"10340\") não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest00508.java",
+      "hash_arquivo": "sha256:3cabbcda82e354b2c87e06d5054dc85a34eb058a2bcdaa61e7488c18e88bd644",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem do argumento em request.getSession().setAttribute(\"userid\", bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest00587.java",
+      "hash_arquivo": "sha256:1c0133911d46916e73a35e179818993841fa98de75e605dc31db20f28e269b82",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "origem do argumento em request.getSession().setAttribute(bar, \"10340\") não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest00670.java",
+      "hash_arquivo": "sha256:ee7b45fd9eb911a3e46e09b8108e18585bb84e0b792ea82f66ca619c31c6ca2e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "origem do argumento em request.getSession().putValue(bar, \"10340\") não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest00835.java",
+      "hash_arquivo": "sha256:f5eaa0360dd78fdc8dbb550b4142f0d0fc591cae46b273b222bf85b00509c841",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 83,
+          "motivo": "origem do argumento em request.getSession().setAttribute(\"userid\", bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest00922.java",
+      "hash_arquivo": "sha256:457a5e01480d84a8d7752df96d6ad013270187551a1a36f3ae1d5796ac168df5",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 69,
+          "motivo": "origem do argumento em request.getSession().setAttribute(bar, \"10340\") não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest00923.java",
+      "hash_arquivo": "sha256:1b851994a8808160a75066b3416ac05ca0a355fda6515f155c70929fd643e516",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do argumento em request.getSession().setAttribute(\"userid\", bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest00995.java",
+      "hash_arquivo": "sha256:b87dba5f02ff68ded39e0b464976e033cf7615c55ba7f25f5ddf5dcbf6fee7c4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 69,
+          "motivo": "origem do argumento em request.getSession().setAttribute(bar, \"10340\") não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest01143.java",
+      "hash_arquivo": "sha256:57c242069113c3cf044f87fe2775c12bc03c03fedf77e106924725477f3ad3de",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do argumento em request.getSession().putValue(\"userid\", bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest01299.java",
+      "hash_arquivo": "sha256:fd64ab206031ff610e9c79d81e7e8250f28e89e1654c69c0fa9a47f3eb3d8c3b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 49,
+          "motivo": "origem do argumento em request.getSession().putValue(\"userid\", bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest01802.java",
+      "hash_arquivo": "sha256:febb1071e311daf379bfb5ca3d4ff79aa7d9063f9b858e5175b61af594bb5021",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do argumento em request.getSession().putValue(bar, \"10340\") não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest02085.java",
+      "hash_arquivo": "sha256:1e68118005b77aebaedd585a27b87c189fd8d648fb1399e5ffca322dea72324d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "origem do argumento em request.getSession().setAttribute(\"userid\", bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest02167.java",
+      "hash_arquivo": "sha256:b99d802af92a0595ecead2634dffc272a7677b85b223cb171d00c19c05ebefa7",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 49,
+          "motivo": "origem do argumento em request.getSession().setAttribute(\"userid\", bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest02523.java",
+      "hash_arquivo": "sha256:b98271e1cfabf0675012c8f6884d12aea7e2f283dd9d7c38c1a2479507ab3240",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem do argumento em request.getSession().putValue(bar, \"10340\") não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest02623.java",
+      "hash_arquivo": "sha256:73d8441accc43587985d770c2f20fb7eae08bf971b95e4e98b64e0d1880aef58",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem do argumento em request.getSession().setAttribute(\"userid\", bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe501/BenchmarkTest02723.java",
+      "hash_arquivo": "sha256:a1c7b4b694a99191a494c8f6eb26ca547b1393ef751a516d36573cd611c8c7b0",
+      "estado": "parcial",
+      "regras_executadas": [
+        "TRUST001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do argumento em request.getSession().putValue(bar, \"10340\") não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 20,
+    "concluido": 0,
+    "parcial": 20,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}

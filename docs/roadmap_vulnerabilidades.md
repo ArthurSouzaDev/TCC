@@ -1,6 +1,6 @@
 # Roadmap de vulnerabilidades (além de SQL Injection)
 
-Estado em 03/11/2026. **Implementadas: SQLI001 e XSS001** (esta antecipada em 03/11/2026; ver `decisoes/xss.md`). As demais regras abaixo são planejamento. Este documento planeja as próximas regras e *não* altera o escopo do TCC 1 (ver `README.md`, "Escopo e limites"): o recorte do plano continua sendo SQL Injection; as demais vulnerabilidades são trabalho do TCC 2 ou depois, e só entram no TCC 1 se o orientador aprovar e houver folga.
+Estado em 03/11/2026. **Implementadas (04/11/2026): todas as regras das Fases A, B e C (SQLI001, XSS001, HASH001, WEAKRAND001, CRYPTO001, COOKIE001, CMDI001, PATH001, LDAPI001, XPATH001, TRUST001).** O texto abaixo é o planejamento original; os resultados reais estão no README e em `decisoes/fases_a_b.md`. Hipótese 'padrão cobre mais que fluxo': sustentada na amostra (72% a 100% contra 0% a 2%). Este documento planeja as próximas regras e *não* altera o escopo do TCC 1 (ver `README.md`, "Escopo e limites"): o recorte do plano continua sendo SQL Injection; as demais vulnerabilidades são trabalho do TCC 2 ou depois, e só entram no TCC 1 se o orientador aprovar e houver folga.
 
 ## Por que estas vulnerabilidades
 

@@ -30,3 +30,19 @@ Contrato em `docs/contrato_XSS001.md`; diário e limitações detalhadas em `doc
 - Sanitizadores reconhecidos por lista fixa; codificador não reconhecido resulta em valor desconhecido (limitação), não em achado.
 - **Evidência no Benchmark (CWE 79, commit 1fa16b8): piloto 0/20 e avaliação final 0/100 concluídos; todos `parcial`.** Na amostra final, `if` em 85 arquivos, `while` em 14, `switch` em 4; escrita na resposta (`getWriter`) de origem indeterminada em 83. TP/FP/TN/FN = 0, métricas indefinidas. A regra só foi verificada nos exemplos rotulados à mão e nos testes.
 - Em revisão geral cada regra usa o seu próprio fluxo (fontes e sanitizadores próprios), para que um sanitizador de uma regra não torne seguro um valor perigoso para outra.
+
+## Fases A e B (04/11/2026)
+Contratos: `docs/contrato_<ID>.md`; diário, tabelas e decisões: `docs/decisoes/fases_a_b.md`. Resultados na tabela do README.
+
+**Falsos positivos e falsos negativos assumidos (documentados nos contratos e testados):**
+- WEAKRAND001 sinaliza qualquer `java.util.Random`, sem distinguir o contexto de uso.
+- XPATH001 sinaliza `Pattern.compile(entrada)`; PATH001 sinaliza `new File(x)` mesmo usado só para `getName()`.
+- TRUST001 não reconhece sessão HTTP vinda de parâmetro ou campo: falso negativo silencioso.
+- HASH001 e CRYPTO001: argumento não literal vira limitação (parcial).
+- COOKIE001: `setSecure` dentro de `if`, cookie passado a método auxiliar ou `setSecure` depois de `addCookie` viram limitação, nunca 'seguro'.
+- Sem análise de tipos nem de sanitização (exceto XSS001).
+- **Regras de fluxo (CMDI, PATH, LDAPI, XPATH, TRUST): cobertura 0% no Benchmark.**
+
+**Necessidades do motor (`src/fluxo.py`), não implementadas:** junção de ramos (`if/else`, `switch`, ternário), propagação por coleções (`list.add`), campo estático qualificado como constante.
+
+**Mudanças no parser (aditivas):** `new X(...)` vira chamada `"new X"`; `Instrucao` ganhou `texto` e `chamadas` (chamadas dentro de `if/for/catch`, sem fluxo); arrays viram concatenação dos elementos.

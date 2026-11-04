@@ -1,0 +1,42 @@
+{
+  "cwe": 327,
+  "regras": [
+    "CRYPTO001"
+  ],
+  "benchmark_total": 246,
+  "excluidos": 0,
+  "semente": 42,
+  "amostra": [
+    "BenchmarkTest00055",
+    "BenchmarkTest00057",
+    "BenchmarkTest00121",
+    "BenchmarkTest00211",
+    "BenchmarkTest00356",
+    "BenchmarkTest00443",
+    "BenchmarkTest00447",
+    "BenchmarkTest00449",
+    "BenchmarkTest00451",
+    "BenchmarkTest00522",
+    "BenchmarkTest00616",
+    "BenchmarkTest01099",
+    "BenchmarkTest01107",
+    "BenchmarkTest01318",
+    "BenchmarkTest01321",
+    "BenchmarkTest01485",
+    "BenchmarkTest01635",
+    "BenchmarkTest01824",
+    "BenchmarkTest01975",
+    "BenchmarkTest02101"
+  ],
+  "TP": 6,
+  "FP": 0,
+  "TN": 9,
+  "FN": 0,
+  "avaliados": 15,
+  "total_planejado": 20,
+  "precisao": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "taxa_fp": 0.0,
+  "cobertura": 0.75
+}

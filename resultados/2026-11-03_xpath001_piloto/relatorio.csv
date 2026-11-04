@@ -1,0 +1,11 @@
+arquivo,estado,n_achados,ids_achados,linhas_destino,n_limitacoes,erro
+resultados/tmp/amostra_cwe643/BenchmarkTest00118.java,parcial,0,,,1,
+resultados/tmp/amostra_cwe643/BenchmarkTest00207.java,parcial,0,,,1,
+resultados/tmp/amostra_cwe643/BenchmarkTest00442.java,parcial,0,,,1,
+resultados/tmp/amostra_cwe643/BenchmarkTest00520.java,parcial,0,,,1,
+resultados/tmp/amostra_cwe643/BenchmarkTest00683.java,parcial,0,,,2,
+resultados/tmp/amostra_cwe643/BenchmarkTest01013.java,parcial,0,,,2,
+resultados/tmp/amostra_cwe643/BenchmarkTest01224.java,parcial,0,,,1,
+resultados/tmp/amostra_cwe643/BenchmarkTest01892.java,parcial,0,,,2,
+resultados/tmp/amostra_cwe643/BenchmarkTest01894.java,parcial,0,,,1,
+resultados/tmp/amostra_cwe643/BenchmarkTest02457.java,parcial,0,,,1,

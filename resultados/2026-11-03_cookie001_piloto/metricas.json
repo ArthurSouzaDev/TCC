@@ -1,0 +1,42 @@
+{
+  "cwe": 614,
+  "regras": [
+    "COOKIE001"
+  ],
+  "benchmark_total": 67,
+  "excluidos": 0,
+  "semente": 42,
+  "amostra": [
+    "BenchmarkTest00016",
+    "BenchmarkTest00088",
+    "BenchmarkTest00089",
+    "BenchmarkTest00169",
+    "BenchmarkTest00241",
+    "BenchmarkTest00300",
+    "BenchmarkTest00491",
+    "BenchmarkTest00655",
+    "BenchmarkTest00904",
+    "BenchmarkTest00977",
+    "BenchmarkTest01061",
+    "BenchmarkTest01185",
+    "BenchmarkTest01281",
+    "BenchmarkTest01283",
+    "BenchmarkTest01524",
+    "BenchmarkTest01862",
+    "BenchmarkTest01863",
+    "BenchmarkTest02005",
+    "BenchmarkTest02508",
+    "BenchmarkTest02711"
+  ],
+  "TP": 10,
+  "FP": 0,
+  "TN": 10,
+  "FN": 0,
+  "avaliados": 20,
+  "total_planejado": 20,
+  "precisao": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "taxa_fp": 0.0,
+  "cobertura": 1.0
+}

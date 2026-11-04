@@ -1,0 +1,530 @@
+{
+  "execucao_id": "20261103T234618",
+  "iniciado_em": "2026-11-03T23:46:18-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "HASH001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe328",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest00072.java",
+      "hash_arquivo": "sha256:7b4583f65aab0e79c6cea22985add670959fa18919e3cf8e5b9c77c60bf2f2a9",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 111,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 115,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest00074.java",
+      "hash_arquivo": "sha256:2c53cd922ef957a4e6a6d515a599da91c34078419a3101918b8ffc688d402054",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "algoritmo em java.security.MessageDigest.getInstance(algorithm) não pôde ser determinado"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest00143.java",
+      "hash_arquivo": "sha256:c0d499845a6caa5b5ef65da30a4dda96af96fff33e4563a8746aeb1b9e4b5eab",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 77,
+          "motivo": "algoritmo em java.security.MessageDigest.getInstance(algorithm) não pôde ser determinado"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest00270.java",
+      "hash_arquivo": "sha256:63b83843db4d19d5e28325472f431552475dfe112baa702e942c806bee0c91d7",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 106,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 110,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest00374.java",
+      "hash_arquivo": "sha256:ccf0950ef1caf95128a9b19f1258dc353c0fe78676295598a14071e8f2317cb6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "algoritmo em java.security.MessageDigest.getInstance(algorithm) não pôde ser determinado"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest00531.java",
+      "hash_arquivo": "sha256:55b13b7068964e3a34b7c6336e41f5b65ce17e3f35f6133b562d51c463fd8430",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 71,
+          "motivo": "construção 'if' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 115,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 119,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest00533.java",
+      "hash_arquivo": "sha256:a10516cd45b21fba98a41983601dfb30597e77cc9b97c493424935d80525ea73",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0001",
+          "regra": "HASH001",
+          "cwe": 328,
+          "metodo": "doPost",
+          "linhas": [
+            73
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.security.MessageDigest.getInstance(\"SHA1\", \"SUN\") (linha 73)",
+          "percurso": [],
+          "evidencia": "java.security.MessageDigest.getInstance(\"SHA1\", \"SUN\")",
+          "motivo": "Algoritmo de hash fraco (SHA1) em MessageDigest.getInstance."
+        }
+      ],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 112,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 116,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest00636.java",
+      "hash_arquivo": "sha256:a7a1733b55401a52f24b1d65554778a7fcd843060cf31efaa3ac6954d3b78b27",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0002",
+          "regra": "HASH001",
+          "cwe": 328,
+          "metodo": "doPost",
+          "linhas": [
+            51
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.security.MessageDigest.getInstance(\"SHA1\", \"SUN\") (linha 51)",
+          "percurso": [],
+          "evidencia": "java.security.MessageDigest.getInstance(\"SHA1\", \"SUN\")",
+          "motivo": "Algoritmo de hash fraco (SHA1) em MessageDigest.getInstance."
+        }
+      ],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 90,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 94,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest00641.java",
+      "hash_arquivo": "sha256:c78f9f348ff0676669e3002f7e4278583b88d3246ba39ad70a7a75cf3a4762c5",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "algoritmo em java.security.MessageDigest.getInstance(algorithm) não pôde ser determinado"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest00707.java",
+      "hash_arquivo": "sha256:f00b6f461a22144473826132dd11a7820f3dba7cf9981d9716e58a684e6e79d6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 96,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 100,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest00791.java",
+      "hash_arquivo": "sha256:e75317e673823d41a61b958e8e2f601ceea1bc1b5adfba13f8725f62fc65c278",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 113,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 117,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest01038.java",
+      "hash_arquivo": "sha256:74587e75887f5ff03a04d7e116b60aa6105e381d9a2c1fd9481e3d9faacfb8fd",
+      "estado": "concluido",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0003",
+          "regra": "HASH001",
+          "cwe": 328,
+          "metodo": "doPost",
+          "linhas": [
+            54
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.security.MessageDigest.getInstance(\"MD5\") (linha 54)",
+          "percurso": [],
+          "evidencia": "java.security.MessageDigest.getInstance(\"MD5\")",
+          "motivo": "Algoritmo de hash fraco (MD5) em MessageDigest.getInstance."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest01123.java",
+      "hash_arquivo": "sha256:0f5335f2288bbaa4336fcbd9a3710ac2b558f1cdf712f9828c8b2826f37dc410",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0004",
+          "regra": "HASH001",
+          "cwe": 328,
+          "metodo": "doPost",
+          "linhas": [
+            64
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.security.MessageDigest.getInstance(\"SHA1\", \"SUN\") (linha 64)",
+          "percurso": [],
+          "evidencia": "java.security.MessageDigest.getInstance(\"SHA1\", \"SUN\")",
+          "motivo": "Algoritmo de hash fraco (SHA1) em MessageDigest.getInstance."
+        }
+      ],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 103,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 107,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest01247.java",
+      "hash_arquivo": "sha256:36aa0e9d1b04a51be45f8f7bb3562879a192dda4cb6303653fbd74fd7f70c396",
+      "estado": "concluido",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0005",
+          "regra": "HASH001",
+          "cwe": 328,
+          "metodo": "doPost",
+          "linhas": [
+            49
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.security.MessageDigest.getInstance(\"MD5\") (linha 49)",
+          "percurso": [],
+          "evidencia": "java.security.MessageDigest.getInstance(\"MD5\")",
+          "motivo": "Algoritmo de hash fraco (MD5) em MessageDigest.getInstance."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest01581.java",
+      "hash_arquivo": "sha256:c7766f7855dbb2ab166ae8a5dd1c34bd956ae151b1bd9d0ff5ca5f172d769eb3",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "algoritmo em java.security.MessageDigest.getInstance(algorithm) não pôde ser determinado"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest01760.java",
+      "hash_arquivo": "sha256:ec281f0f61da95ca0b974c8ece896b6651f7ec835608269a9adc759a72312579",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "construção 'if' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 97,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 101,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest01849.java",
+      "hash_arquivo": "sha256:cecf83927b7c64afacf895969008f75960de37cffadf38f8bd9899d1f47c7c43",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 109,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 113,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest01998.java",
+      "hash_arquivo": "sha256:5e0f9c0c88584591e8fe874e611aff5078ed3845e68e6856cc0ffc89ac79bbcd",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "algoritmo em java.security.MessageDigest.getInstance(algorithm) não pôde ser determinado"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest02215.java",
+      "hash_arquivo": "sha256:7479e0dc037b744262f40a24993626579b4a68afda33d3e3ba3a0194ef023087",
+      "estado": "parcial",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 93,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "doPost",
+          "linha": 97,
+          "motivo": "construção 'catch' não analisada contém uso de MessageDigest/DigestUtils"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest02311.java",
+      "hash_arquivo": "sha256:082ec1f4d60f77cd10f759f42f1b283d49554694371f924bc387e2a8b43cb8b0",
+      "estado": "concluido",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0006",
+          "regra": "HASH001",
+          "cwe": 328,
+          "metodo": "doPost",
+          "linhas": [
+            63
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.security.MessageDigest.getInstance(\"MD5\") (linha 63)",
+          "percurso": [],
+          "evidencia": "java.security.MessageDigest.getInstance(\"MD5\")",
+          "motivo": "Algoritmo de hash fraco (MD5) em MessageDigest.getInstance."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 20,
+    "concluido": 3,
+    "parcial": 17,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}

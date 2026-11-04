@@ -17,6 +17,10 @@ Este plano **complementa** o "Plano de Marcos do TCC 1" (`Plano_de_Marcos_TCC1.p
 
 Entrega: **15/12/2026**. Restam 6 semanas (~14 h por semana, ~84 h).
 
+## Atualização de 04/11/2026
+
+O trabalho dos marcos M8 a M10 (Fases A e B) e o XSS foram **executados antes das datas previstas** por agentes em paralelo: 11 regras, 116 testes. O M11 (revisão humana da IA) e a aprovação do orientador seguem pendentes. Resultados e ressalvas no README (seção 'Regras implementadas e resultados'). As datas dos marcos abaixo ficam como referência original.
+
 ## Mudanças em relação ao plano original
 
 1. **Novas vulnerabilidades entram no TCC 1.1**, em fases (A, B e C do roadmap), **condicionadas à aprovação do orientador**. XSS (Fase C): **antecipado em 03/11/2026 por decisão do autor** (ver `decisoes/xss.md`); a regra XSS001 já foi implementada (cobertura 0% no Benchmark). O tratamento de contexto de saída fica para o TCC 2.

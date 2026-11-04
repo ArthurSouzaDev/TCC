@@ -1,0 +1,1823 @@
+{
+  "execucao_id": "20261103T235608",
+  "iniciado_em": "2026-11-03T23:56:08-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "CMDI001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe78",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00015.java",
+      "hash_arquivo": "sha256:24286877c4ae1934baef0f29b092d49f79d2e111b9447373d52bf48a0ec504b6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "origem do argumento em pb.command(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00051.java",
+      "hash_arquivo": "sha256:edc6c2af0c174db15d58c95113dddd0080c80ea00dde63efa4fa700da0915b52",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "origem do argumento em new ProcessBuilder(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00077.java",
+      "hash_arquivo": "sha256:0f668996d07db069f0a0c1ad0dbfe7ea09e5042a32502d52651bf4d955200d25",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 99,
+          "motivo": "origem do argumento em new ProcessBuilder(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00090.java",
+      "hash_arquivo": "sha256:da3320616948fc747c08a266c94d0bfef4258bea912162fd09c5442ee476299d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 82,
+          "motivo": "origem do argumento em r.exec(cmd + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00092.java",
+      "hash_arquivo": "sha256:ff75e264a9bcbb684273aa4468d38697e4981019d1f14bf616b0defc62b01cdd",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 96,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00093.java",
+      "hash_arquivo": "sha256:0e8d1caa5d3f5aec6a84911ad7f06753df71277d05e576a82a6aa86bf0ec9c92",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 88,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00159.java",
+      "hash_arquivo": "sha256:f6cdc2ed647ba5f550a1baaa5792056901b5cab2f0d43162156dfc3f777fe38d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 67,
+          "motivo": "origem do argumento em new ProcessBuilder(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00172.java",
+      "hash_arquivo": "sha256:a73d25b6562b0d13acdb0e4990d59eabe84a229653b004237a7cf250ead1cf7d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 67,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00173.java",
+      "hash_arquivo": "sha256:2690e7a19cb547d2e14e96cb1176d4857626dfa0c9be73fcb4655e5a356edf9c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 66,
+          "motivo": "origem do argumento em r.exec(cmd, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00305.java",
+      "hash_arquivo": "sha256:eb91546c62b3b209ce5f43fb9303555bb33fd7e49ab1cb204c7404dd17a96221",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 99,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00308.java",
+      "hash_arquivo": "sha256:1aec9c4f249c3a2e55ed54f72447dee8ba3274020135086315c44fad5cdaa7e8",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 70,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00396.java",
+      "hash_arquivo": "sha256:36d698308c47f817a3d0fe5213f43c908c40cd7935cd44cba0d7688813278200",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 67,
+          "motivo": "origem do argumento em pb.command(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00406.java",
+      "hash_arquivo": "sha256:40f53c46b5a118106ef0138902b4f266eade669f1beb9dfb461ebf172baf6371",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 74,
+          "motivo": "origem do argumento em r.exec(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00410.java",
+      "hash_arquivo": "sha256:611ffeb89b4679b7cb6f1de65c0c29e5afc1200971b7b1e8d627e38efc1da86f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 62,
+          "motivo": "origem do argumento em r.exec(cmd, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00496.java",
+      "hash_arquivo": "sha256:c04933ae10b3a15c5e848f98db6265f18c322b4f3b0981fdea73e1b8746bd80a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00497.java",
+      "hash_arquivo": "sha256:883bc8f42d0eb50900756557a2120d26333477d9db1852f59e962fc4d04011d8",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 80,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00498.java",
+      "hash_arquivo": "sha256:de00da653a835ff4124cfa75207c43e7c5fe67e42dc7f1135b45591707c9f07c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00499.java",
+      "hash_arquivo": "sha256:ff7451989183ce4a74773934888ef369f2dae99c4ed611efd0cd740b6b95044a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 62,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00558.java",
+      "hash_arquivo": "sha256:90066a12ee378cd13deafd587e77834bcf38d5090c5eda643ccac2dfab398ef1",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 84,
+          "motivo": "origem do argumento em new ProcessBuilder(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00567.java",
+      "hash_arquivo": "sha256:6255fd85643f653bb90aec9bf1f9f9e0b0be08e6719d8a902244c87218036c3e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "origem do argumento em r.exec(cmd + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00568.java",
+      "hash_arquivo": "sha256:ad90db803082445fccad387ae9e3871ec22c3f4256fd3758e3ccb317116effaf",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 87,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00569.java",
+      "hash_arquivo": "sha256:0f061c836cdbb16636ba969fd0989ebca52026a0a5565fcccab953b8ee90ed8a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 106,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00570.java",
+      "hash_arquivo": "sha256:3583ad5d76d52961c36d56276d8351bef9b3e34d6c9a5054246589352dcc16b1",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 81,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00571.java",
+      "hash_arquivo": "sha256:ee0ecf2b39135b9d6e576650a8ca77cc271ce245616e0ca465f62da4711bcd6c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 76,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00572.java",
+      "hash_arquivo": "sha256:1202ac314719c82584d78e3d29a82608ed7a39baf79b5ede0d7deafa41baa47f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 77,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00575.java",
+      "hash_arquivo": "sha256:ae631a50dbed9f5795ba5777be856f914b3ce05363f06278bce45c2ea59b1ef2",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 83,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00657.java",
+      "hash_arquivo": "sha256:7f46e255cce2ff1bb03c4a581a5b68f160daec02317c8b10bfcb8381669de68a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "origem do argumento em r.exec(cmd + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00659.java",
+      "hash_arquivo": "sha256:fba208a1244b99047b9041934fa5a1cb7ea7b10d5b4c808fb4c702357f6f1a1d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 80,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00738.java",
+      "hash_arquivo": "sha256:29962a587567007222bc722d0a1196bb355eacb0543806e7b55c9a334b00be35",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00740.java",
+      "hash_arquivo": "sha256:29695a1eea8bdc221c46a341528dcc536baea8888ef0874b3a3efbb8b58676de",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00741.java",
+      "hash_arquivo": "sha256:e085d16ed9a609d089173f1285fa759bddb7ca904733511d813d0bd627fd568a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 70,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00814.java",
+      "hash_arquivo": "sha256:c4fef440708e9d47440cdddc98a8d70fabec5e8a6976df1bfb541c6de7a742f7",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 91,
+          "motivo": "origem do argumento em pb.command(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00816.java",
+      "hash_arquivo": "sha256:d11d46d32123630f99ab02efac4494dd3eba8f09eec2b147ded7f2a1fad582ff",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 91,
+          "motivo": "origem do argumento em pb.command(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00824.java",
+      "hash_arquivo": "sha256:b99052af8157eaecf3d954bed3f4ac95b4a6b4a3ea56f11a7527b1aff22ab8b7",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 100,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00825.java",
+      "hash_arquivo": "sha256:889efc9a1deba2b5609d5919e58ec2ac708004225937238ce68db92a8d77c21c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 83,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00896.java",
+      "hash_arquivo": "sha256:94010a3794c712f08d3841b256293a41824714fc4dfe2a85a4e28946938866ce",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 66,
+          "motivo": "origem do argumento em new ProcessBuilder(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00905.java",
+      "hash_arquivo": "sha256:5a97e12f39cd69b8adf3c7bc516a2ca73d53649b8c1a9e0a41389a48a0584e28",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 70,
+          "motivo": "origem do argumento em r.exec(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00907.java",
+      "hash_arquivo": "sha256:473c6f8e64ea381c7ff3ac99cd6a95885eeb245fc7ff25a72b98d15693435bcf",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 75,
+          "motivo": "origem do argumento em r.exec(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00910.java",
+      "hash_arquivo": "sha256:14580133912323e73aab31577036b908739a7e1d5af246b9eba387b9b31f18c4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00968.java",
+      "hash_arquivo": "sha256:cea244bbea8eb1d9e6b548fce8c125e60d0c2863ba7bdc60801fd127b5f2eb6a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 80,
+          "motivo": "origem do argumento em new ProcessBuilder(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00969.java",
+      "hash_arquivo": "sha256:8f9968d63e4f9a7689904ce21d16651819e5434d24a3e1e38ea9e20be8060347",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 80,
+          "motivo": "origem do argumento em new ProcessBuilder(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00970.java",
+      "hash_arquivo": "sha256:e32b9556e3fcee3b17e21c9509365dc009955992dd768fffee9e6638d1863a1c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 80,
+          "motivo": "origem do argumento em new ProcessBuilder(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00978.java",
+      "hash_arquivo": "sha256:9f57285d0c3445c727bd19b1f095d050551f866b51e39070ebf8c406f8cf1ced",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 89,
+          "motivo": "origem do argumento em r.exec(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00980.java",
+      "hash_arquivo": "sha256:c2f9be808f30e2f462c2cf85733b1c95e3bea1de3d1f0d8d107646cc8cf0fd44",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 77,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00983.java",
+      "hash_arquivo": "sha256:efc0020067ab426489873786689c6722fbc8e4c3ce908482f0e762065b4b8630",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 76,
+          "motivo": "origem do argumento em r.exec(cmd, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01067.java",
+      "hash_arquivo": "sha256:32b83d7d0950f3cb077613a1e3c84b90e44e50555e87d77ca9ad5c1a11118f33",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem do argumento em r.exec(cmd, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01182.java",
+      "hash_arquivo": "sha256:1363cce7ed2e2eacee5746406401bdc4d2ac3ee674f010f8920ddd964e2eac0a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 67,
+          "motivo": "origem do argumento em new ProcessBuilder(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01190.java",
+      "hash_arquivo": "sha256:9032daf5cd7960c6f4da6d579b58c786451ee9f230bf888c0e590c5f86dac30b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01269.java",
+      "hash_arquivo": "sha256:bd79fe6e7de91de03adb58401aa34f85598e86f4d7815fe5f4f162bb1ff59e07",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 62,
+          "motivo": "origem do argumento em pb.command(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01285.java",
+      "hash_arquivo": "sha256:40e580ca6ff57c36b15020c61ba8c2d8d3fc19d2ddf04ec9a080de8885c17b02",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "origem do argumento em r.exec(cmd + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01288.java",
+      "hash_arquivo": "sha256:0205eff0d846aff7cd34538bf78fee23751be323097220960ee1bb1e6632f25f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01362.java",
+      "hash_arquivo": "sha256:d07135924cfcc90ca55e0819ef687c7024bc36c1b7d6dc43b20c972832bec270",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 75,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01364.java",
+      "hash_arquivo": "sha256:d69abe69f7743466b942f0ad5b8afad57a01f451c6c1d6f2f536bb8e920a6848",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "origem do argumento em r.exec(cmd, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01365.java",
+      "hash_arquivo": "sha256:f92e7e97edf6c636a04422876a72e44968d9eb96b085cf542170514976d6978b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01430.java",
+      "hash_arquivo": "sha256:1a4b48dbb670cd162a7f6f37ba055c677faf9f700ccc5024bee124d88de5b344",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 74,
+          "motivo": "origem do argumento em new ProcessBuilder(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01441.java",
+      "hash_arquivo": "sha256:848e1be13d32ab4d236b971ab383b7a412411a3f3b5d87734b7bea267cd7cd5e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 83,
+          "motivo": "origem do argumento em r.exec(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01531.java",
+      "hash_arquivo": "sha256:8f3c4b340a4dae51fef0e67acb552af0fdd4eac8c5a0aec84b2ae083292d2f13",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01601.java",
+      "hash_arquivo": "sha256:404d797be5fa116abe2bd8e68c1a53ec2b0f144b92b48ae5daf19b53c4efc06e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 62,
+          "motivo": "origem do argumento em new ProcessBuilder(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01610.java",
+      "hash_arquivo": "sha256:c9058c998c6bef120b4fa127be22d8854abaa523c12956d7fecf6f93b5efa677",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01672.java",
+      "hash_arquivo": "sha256:39559f48de17001b28660ad33601c9fa10cd34240c8faa8b61de65f55e55af60",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 86,
+          "motivo": "origem do argumento em pb.command(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01685.java",
+      "hash_arquivo": "sha256:0db7ca6c6a034c803c1b8ff16c8e3614ea519a03990c62e399e88e0667cb9774",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 95,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01691.java",
+      "hash_arquivo": "sha256:ea224a145cf4852cca198846be0165d9afe5058a119ca51abe19106ec80bfe37",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 80,
+          "motivo": "origem do argumento em r.exec(cmd, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01779.java",
+      "hash_arquivo": "sha256:38f452d410043c6206a6f0ee8a8ca005a4aab66ad7cb5df84f305d381a3958e5",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem do argumento em pb.command(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01791.java",
+      "hash_arquivo": "sha256:4172a2d31d79f9f43ffb4ccc3e801cbc90f706e80e7f7bcebadaa4f63b5048d4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "origem do argumento em r.exec(cmd + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01794.java",
+      "hash_arquivo": "sha256:1f9f40b40fec06a487088d910d286c0a552956f43c3af097fe1b830f66f52e82",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 72,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01795.java",
+      "hash_arquivo": "sha256:09057a572d956be186907b1522805a0e7ebe1b4eda9b201d32b9cd9829b3c80d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01796.java",
+      "hash_arquivo": "sha256:728928057019eedc42130acb9f10aec4d688fb535cf86d1122aa93fbe642fcdc",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01852.java",
+      "hash_arquivo": "sha256:a1ce6e8ef3a1640b3cfaba399eb23bfdecaaf34dbe6541fcfd95bad9e7ce9ad6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 80,
+          "motivo": "origem do argumento em new ProcessBuilder(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01929.java",
+      "hash_arquivo": "sha256:f38935e192deff9bf2197843c1ce8539d946c6954b21f85e483e35121c627fea",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "origem do argumento em new ProcessBuilder(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01937.java",
+      "hash_arquivo": "sha256:0ed8f3226fa568a652497bfbe1d9beca8695bdfbc35eec9a6d8300b37e709814",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 62,
+          "motivo": "origem do argumento em r.exec(cmd + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01939.java",
+      "hash_arquivo": "sha256:5e66a84520fbaef2115c5f18c094222c8f89c1d3944d4b71d87211c19f6e6089",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 62,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01940.java",
+      "hash_arquivo": "sha256:e6f50881c661a05e1a21369848290843a2c218004ec9e102306d30db07edab37",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01941.java",
+      "hash_arquivo": "sha256:8696ec9e8366025433dad308f30e5e5a96b1f7b388275ebb3baf8705731b4180",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem do argumento em r.exec(cmd, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02069.java",
+      "hash_arquivo": "sha256:8e5e5e924fcd7f7a4176a382d53e486962f28a8a6cc58213e16ee7d01f34b4b8",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02070.java",
+      "hash_arquivo": "sha256:7beb71ddb1052916064b824dfedeaa28746c724e5bd6eba4e34f23754b330052",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem do argumento em r.exec(cmd, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02137.java",
+      "hash_arquivo": "sha256:77966f7a57bdeed32ba790816aaffc29fd87a38cbf177bce26bc7175648517e3",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 62,
+          "motivo": "origem do argumento em pb.command(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02148.java",
+      "hash_arquivo": "sha256:b04c03bbfcfdbd52c5a3f9a6703cda66812c1767317b3def4e4b84ec52d06c4f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 71,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02149.java",
+      "hash_arquivo": "sha256:2b0b26735dc68fed345b40fb9690a2ea4c0dc7339dd2b107b06810f560f97926",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 71,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02150.java",
+      "hash_arquivo": "sha256:598c12c4ad402ff2283828a06dcbd2eae7f3af2bbb5432ee0aef498fe14b45ad",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 71,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02152.java",
+      "hash_arquivo": "sha256:359fe70cf9c4aa762e63050323b994f2cfa50d19212b6bf748beb46a0f9cf484",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 71,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02154.java",
+      "hash_arquivo": "sha256:c96e8c99a5d4433ab3383eef8b536774b40e842980a3e512e023ea9b37dbef07",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02242.java",
+      "hash_arquivo": "sha256:d7263a7022d3db21a76cd849b37fb8750a105f05517fa848eb529c41c7a313d4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 66,
+          "motivo": "origem do argumento em pb.command(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02249.java",
+      "hash_arquivo": "sha256:e5bb8a7d6d5ae5115f8f17d4cb8891fd6d0e5139e6119da4d4746ef4ac1534ff",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem do argumento em r.exec(cmd + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02250.java",
+      "hash_arquivo": "sha256:4e74874575b2acf7266e723cf28968c38162a641b3a74e562fd23729869f8a70",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem do argumento em r.exec(cmd + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02251.java",
+      "hash_arquivo": "sha256:076988668be1cd6a2ad30f5da2f8e57ea6d4b24a3dfdaa1ba8d38347c64aacda",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem do argumento em r.exec(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02334.java",
+      "hash_arquivo": "sha256:2faf4b3a9154bc826c7c47f02ddebd7f20c08093940188217401caad5979f8eb",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 76,
+          "motivo": "origem do argumento em pb.command(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02336.java",
+      "hash_arquivo": "sha256:277e6fb6e881ea4cb8b480be795dbae5348dd65469a0dd00c4da4df1744ae7fd",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 76,
+          "motivo": "origem do argumento em pb.command(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02342.java",
+      "hash_arquivo": "sha256:264e34f0934804b62608e6a0a45a35628ad792150b70c3618872d591a6a2b5f7",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 72,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02428.java",
+      "hash_arquivo": "sha256:f62ab7282d668ce8d856fcbba55b492895f52f8455a87df8d9882c68f9dbe57c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "origem do argumento em r.exec(cmd + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02429.java",
+      "hash_arquivo": "sha256:73c367bdb4d6a17dc76ab37c3f01321506e5c921aa031d3bbea1c9e886b2f518",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 71,
+          "motivo": "origem do argumento em r.exec(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02431.java",
+      "hash_arquivo": "sha256:8bd0fb8ae5de227dd285a8a4df6e299169a2d6be601d12adb7df40d16a4e9ea6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02432.java",
+      "hash_arquivo": "sha256:a1b8a18576765cbe9b9cc3b5ef564ef9b512de2bcd959bba2d63c8ec5cf938cb",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02496.java",
+      "hash_arquivo": "sha256:47932196930634f62ab0d9da8d713bc3c6c6c6614ae2dffe7d4c10264b1ee334",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do argumento em pb.command(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02512.java",
+      "hash_arquivo": "sha256:eeebfc2e0f2e81e1eac2efed7d6d5f8323ad86e55d6622761ddbea00449a12ea",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02513.java",
+      "hash_arquivo": "sha256:b3be5f9202f2177bd54455be8f9b930be0ce8fcde79f1254c1620f716ee1d665",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02516.java",
+      "hash_arquivo": "sha256:a7d46270346466cd74804398cea3b4fc16b28bef8468d0a616a45461965b1c18",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "origem do argumento em r.exec(cmd, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02610.java",
+      "hash_arquivo": "sha256:fff5ea7b9abb823408d35d11d39869c52144f9a80872f3fbcb496396d2687579",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 95,
+          "motivo": "origem do argumento em r.exec(args, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02611.java",
+      "hash_arquivo": "sha256:181c3c8df2df632ca0b3a9ad827c8eef004fefe555ca96639be06940f0424c50",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 95,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02697.java",
+      "hash_arquivo": "sha256:afb35372b947e2399539625eb77eacac5f8c40d0a4919dc4a4715f7ec53e731f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem do argumento em pb.command(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02698.java",
+      "hash_arquivo": "sha256:480e954e1c653cf676c8447c87327cf23ba03a8a69fcd27c722310d7bf5a1a45",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem do argumento em pb.command(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 100,
+    "concluido": 0,
+    "parcial": 100,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}

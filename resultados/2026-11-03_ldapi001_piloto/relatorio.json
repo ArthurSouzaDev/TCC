@@ -1,0 +1,203 @@
+{
+  "execucao_id": "20261103T235904",
+  "iniciado_em": "2026-11-03T23:59:04-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "LDAPI001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe90",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe90/BenchmarkTest00012.java",
+      "hash_arquivo": "sha256:fede10eae38d579c376ccaaea92491c73028aa0feca0f7cdbcac6d98cbbc2da0",
+      "estado": "parcial",
+      "regras_executadas": [
+        "LDAPI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "LDAPI001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "origem do argumento em idc.search(base, filter, filters, sc) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe90/BenchmarkTest00630.java",
+      "hash_arquivo": "sha256:9a5a1750483181b280d0e865804dbc2f71fe83013cda546d6ee4a8e8038b2672",
+      "estado": "parcial",
+      "regras_executadas": [
+        "LDAPI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "LDAPI001",
+          "metodo": "doPost",
+          "linha": 82,
+          "motivo": "origem do argumento em idc.search(base, filter, sc) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe90/BenchmarkTest00860.java",
+      "hash_arquivo": "sha256:c7ed380a062796d8e8ef7b15003a64627343a9594af7b775839ba3b9e083eeea",
+      "estado": "parcial",
+      "regras_executadas": [
+        "LDAPI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "LDAPI001",
+          "metodo": "doPost",
+          "linha": 70,
+          "motivo": "origem do argumento em ctx.search(base, filter, filters, sc) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe90/BenchmarkTest00861.java",
+      "hash_arquivo": "sha256:bf15261895d0f210776c789104b62caed4b6903df6b4d4100a7f0c38bd9e0928",
+      "estado": "parcial",
+      "regras_executadas": [
+        "LDAPI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "LDAPI001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "origem do argumento em ctx.search(base, filter, sc) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe90/BenchmarkTest01023.java",
+      "hash_arquivo": "sha256:a5c958c4995b3fda56129215a569b7c1357aba9a56bc8da00fc8052c1db38338",
+      "estado": "parcial",
+      "regras_executadas": [
+        "LDAPI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "LDAPI001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do argumento em ctx.search(base, filter, filters, sc) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe90/BenchmarkTest01024.java",
+      "hash_arquivo": "sha256:fa4a0c5d3b897743884897217e11d0c63b1494ecea92c099eb9a54b78b269a1a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "LDAPI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "LDAPI001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do argumento em ctx.search(base, filter, filters, sc) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe90/BenchmarkTest01569.java",
+      "hash_arquivo": "sha256:fb68ae8ef03dbd1eb88210ed54c652419a2ba7c4c84e159b631860a4f827f05d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "LDAPI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "LDAPI001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "origem do argumento em ctx.search(base, filter, sc) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe90/BenchmarkTest01743.java",
+      "hash_arquivo": "sha256:08d57942a98696ed2ab4dc43b9c04dd6a9f7e3dfb1ae33c67a72a228c7fd70f2",
+      "estado": "parcial",
+      "regras_executadas": [
+        "LDAPI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "LDAPI001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "origem do argumento em ctx.search(base, filter, filters, sc) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe90/BenchmarkTest02037.java",
+      "hash_arquivo": "sha256:f231acc8a85c6141526f3967fc2bd67b0a6ef94cc4847a139f5c97f6a5873087",
+      "estado": "parcial",
+      "regras_executadas": [
+        "LDAPI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "LDAPI001",
+          "metodo": "doPost",
+          "linha": 69,
+          "motivo": "origem do argumento em idc.search(base, filter, filters, sc) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe90/BenchmarkTest02299.java",
+      "hash_arquivo": "sha256:8125b2d8df27fb9ceabaf4caf949207f3932783bdb0f121a281869ce49da84af",
+      "estado": "parcial",
+      "regras_executadas": [
+        "LDAPI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "LDAPI001",
+          "metodo": "doPost",
+          "linha": 72,
+          "motivo": "origem do argumento em ctx.search(base, filter, sc) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 10,
+    "concluido": 0,
+    "parcial": 10,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}
