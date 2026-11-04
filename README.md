@@ -4,7 +4,7 @@ Scanner estático **próprio**, escrito em Python, que sinaliza possíveis casos
 
 Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 
-> **Estado em 03/11/2026:** scanner SQLI001 sem IA, relatório JSON/CSV, avaliador, interpretação por IA (Gemini) e interface Streamlit implementados e testados (`pytest`). **Resultado no OWASP Benchmark: cobertura de 2% (2/100 casos concluídos)**, por causa do recorte linear (ver [docs/limitacoes.md](docs/limitacoes.md)). Marcos M1 a M5 em andamento; M6 (documentação) iniciado.
+> **Estado em 03/11/2026:** scanner SQLI001 sem IA, relatório JSON/CSV, avaliador, interpretação por IA (Gemini) e interface Streamlit implementados e testados (`pytest`). **Resultado no OWASP Benchmark: cobertura de 2% (2/100 casos concluídos)**, por causa do recorte linear (ver [docs/limitacoes.md](docs/limitacoes.md)). Marcos M1 a M7 do plano original concluídos; plano ampliado em [docs/Plano_de_Marcos_TCC1.1.md](docs/Plano_de_Marcos_TCC1.1.md). Guia passo a passo: [docs/como_executar.md](docs/como_executar.md).
 
 ---
 
@@ -143,34 +143,62 @@ O contrato completo ficará em `docs/contrato_SQLI001.md`.
 
 ## Formato do relatório técnico
 
-Exemplo **ilustrativo** (não é resultado de execução):
+Exemplo gerado pelo scanner real com `exemplos_dev/01_concatenado.java` (`execucao_id` e data ajustados para o exemplo; o relatório completo também traz `limitacoes_gerais`):
 
 ```json
 {
-  "execucao_id": "2026-11-05T14:00:00-03:00_ab12",
+  "execucao_id": "20261103T140000",
+  "iniciado_em": "2026-11-03T14:00:00-03:00",
   "versao_scanner": "0.1.0",
-  "versao_regras": "SQLI001@0.1.0",
-  "arquivo": "exemplos_dev/01_vulneravel.java",
-  "hash_arquivo": "sha256:...",
-  "estado": "concluido",
-  "achados": [
+  "versoes_regras": [
+    "SQLI001@0.1.0"
+  ],
+  "entrada": "exemplos_dev/01_concatenado.java",
+  "arquivos": [
     {
-      "id": "F-0001",
-      "regra": "SQLI001",
-      "cwe": 89,
-      "linhas": [3, 4, 5],
-      "fonte": "request.getParameter(\"id\") (linha 3)",
-      "destino": "stmt.executeQuery(sql) (linha 5)",
-      "percurso": ["id <- fonte", "sql <- concatenação com id"],
-      "evidencia": "stmt.executeQuery(sql);",
-      "motivo": "Valor externo concatenado na consulta que chega a executeQuery."
+      "arquivo": "exemplos_dev/01_concatenado.java",
+      "hash_arquivo": "sha256:1f1dfcf440fc3bfdb2b9c4212406a24fad5e2bee4e39cd004f2e4ec593f880ee",
+      "estado": "concluido",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0001",
+          "regra": "SQLI001",
+          "cwe": 89,
+          "metodo": "buscar",
+          "linhas": [
+            7,
+            8,
+            9
+          ],
+          "fonte": "request.getParameter(\"id\") (linha 7)",
+          "destino": "stmt.executeQuery(sql) (linha 9)",
+          "percurso": [
+            "id <- request.getParameter(\"id\") (linha 7)",
+            "sql <- \"SELECT * FROM users WHERE id = '\" + id + \"'\" (linha 8)"
+          ],
+          "evidencia": "stmt.executeQuery(sql)",
+          "motivo": "Valor externo chega à consulta passada a um destino SQL."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
     }
   ],
-  "limitacoes": []
+  "cobertura": {
+    "total": 1,
+    "concluido": 1,
+    "parcial": 0,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  }
 }
 ```
 
-Estados possíveis: `concluido`, `parcial`, `erro_parsing`, `nao_suportado`. **Um relatório sem achados e com estado `parcial` não significa código seguro.**
+Estados possíveis por arquivo: `concluido`, `parcial`, `erro_parsing`, `nao_suportado`, `erro_interno`. **Um relatório sem achados e com estado `parcial` não significa código seguro.**
 
 ## Escopo e limites
 
@@ -238,7 +266,7 @@ py -m venv .venv
 
 **IA (opcional):** copie `.env.example` para `.env` e preencha `GEMINI_API_KEY` e `GEMINI_MODEL`. O `.env` nunca vai para o Git. Sem chave, o scanner e o relatório técnico funcionam normalmente.
 
-**Benchmark (avaliação):** `git clone https://github.com/OWASP-Benchmark/BenchmarkJava dados/benchmark/BenchmarkJava`, depois `git -C dados/benchmark/BenchmarkJava checkout 1fa16b84f77a438a7b7c929f0e67b947b0766861`. Avaliação: `.venv\Scripts\python.exe tools/piloto_benchmark.py --n 50 --semente 2026 --excluir resultados/2026-11-03_piloto/metricas.json --saida resultados/<pasta>` e `.venv\Scripts\python.exe tools/analise_erros.py resultados/<pasta>`.
+**Benchmark (avaliação):** `git clone https://github.com/OWASP-Benchmark/BenchmarkJava dados/benchmark/BenchmarkJava`, depois `git -C dados/benchmark/BenchmarkJava checkout 1fa16b84f77a438a7b7c929f0e67b947b0766861`. Avaliação: `.venv\Scripts\python.exe tools/piloto_benchmark.py --cwe 89 --regras SQLI001 --n 50 --semente 2026 --excluir resultados/2026-11-03_piloto/metricas.json --saida resultados/<pasta>` e `.venv\Scripts\python.exe tools/analise_erros.py resultados/<pasta> --cwe 89`.
 
 ## Visão futura
 

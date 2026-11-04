@@ -50,7 +50,7 @@
 ## 2026-11-03 (roadmap de vulnerabilidades)
 
 - **Marco e objetivo da sessão:** planejamento a pedido do usuário: incluir mais vulnerabilidades nos planos totais.
-- **Arquivos alterados e commit:** `docs/roadmap_vulnerabilidades.md` (novo), `README.md`, `docs/estrutrura.md`, `docs/decisoes.md`.
+- **Arquivos alterados e commit:** `docs/roadmap_vulnerabilidades.md` (novo), `README.md`, `docs/estrutura.md`, `docs/decisoes.md`.
 - **Verificações executadas e evidências:** contagens por categoria/CWE extraídas do gabarito do Benchmark.
 - **Pendências ou bloqueios:** aprovação do orientador. O PDF "Plano de Marcos do TCC 1" é externo e **não foi alterado**.
 - **Próxima tarefa:** M7 (instalação limpa e ensaio).
@@ -64,3 +64,12 @@
 - **Informações relatadas ainda não verificadas:** aprovação do orientador; correções não revalidadas em nova instalação limpa; demonstração não cronometrada com humano.
 - **Pendências ou bloqueios:** aprovação do orientador (condiciona M8 a M10).
 - **Próxima tarefa:** M8 (parametrizar piloto por CWE; HASH001 e WEAKRAND001), somente após a aprovação.
+
+## 2026-11-03 (orquestração de agentes)
+
+- **Marco e objetivo da sessão:** M7 concluído; delegação a 3 agentes (guia de execução, XSS, demais vulnerabilidades).
+- **Arquivos alterados e commit:** `docs/como_executar.md` (agente), correções de README/parser/scanner, renomeação `docs/estrutura.md`, refactor das tools por CWE (`529f0f9`).
+- **Verificações executadas e evidências:** `pytest` 27 passed; `--regras XXX` retorna mensagem e saída 2; erro de parsing mostra a linha.
+- **Informações relatadas ainda não verificadas:** guia não testou a interface em navegador nem a IA real.
+- **Pendências ou bloqueios:** agentes XSS e Fases A/B em andamento em worktrees; integração (merge, conflito esperado em `src/regras/__init__.py`) depois.
+- **Próxima tarefa:** validar e integrar as entregas dos agentes.

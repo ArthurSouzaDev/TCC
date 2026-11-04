@@ -85,7 +85,7 @@ Outros erros e ocorrências do dia:
 
 ## 2026-11-03 · Roadmap de novas vulnerabilidades
 - Criado `docs/roadmap_vulnerabilidades.md`: 10 vulnerabilidades além de SQL Injection, todas com categoria no OWASP Benchmark (contagens extraídas do `expectedresults-1.2.csv`), em fases: A (regras de padrão: CWE 330, 328, 327, 614), B (fluxo reaproveitando `fluxo.py`: CWE 78, 22, 90, 643, 501) e C (XSS, CWE 79).
-- **Não altera o escopo do TCC 1** (continua só SQLI001; XSS e demais são TCC 2, a confirmar com o orientador). README e `docs/estrutrura.md` atualizados para apontar o roadmap.
+- **Não altera o escopo do TCC 1** (continua só SQLI001; XSS e demais são TCC 2, a confirmar com o orientador). README e `docs/estrutura.md` atualizados para apontar o roadmap.
 - Hipótese registrada, **não medida**: regras de padrão devem ter cobertura maior que as de fluxo no Benchmark. Precisa de piloto antes de ser afirmada.
 - Mudanças de arquitetura identificadas e não feitas: regras de ausência (COOKIE001), rastrear objeto por variável, tipos, parametrizar `tools/piloto_benchmark.py` por CWE.
 - Pendente: decidir com o orientador se alguma regra da Fase A entra no TCC 1 (poderia mitigar a cobertura de 2%).
@@ -116,3 +116,14 @@ Não encontrado: arquivos faltando no clone, dependências fora do `requirements
 - Criado `docs/Plano_de_Marcos_TCC1.1.md` (M7 a M12, ~84 h até 15/12) incorporando as Fases A, B e C do roadmap, **condicionado à aprovação do orientador**; sem aprovação até 10/11, M8 a M10 não começam. O PDF original não foi alterado.
 - Criado `docs/demonstracao.md` (roteiro de 8 min, plano B) e `demo/` com um caso não suportado (`if`, vulnerável de verdade e mesmo assim `parcial`) e um `nao_suportado`. A cronometragem real com a pessoa apresentando **não foi feita**.
 - Orquestração: um agente independente validou a instalação limpa; o orquestrador corrigiu os achados.
+
+## 2026-11-03 · Guia de execução e inconsistências corrigidas
+- Um agente criou `docs/como_executar.md`, executando cada comando (27 testes, scanner em `exemplos_dev/` e `demo/`, piloto e análise do Benchmark). **Não verificado pelo agente:** a interface Streamlit aberta em navegador e cada botão (o comando de encerrar o servidor foi bloqueado pelo classificador de permissão, e a verificação foi abandonada sem deixar servidor rodando) e a chamada real à IA.
+- Inconsistências que o agente encontrou e que foram tratadas:
+  1. README mandava rodar `piloto_benchmark.py` sem `--regras` (agora obrigatório, desde o refactor `529f0f9`): README corrigido (`--cwe 89 --regras SQLI001`).
+  2. `resultados/2026-11-03_avaliacao_final/metricas.json` e o piloto têm o formato antigo (`benchmark_total_cwe89`, sem `cwe`/`regras`): **mantidos como foram gerados** (resultado original preservado; só os novos usam o formato atual).
+  3. `--regras` com id inexistente dava traceback: agora mensagem de erro e saída 2.
+  4. README com estado desatualizado e relatório "ilustrativo" divergente do real: estado atualizado; exemplo agora é a saída real do scanner.
+  5. `docs/estrutrura.md` (erro de digitação) renomeado para `docs/estrutura.md`, com referências atualizadas.
+  7. Erro de parsing com trecho vazio (`erro de sintaxe na linha 3: ''`): agora mostra a linha do erro.
+- Pendente (item 6 do agente): cada regra nova exige uma linha em `src/regras/__init__.py`; as branches paralelas (XSS e demais regras) vão conflitar nessa linha no merge. Será resolvido manualmente na integração.

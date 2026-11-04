@@ -87,16 +87,20 @@ def parsear(codigo: str) -> ArquivoJava:
     dados = codigo.encode("utf-8")
     arvore = _PARSER.parse(dados)
     if arvore.root_node.has_error:
-        raise _primeiro_erro(arvore.root_node)
+        raise _primeiro_erro(arvore.root_node, codigo)
     metodos: list[Metodo] = []
     _coletar_metodos(arvore.root_node, metodos)
     return ArquivoJava(metodos=tuple(metodos))
 
 
-def _primeiro_erro(no: Node) -> ErroParsing:
+def _primeiro_erro(no: Node, root_texto: str = "") -> ErroParsing:
     achado = _procurar_erro(no)
     alvo = achado or no
-    texto = alvo.text.decode("utf-8", "replace")[:60] if alvo.text else ""
+    texto = alvo.text.decode("utf-8", "replace").strip()[:60] if alvo.text else ""
+    if not texto:  # nó vazio (token ausente): mostra a linha do erro
+        linhas = root_texto.splitlines()
+        i = alvo.start_point[0]
+        texto = linhas[i].strip()[:60] if i < len(linhas) else ""
     return ErroParsing(alvo.start_point[0] + 1, texto)
 
 

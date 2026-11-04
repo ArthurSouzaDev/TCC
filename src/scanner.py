@@ -108,7 +108,11 @@ def main(argv: list[str] | None = None) -> int:
     if not args.entrada.exists():
         print(f"entrada não encontrada: {args.entrada}", file=sys.stderr)
         return 2
-    rel = analisar_pasta(args.entrada, args.regras)
+    try:
+        rel = analisar_pasta(args.entrada, args.regras)
+    except KeyError as e:
+        print(f"{e.args[0]}", file=sys.stderr)
+        return 2
     c = rel.cobertura
     print(f"{c.total} arquivo(s): {c.concluido} concluído(s), {c.parcial} parcial(is), "
           f"{c.erro_parsing} erro(s) de parsing, {c.nao_suportado} não suportado(s), "
