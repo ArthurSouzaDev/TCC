@@ -71,6 +71,8 @@ def interpretar(
             erro = f"resposta inválida: {e}"
         except Exception as e:  # timeout, cota, rede
             erro = f"{type(e).__name__}: {e}"
+            if "429" in erro or "RESOURCE_EXHAUSTED" in erro:
+                break  # cota esgotada: repetir só gasta mais cota
         if feitas < tentativas:
             time.sleep(espera_s)
     tempo = round(time.monotonic() - inicio, 3)

@@ -53,3 +53,14 @@ def test_sem_achados_nao_chama_a_ia():
         raise AssertionError("não deveria chamar")
 
     assert interpretar(rel, proibido, "fake").status == "ok"
+
+
+def test_cota_esgotada_nao_repete():
+    chamadas = []
+
+    def cota(p):
+        chamadas.append(1)
+        raise RuntimeError("429 RESOURCE_EXHAUSTED: quota")
+
+    r = interpretar(relatorio(), cota, "fake", tentativas=3, espera_s=0)
+    assert r.status == "falha" and r.tentativas == 1 and len(chamadas) == 1

@@ -1,6 +1,6 @@
 # Análise dos casos parciais
 
-Execução: `resultados/2026-11-03_cmdi001_piloto` (20 arquivos)
+Execução: `resultados/2026-11-03_cmdi001_piloto_v1` (20 arquivos)
 
 ## Estado por classe real
 
@@ -14,9 +14,9 @@ Execução: `resultados/2026-11-03_cmdi001_piloto` (20 arquivos)
 | limitação | arquivos |
 |---|---|
 | construção não analisada: if | 19 |
-| origem da consulta indeterminada em destino: exec | 12 |
-| origem da consulta indeterminada em destino: ? | 5 |
-| origem da consulta indeterminada em destino: command | 3 |
+| origem do argumento indeterminado(a) em: exec | 12 |
+| origem do argumento indeterminado(a) em: new new ProcessBuilder | 5 |
+| origem do argumento indeterminado(a) em: command | 3 |
 | construção não analisada: switch | 2 |
 | construção não analisada: while | 1 |
 

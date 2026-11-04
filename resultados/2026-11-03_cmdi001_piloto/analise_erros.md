@@ -13,14 +13,14 @@ Execução: `resultados/2026-11-03_cmdi001_piloto` (20 arquivos)
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: exec | 12 |
-| origem da consulta indeterminada em destino: ? | 5 |
-| origem da consulta indeterminada em destino: command | 3 |
+| origem do argumento indeterminado(a) em: exec | 12 |
+| origem do argumento indeterminado(a) em: new new ProcessBuilder | 5 |
+| origem do argumento indeterminado(a) em: command | 3 |
 
 ## Primeira limitação de cada arquivo
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: exec | 12 |
-| origem da consulta indeterminada em destino: ? | 5 |
-| origem da consulta indeterminada em destino: command | 3 |
+| origem do argumento indeterminado(a) em: exec | 12 |
+| origem do argumento indeterminado(a) em: new new ProcessBuilder | 5 |
+| origem do argumento indeterminado(a) em: command | 3 |

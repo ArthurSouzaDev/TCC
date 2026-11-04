@@ -97,3 +97,12 @@
 - **Informações relatadas ainda não verificadas:** que o agente não leu `.java` do Benchmark; resultados de CMDI, PATH, LDAPI, XPATH e TRUST não reexecutados por mim; aprovação do orientador.
 - **Pendências ou bloqueios:** orientador; revisão humana da IA (agora há relatórios com achados das regras de padrão); motor de fluxo (ramos, coleções).
 - **Próxima tarefa:** PR/merge para `main`; issues; revisão humana da IA.
+
+## 2026-11-04 (restante das fases)
+
+- **Marco e objetivo da sessão:** M11/M12: reexecutar avaliações de fluxo, relatório de avaliação, preparar revisão da IA, revalidar instalação limpa, documentação.
+- **Arquivos alterados e commit:** `tools/{revisao_ia,relatorio_avaliacao,analise_erros}.py`, `src/interpretador_ia.py` (sem retry em 429), `tests/test_interpretador.py`, `docs/{relatorio_avaliacao,como_executar,decisoes,progresso}.md`, `resultados/2026-11-04_revisao_ia/`.
+- **Verificações executadas e evidências:** `pytest` 117 passed; reexecução das 5 avaliações de fluxo idêntica; instalação limpa revalidada por agente independente.
+- **Informações relatadas ainda não verificadas:** interface em navegador; aprovação do orientador; por que a quota cita `gemini-3.6-flash`.
+- **Pendências ou bloqueios:** chave de API em Free Tier (20 req/dia): 12 das 20 explicações da revisão faltam; revisão humana; demonstração cronometrada; orientador; motor de fluxo (#20); tag final.
+- **Próxima tarefa:** após billing/cota, rodar `tools/revisao_ia.py` de novo (retoma só as falhas); revisor humano preenche a planilha.

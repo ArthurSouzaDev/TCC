@@ -264,7 +264,7 @@ Estado em 04/11/2026: 11 regras registradas (`REGRAS`), 116 testes passando. Ava
 - HASH001 e CMDI001 foram alteradas depois do piloto; o processo (e a nova amostra de CMDI001) está em `docs/decisoes/fases_a_b.md`.
 - Resultados reproduzidos de forma independente pelo orquestrador (mesma amostra e mesmas contagens) para WEAKRAND001, HASH001, CRYPTO001, COOKIE001, SQLI001 e XSS001. As demais não foram reexecutadas.
 
-Detalhes: [docs/limitacoes.md](docs/limitacoes.md), [docs/decisoes/fases_a_b.md](docs/decisoes/fases_a_b.md), [docs/decisoes/xss.md](docs/decisoes/xss.md).
+Tabela completa (piloto e final de todas as regras): [docs/relatorio_avaliacao.md](docs/relatorio_avaliacao.md). Detalhes: [docs/limitacoes.md](docs/limitacoes.md), [docs/decisoes/fases_a_b.md](docs/decisoes/fases_a_b.md), [docs/decisoes/xss.md](docs/decisoes/xss.md).
 
 ## Como executar
 

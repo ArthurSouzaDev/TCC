@@ -14,9 +14,9 @@ Execução: `resultados/2026-11-03_xss_avaliacao_final` (100 arquivos)
 | limitação | arquivos |
 |---|---|
 | construção não analisada: if | 85 |
-| origem da consulta indeterminada em destino: getWriter | 83 |
+| origem do valor escrito indeterminado(a) em: getWriter | 83 |
 | construção não analisada: while | 14 |
-| origem da consulta indeterminada em destino: format | 7 |
+| origem do valor escrito indeterminado(a) em: format | 7 |
 | construção não analisada: switch | 4 |
 
 ## Primeira limitação de cada arquivo
@@ -25,5 +25,5 @@ Execução: `resultados/2026-11-03_xss_avaliacao_final` (100 arquivos)
 |---|---|
 | construção não analisada: if | 71 |
 | construção não analisada: while | 14 |
-| origem da consulta indeterminada em destino: getWriter | 14 |
-| origem da consulta indeterminada em destino: format | 1 |
+| origem do valor escrito indeterminado(a) em: getWriter | 14 |
+| origem do valor escrito indeterminado(a) em: format | 1 |

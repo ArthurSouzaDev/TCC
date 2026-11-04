@@ -14,10 +14,10 @@ Execução: `resultados/2026-11-03_xss_piloto` (20 arquivos)
 | limitação | arquivos |
 |---|---|
 | construção não analisada: if | 19 |
-| origem da consulta indeterminada em destino: getWriter | 18 |
+| origem do valor escrito indeterminado(a) em: getWriter | 18 |
 | construção não analisada: while | 1 |
 | construção não analisada: switch | 1 |
-| origem da consulta indeterminada em destino: format | 1 |
+| origem do valor escrito indeterminado(a) em: format | 1 |
 
 ## Primeira limitação de cada arquivo
 

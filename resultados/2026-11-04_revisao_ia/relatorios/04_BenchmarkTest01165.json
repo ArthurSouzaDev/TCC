@@ -1,0 +1,49 @@
+{
+  "execucao_id": "20261103T234743",
+  "iniciado_em": "2026-11-03T23:47:43-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "HASH001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe328/BenchmarkTest01165.java",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe328/BenchmarkTest01165.java",
+      "hash_arquivo": "sha256:87f778b11c899a1cd7305e7ede2f20a98ca1e055363041a3622dbae0a89f4e5b",
+      "estado": "concluido",
+      "regras_executadas": [
+        "HASH001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0001",
+          "regra": "HASH001",
+          "cwe": 328,
+          "metodo": "doPost",
+          "linhas": [
+            56
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.security.MessageDigest.getInstance(\"SHA1\", \"SUN\") (linha 56)",
+          "percurso": [],
+          "evidencia": "java.security.MessageDigest.getInstance(\"SHA1\", \"SUN\")",
+          "motivo": "Algoritmo de hash fraco (SHA1) em MessageDigest.getInstance."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 1,
+    "concluido": 1,
+    "parcial": 0,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}

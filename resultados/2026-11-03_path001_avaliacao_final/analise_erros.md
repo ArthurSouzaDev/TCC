@@ -13,14 +13,18 @@ Execução: `resultados/2026-11-03_path001_avaliacao_final` (100 arquivos)
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: ? | 84 |
-| origem da consulta indeterminada em destino: get | 10 |
+| origem do argumento indeterminado(a) em: new File | 63 |
+| origem do argumento indeterminado(a) em: new FileInputStream | 22 |
+| origem do argumento indeterminado(a) em: new FileOutputStream | 21 |
+| origem do argumento indeterminado(a) em: get | 10 |
 | construção não analisada: try-with-resources | 6 |
 
 ## Primeira limitação de cada arquivo
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: ? | 84 |
-| origem da consulta indeterminada em destino: get | 10 |
+| origem do argumento indeterminado(a) em: new File | 63 |
+| origem do argumento indeterminado(a) em: new FileOutputStream | 13 |
+| origem do argumento indeterminado(a) em: get | 10 |
+| origem do argumento indeterminado(a) em: new FileInputStream | 8 |
 | construção não analisada: try-with-resources | 6 |

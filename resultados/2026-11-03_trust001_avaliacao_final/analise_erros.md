@@ -13,10 +13,10 @@ Execução: `resultados/2026-11-03_trust001_avaliacao_final` (60 arquivos)
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: getSession | 60 |
+| origem do argumento indeterminado(a) em: getSession | 60 |
 
 ## Primeira limitação de cada arquivo
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: getSession | 60 |
+| origem do argumento indeterminado(a) em: getSession | 60 |

@@ -14,10 +14,10 @@ Execução: `resultados/2026-11-03_weakrand001_avaliacao_final` (100 arquivos)
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: nextBytes | 6 |
+| origem do gerador indeterminado(a) em: nextBytes | 6 |
 
 ## Primeira limitação de cada arquivo
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: nextBytes | 6 |
+| origem do gerador indeterminado(a) em: nextBytes | 6 |

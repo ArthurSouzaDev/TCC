@@ -15,10 +15,10 @@ Execução: `resultados/2026-11-03_crypto001_piloto` (20 arquivos)
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: getInstance | 5 |
+| transformação indeterminado(a) em: getInstance | 5 |
 
 ## Primeira limitação de cada arquivo
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: getInstance | 5 |
+| transformação indeterminado(a) em: getInstance | 5 |

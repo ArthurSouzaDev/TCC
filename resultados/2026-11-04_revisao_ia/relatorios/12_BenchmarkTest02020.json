@@ -1,0 +1,49 @@
+{
+  "execucao_id": "20261103T235102",
+  "iniciado_em": "2026-11-03T23:51:02-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "CRYPTO001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe327/BenchmarkTest02020.java",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02020.java",
+      "hash_arquivo": "sha256:0eb24eef785ee5d334c8e6d10d91faf78a5df9ff2bcc933175e102b4fd5bf5be",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0001",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            67
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 67)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 1,
+    "concluido": 1,
+    "parcial": 0,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}
