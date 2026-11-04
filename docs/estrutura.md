@@ -34,6 +34,8 @@ scanner-sqli-java/
 └── docs/
     ├── contrato_SQLI001.md
     ├── decisoes.md
+    ├── limitacoes.md
+    ├── roadmap_vulnerabilidades.md
     └── progresso.md
 ```
 
@@ -111,7 +113,7 @@ Onde ficam as regras de detecção. É aqui que mora a parte "própria" do scann
 | `base.py` | A interface `Regra` (id, CWE, nome, método `analisar`) e o registro `REGRAS`, que lista as regras disponíveis. É o que torna possível a revisão geral ou dedicada. |
 | `sqli.py` | A regra SQLI001: lista de fontes, lista de destinos SQL, critério de achado e casos de análise parcial. Segue o contrato de `docs/contrato_SQLI001.md`. |
 
-Uma vulnerabilidade nova (ex.: `xss.py`) entra como um arquivo novo nesta pasta mais uma linha no registro, sem alterar o scanner.
+Uma vulnerabilidade nova (ex.: `xss.py`, `cmdi.py`, `hash.py`) entra como um arquivo novo nesta pasta mais uma linha no registro, sem alterar o scanner. As vulnerabilidades planejadas, por fase, estão em `docs/roadmap_vulnerabilidades.md`.
 
 **Proibido aqui:** consultar rótulos, nomes de arquivo ou IDs do OWASP Benchmark. A regra precisa funcionar só olhando o código.
 

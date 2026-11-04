@@ -1,0 +1,137 @@
+# Decisões
+
+## 2026-10-20 · Docker
+Docker não adotado no TCC 1; reprodutibilidade garantida por venv e dependências fixadas. Dockerfile opcional no M7 se houver folga ou problema de instalação do parser; obrigatório em uma eventual versão web. (Detalhes em `decisoes/docker.md`.)
+
+## 2026-11-03 · Biblioteca de parsing: tree-sitter (`tree-sitter` 0.26.0 + `tree-sitter-java` 0.23.5)
+Piloto com `javalang` 0.13.0 e `tree-sitter`, nos 5 exemplos e em um arquivo malformado (`exemplos_dev/06_malformado.java`):
+
+| | javalang | tree-sitter |
+|---|---|---|
+| Lê os 5 exemplos com linhas corretas | sim | sim |
+| Rejeita o malformado | sim (exceção) | sim (`has_error`) |
+| Instalação (Windows, Python 3.14) | pip, puro Python | pip, wheel binário, sem compilador |
+| Gramática | Java até 8; sem manutenção ativa | Java moderno, mantida |
+| Posição (linha) | só em alguns nós | em todos os nós |
+| Licença | MIT | MIT |
+
+Escolhido o tree-sitter. O risco de dependência nativa do `docker.md` não se materializou no piloto (wheel disponível); reavaliar no M7. A biblioteca fica isolada em `src/parser_java.py`.
+
+## 2026-11-03 · Ambiguidades do plano resolvidas na implementação
+- Sem análise de tipos: destinos SQL são reconhecidos pelo nome do método (ver contrato).
+- `try` sem recursos é analisado linearmente; `catch`/`finally` apenas invalidam variáveis que escrevem, sem tornar o arquivo parcial.
+
+## Pendentes
+- [ ] Orientador aprovar o recorte (XSS fora, fluxo linear em um método)
+- [ ] Modelo de IA (após piloto no M4)
+- [ ] Tamanho da amostra final e commit do Benchmark (M3)
+
+## 2026-11-03 · OWASP Benchmark e critério de avaliação
+- Benchmark clonado em `dados/benchmark/BenchmarkJava` (fora do Git, ver `.gitignore`), **commit `1fa16b84f77a438a7b7c929f0e67b947b0766861`**. Para reproduzir: `git clone https://github.com/OWASP-Benchmark/BenchmarkJava dados/benchmark/BenchmarkJava` e `git -C dados/benchmark/BenchmarkJava checkout 1fa16b84f77a438a7b7c929f0e67b947b0766861`. Gabarito: `expectedresults-1.2.csv`, filtro CWE 89.
+- Critério de contagem do avaliador: achado → positivo previsto (mesmo em arquivo `parcial`, pois o achado existe); sem achado e `concluido` → negativo; sem achado e `parcial`/erro/não suportado → **não avaliado**, só entra na cobertura (nunca é contado como negativo).
+
+## 2026-11-03 · Resultado do piloto no Benchmark: cobertura 0/20
+Amostra: 10 vulneráveis + 10 seguros sorteados com semente 42 (`tools/piloto_benchmark.py`; resultados em `resultados/2026-11-03_piloto/`). **Os 20 arquivos ficaram `parcial` sem achado: TP=FP=TN=FN=0, cobertura 0%.**
+
+Causas (contagem de limitações): `if` (23), `while` (3), `switch` (2), `for` (1) e consultas de origem indeterminada (valor passado por método auxiliar ou ternário). Os casos do Benchmark escondem o fluxo atrás de desvios, laços e ternários, e vários usam destinos fora da lista (`JdbcTemplate`).
+
+Isto é o risco "poucos casos do Benchmark dentro do suporte" do plano. As respostas previstas são declarar a cobertura com transparência e discutir o recorte com o orientador. **Nenhuma regra foi alterada para cobrir o piloto**, para preservar a separação entre desenvolvimento e avaliação.
+
+Decisão pendente (do autor): (a) manter o recorte e reportar cobertura ~0% no Benchmark, avaliando as métricas em `exemplos_dev/` e em casos próprios; (b) ampliar o suporte (tratar `if`/ternário de forma conservadora, ou fluxo entre ramos) e reamostrar; (c) trocar o corpus de avaliação por um conjunto compatível com fluxo linear. Atenção: ajustar o scanner olhando os casos do piloto contamina a amostra; se (b), sortear uma amostra nova e disjunta para a avaliação final.
+
+## 2026-11-03 · M4: interpretador de IA
+- Implementado com cliente injetável (`src/interpretador_ia.py`); validação de IDs inventados/duplicados, retry limitado, falha da API devolve `status="falha"` e o relatório segue intacto. Testado com cliente falso (5 testes).
+- **Não verificado:** a integração real com o Gemini (`cliente_gemini`). A página de documentação consultada trouxe nomes de modelo e endpoint inconsistentes com o esperado; conferir manualmente SDK, saída estruturada, limites e preços antes de usar. Preços/free tier lidos na página (não confirmados): modelos Flash-Lite com camada gratuita; o free tier pode usar os dados para melhorar produtos do Google.
+- Modelo de IA: pendente (escolher após piloto com chave real).
+
+## 2026-11-03 · M5: interface e avaliação final do scanner
+- `app.py` (Streamlit) implementado: selecionar código, revisão geral/dedicada, relatório, pedir explicação, exportar JSON/CSV. Modo sem API verificado por teste (`tests/test_app.py`).
+- Integração Gemini: o schema do Pydantic (`additionalProperties`) é recusado pela API; usado schema simples em `SCHEMA_GEMINI`, validação estrita continua local. Com a correção a requisição é aceita, mas a chamada retorna **403: "free tier is not available for this project"** (modelo `gemini-3.8-flash` do `.env`). É preciso ativar billing no projeto da chave, ou usar chave de outro projeto/outro modelo. Plano: "testar outro modelo por API; o scanner segue sem IA".
+- Avaliação final do scanner (amostra fixada: 50 vulneráveis + 50 seguros, semente 2026, disjunta do piloto; `resultados/2026-11-03_avaliacao_final/`): **cobertura 2% (2/100 concluídos, ambos TN); 98 parciais**. TP=FP=FN=0; precisão, recall e F1 indefinidos. Nenhuma regra foi ajustada com base nesses casos.
+- Revisão humana da IA (20 relatórios): **não feita**, bloqueada pela API e porque o Benchmark gerou 0 achados; só `exemplos_dev` tem achado.
+
+## 2026-11-03 · Registro de erros e tentativas (API Gemini)
+Cronologia, para o texto do TCC e para não repetir tentativas:
+
+| # | Tentativa | Resultado | Causa / ação |
+|---|---|---|---|
+| 1 | `gemini-3.8-flash`, `response_schema=RespostaIA` (Pydantic) | 400 INVALID_ARGUMENT: `Unknown name "additional_properties"` | O modelo Pydantic usa `extra="forbid"`, que gera `additionalProperties`; a API recusa. **Correção:** `SCHEMA_GEMINI` simples em `src/interpretador_ia.py`; validação estrita segue local (`RespostaIA`). |
+| 2 | `gemini-3.8-flash`, schema simples | 403 PERMISSION_DENIED: "free tier is not available for this project" | Restrição do **projeto** da chave (exige billing), não do modelo. |
+| 3 | `gemini-3.5-flash` (usuário trocou no `.env`) | Mesmo 403, ~0,5 s | Confirma que a causa é o projeto/billing. Trocar de modelo não resolve. |
+
+Outros erros e ocorrências do dia:
+- Comando de shell com heredocs aninhados falhou com "unexpected EOF" e não gravou nada; refeito com a ferramenta de escrita (sem perda).
+- Consulta à documentação do Gemini (`ai.google.dev`) redirecionou para `aistudio.google.com` e trouxe nomes de modelo e endpoint inconsistentes (`interactions.create`); não foi usada como fonte para fixar o SDK. O SDK efetivamente usado é `google-genai` 2.34.0, validado por execução real (requisição aceita).
+- O snapshot inicial indicava a branch `ArthurSouzaDev/staghorn`, mas a worktree estava em `ArthurSouzaDev/login-flow`; a branch `staghorn` não existia. Confirmado com o usuário e criada a partir de `login-flow` (mesmo commit base `82cf7d5`).
+- Caminhos temporários (`%TEMP%`) apareciam nos relatórios do piloto; corrigido usando `resultados/tmp/amostra_piloto` (fora do Git).
+- `exemplos_dev/01_concatenado.java` tinha o rótulo da fonte na linha errada (6 em vez de 7); corrigido.
+
+**Estado:** chamada real à IA ainda não obteve resposta; explicações reais e revisão humana da IA permanecem pendentes até haver billing ou chave de outro projeto.
+
+## 2026-11-03 · API Gemini validada (causa do 403 encontrada)
+- **Causa dos erros 2 e 3 da tabela acima:** a chave pertencia a uma conta/projeto **free** incorreta. Após o usuário trocar para a conta **PRO**, a autenticação passou.
+- 4 · `gemini-3.8-flash`, 1 tentativa: **503 UNAVAILABLE** ("high demand"), 12,6 s. Erro transitório do servidor, não de configuração.
+- 5 · `gemini-3.8-flash`, 3 tentativas com espera de 5 s: 503 nas três (50 s no total). O comportamento de falha segura funcionou (status `falha`, relatório intacto).
+- 6 · `gemini-3.5-flash`, 1 tentativa: **OK em 7,1 s**. Uma explicação para F-0001 (`exemplos_dev/01_concatenado.java`), ID válido, sem rejeitadas, correção sugerida com `PreparedStatement`. Registro bruto: `resultados/2026-11-03_piloto_ia/interpretacao_gemini-3.5-flash.json`.
+- **Decisão:** usar `gemini-3.5-flash` enquanto o 3.8 estiver sobrecarregado (a escolha final do modelo segue pendente para o piloto de interpretação do M4, com mais casos). O `.env` do usuário ainda aponta para `gemini-3.8-flash`.
+- Observação: o texto saiu com acentos corrompidos apenas no terminal do Windows (cp1252); o JSON gravado está em UTF-8 correto.
+- Verificação adicional pendente: o piloto tem 1 achado só; a qualidade das explicações precisa ser avaliada em mais relatórios (M5, revisão humana), o que depende de casos com achados (ver cobertura de 2%).
+
+## 2026-11-03 · M6: análise de erros, documentação e README
+- `tools/analise_erros.py` classifica as limitações da execução; saída em `resultados/2026-11-03_avaliacao_final/analise_erros.md`. Resultado: 98 parciais; `if` aparece em 79 arquivos e é a primeira limitação em 75; `while` 14, `switch` 13, `for` 9; destinos com consulta de origem indeterminada em `execute` (19), `prepareStatement` (18), `executeUpdate` (11), `addBatch` (10).
+- **Achado importante:** o scanner não sinalizou nenhum dos 50 casos vulneráveis da amostra (todos parciais). Não há FP/FN porque nenhum caso foi concluído como negativo errado. É resultado do recorte, não bug de medição, e vai para o texto do TCC como limitação principal.
+- Novo `docs/limitacoes.md` (regras, fontes, destinos, construções suportadas, limitações). README atualizado (estado, stack, instruções reais de instalação/execução, como reproduzir a avaliação).
+- Ainda **sem** decisão do orientador sobre o recorte. Corte de escopo previsto no plano ainda não aplicado.
+
+## 2026-11-03 · Roadmap de novas vulnerabilidades
+- Criado `docs/roadmap_vulnerabilidades.md`: 10 vulnerabilidades além de SQL Injection, todas com categoria no OWASP Benchmark (contagens extraídas do `expectedresults-1.2.csv`), em fases: A (regras de padrão: CWE 330, 328, 327, 614), B (fluxo reaproveitando `fluxo.py`: CWE 78, 22, 90, 643, 501) e C (XSS, CWE 79).
+- **Não altera o escopo do TCC 1** (continua só SQLI001; XSS e demais são TCC 2, a confirmar com o orientador). README e `docs/estrutura.md` atualizados para apontar o roadmap.
+- Hipótese registrada, **não medida**: regras de padrão devem ter cobertura maior que as de fluxo no Benchmark. Precisa de piloto antes de ser afirmada.
+- Mudanças de arquitetura identificadas e não feitas: regras de ausência (COOKIE001), rastrear objeto por variável, tipos, parametrizar `tools/piloto_benchmark.py` por CWE.
+- Pendente: decidir com o orientador se alguma regra da Fase A entra no TCC 1 (poderia mitigar a cobertura de 2%).
+
+## 2026-11-03 · M7: instalação limpa (validada por agente independente)
+Um agente separado clonou o repositório (`git clone --branch ArthurSouzaDev/staghorn`) em pasta nova e seguiu só o README, sem `.env`, em Windows 11 com Python 3.14.0.
+
+| Etapa | Resultado | Tempo |
+|---|---|---|
+| clone | OK | 0,5 s |
+| venv + `pip install -r requirements.txt` (caminho curto) | OK, 0 avisos | 13 s + 119 s |
+| scanner CLI em `exemplos_dev/` | OK (4 concluídos, 1 parcial, 1 erro de parsing, 1 achado) | 1 s |
+| `pytest` | 27 passed | 2,7 s |
+| Streamlit sem `.env` | sobe; `/_stcore/health` = ok (interface **não** aberta em navegador) | ~12 s |
+
+Problemas encontrados e tratamento:
+1. **Média:** em caminho de instalação longo (~150+ caracteres), `pip install` falhou com `WinError 206` (limite de 260 caracteres do Windows, em arquivos do Streamlit). Corrigido no README: clonar perto da raiz ou habilitar Long Paths.
+2. `python` em vez de `.venv\Scripts\python.exe` nos comandos do Benchmark. Corrigido.
+3. Sumário com âncora quebrada e tabela de Stack/estrutura desatualizadas no README. Corrigido.
+4. `resultados/minha_execucao/` aparecia como não rastreado. README passa a usar `resultados/tmp/` (já ignorado) e `.gitignore` ganhou a pasta antiga.
+5. `tools/analise_erros.py` dava traceback sem a pasta de entrada. Agora mostra mensagem de uso.
+6. Acentos quebrados no terminal cp1252 e versão do Python não declarada. README agora cita `PYTHONUTF8=1` e Python 3.14.0 (única versão testada).
+
+Não encontrado: arquivos faltando no clone, dependências fora do `requirements.txt`, caminhos absolutos no código, testes dependentes de arquivos ignorados.
+**Não verificado:** os comandos de avaliação do Benchmark (clone de ~5.700 arquivos) não foram executados no ambiente limpo; as correções acima não foram revalidadas em nova instalação limpa (verificado apenas: 27 testes passando e mensagem do `analise_erros.py`).
+
+## 2026-11-03 · Plano de Marcos TCC 1.1 e demonstração
+- Criado `docs/Plano_de_Marcos_TCC1.1.md` (M7 a M12, ~84 h até 15/12) incorporando as Fases A, B e C do roadmap, **condicionado à aprovação do orientador**; sem aprovação até 10/11, M8 a M10 não começam. O PDF original não foi alterado.
+- Criado `docs/demonstracao.md` (roteiro de 8 min, plano B) e `demo/` com um caso não suportado (`if`, vulnerável de verdade e mesmo assim `parcial`) e um `nao_suportado`. A cronometragem real com a pessoa apresentando **não foi feita**.
+- Orquestração: um agente independente validou a instalação limpa; o orquestrador corrigiu os achados.
+
+## 2026-11-03 · Guia de execução e inconsistências corrigidas
+- Um agente criou `docs/como_executar.md`, executando cada comando (27 testes, scanner em `exemplos_dev/` e `demo/`, piloto e análise do Benchmark). **Não verificado pelo agente:** a interface Streamlit aberta em navegador e cada botão (o comando de encerrar o servidor foi bloqueado pelo classificador de permissão, e a verificação foi abandonada sem deixar servidor rodando) e a chamada real à IA.
+- Inconsistências que o agente encontrou e que foram tratadas:
+  1. README mandava rodar `piloto_benchmark.py` sem `--regras` (agora obrigatório, desde o refactor `529f0f9`): README corrigido (`--cwe 89 --regras SQLI001`).
+  2. `resultados/2026-11-03_avaliacao_final/metricas.json` e o piloto têm o formato antigo (`benchmark_total_cwe89`, sem `cwe`/`regras`): **mantidos como foram gerados** (resultado original preservado; só os novos usam o formato atual).
+  3. `--regras` com id inexistente dava traceback: agora mensagem de erro e saída 2.
+  4. README com estado desatualizado e relatório "ilustrativo" divergente do real: estado atualizado; exemplo agora é a saída real do scanner.
+  5. `docs/estrutrura.md` (erro de digitação) renomeado para `docs/estrutura.md`, com referências atualizadas.
+  7. Erro de parsing com trecho vazio (`erro de sintaxe na linha 3: ''`): agora mostra a linha do erro.
+- Pendente (item 6 do agente): cada regra nova exige uma linha em `src/regras/__init__.py`; as branches paralelas (XSS e demais regras) vão conflitar nessa linha no merge. Será resolvido manualmente na integração.
+
+## 2026-11-03 · XSS antecipado para o TCC 1.1 (decisão do autor) — integração
+- O autor decidiu implementar XSS agora, em vez de deixar para o TCC 2. **Decisão, motivos, riscos, alternativas e diário completo em `docs/decisoes/xss.md`** (escrito pelo agente que implementou; leia lá).
+- Entregue por agente em worktree isolada e integrado por merge (`aad6cc6`): `src/regras/xss.py`, `docs/contrato_XSS001.md`, `exemplos_dev/xss/` (5 exemplos), `tests/test_xss.py` (14 testes), gancho genérico `Regra.sanitizador` no motor, e o scanner passou a rodar **um fluxo por regra**. Total: 40 testes passando (verificado após o merge).
+- Resultado no Benchmark: **cobertura 0%** (piloto 0/20, final 0/100), pior que a SQLI001 (2%). Regra não foi ajustada após o piloto.
+- Problemas do agente registrados: a worktree nasceu de um commit antigo (`82cf7d5`) e foi avançada até `529f0f9`; erro no contrato sobre codificadores não reconhecidos, pego pelos testes antes do piloto e corrigido no contrato.
+- Observação: os rótulos de `tools/analise_erros.py` falam em "consulta" (herdado da SQLI001); pendente ajustar.
+- **Pendente: aprovação do orientador** do escopo ampliado.

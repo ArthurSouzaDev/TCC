@@ -1,0 +1,376 @@
+# Como executar o projeto (guia passo a passo)
+
+> **Data:** 03/11/2026
+> **Estado verificado:** Windows 11, Python 3.14.0, Streamlit 1.66.1, `pytest` com **27 testes passando** (2,9 s). Comandos executados de verdade, a partir da raiz do repositório, com o `.venv` do projeto.
+> **Regras registradas hoje:** apenas `SQLI001` (CWE 89). Outras regras estão sendo desenvolvidas à parte; por isso este guia nunca assume uma lista fixa (veja a seção 1.4 para listar).
+> **Não verificado neste guia:** (a) abrir a interface Streamlit em navegador e clicar nos botões (a descrição da seção 6 vem da leitura de `app.py`; o modo sem API é coberto por `tests/test_app.py`); (b) chamada real à IA (sem uso de chave); (c) instalação do zero em máquina limpa (isso foi validado em outra etapa, ver `docs/decisoes.md`, seção M7).
+
+Este guia é para quem nunca viu o projeto (estudante, banca, orientador). Para entender **o que** o projeto é, leia o `README.md`; para entender **o que ele não consegue fazer**, leia `docs/limitacoes.md`.
+
+Todos os comandos abaixo são executados na **raiz do repositório** (a pasta que contém `app.py`), no Windows. Usamos sempre `.venv\Scripts\python.exe`, para não depender do Python global.
+
+---
+
+## Sumário
+
+1. [Pré-requisitos e instalação](#1-pré-requisitos-e-instalação)
+2. [Rodar o scanner pela linha de comando](#2-rodar-o-scanner-pela-linha-de-comando)
+3. [Como ler o relatório](#3-como-ler-o-relatório)
+4. [Rodar os testes](#4-rodar-os-testes)
+5. [Configurar a IA (opcional)](#5-configurar-a-ia-opcional)
+6. [Interface Streamlit](#6-interface-streamlit)
+7. [Avaliação no OWASP Benchmark](#7-avaliação-no-owasp-benchmark)
+8. [Adicionar uma regra nova](#8-adicionar-uma-regra-nova)
+9. [Solução de problemas](#9-solução-de-problemas)
+10. [Glossário](#10-glossário)
+
+---
+
+## 1. Pré-requisitos e instalação
+
+### 1.1 O que você precisa
+
+| Item | Detalhe |
+|---|---|
+| Sistema | Windows (testado no Windows 11). Em macOS/Linux troque `.venv\Scripts\python.exe` por `.venv/bin/python` e `py` por `python3` (não testado). |
+| Python | **3.14.0** é a única versão testada. Confira com `py --version`. |
+| Git | Só para clonar o repositório e o Benchmark. |
+| Internet | Só para instalar dependências, clonar o Benchmark e usar a IA. O scanner roda **sem internet**. |
+| Chave da API Gemini | **Opcional.** Sem ela tudo funciona, exceto a explicação por IA. |
+
+### 1.2 Instalar
+
+```powershell
+# 1. Clone o repositório PERTO DA RAIZ do disco (ver aviso abaixo)
+git clone <url-do-repositorio> C:\tcc
+cd C:\tcc
+
+# 2. Crie o ambiente virtual e instale as dependências (versões fixadas)
+py -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Dependências instaladas (todas com versão fixa em `requirements.txt`): `tree-sitter` e `tree-sitter-java` (leitura do código Java), `pydantic` (esquemas do relatório), `streamlit` (interface), `google-genai` (IA) e `pytest` (testes). A instalação leva alguns minutos.
+
+### 1.3 Cuidados no Windows
+
+1. **Caminho curto (erro `WinError 206`).** Se a pasta do projeto estiver em um caminho muito longo (cerca de 150 caracteres ou mais), o `pip install` pode falhar com `WinError 206`, por causa do limite de 260 caracteres do Windows. Solução: clone em algo como `C:\tcc` ou habilite "Long Paths" no Windows.
+2. **Acentos quebrados no terminal.** Os arquivos gerados são UTF-8 corretos; o que quebra é a exibição no terminal (cp1252). Antes de rodar, defina:
+   ```powershell
+   $env:PYTHONUTF8 = "1"        # PowerShell (vale só para a janela atual)
+   ```
+   ```bash
+   export PYTHONUTF8=1          # Git Bash
+   ```
+3. **Saídas de teste vão em `resultados/tmp/`.** Essa pasta é ignorada pelo Git, então você pode gerar relatórios à vontade sem sujar o repositório.
+
+### 1.4 Conferir que está tudo certo
+
+```powershell
+.venv\Scripts\python.exe --version
+.venv\Scripts\python.exe -c "from src.regras import REGRAS; print(list(REGRAS))"
+```
+
+Saída verificada hoje: `Python 3.14.0` e `['SQLI001']`. O segundo comando é **a forma correta de saber quais regras existem** no momento; se mais regras forem adicionadas, elas aparecerão na lista.
+
+---
+
+## 2. Rodar o scanner pela linha de comando
+
+O scanner é `python -m src.scanner ENTRADA [--saida PASTA] [--regras ID ...]`. Ele **não executa** o código Java (só lê), não usa IA e não precisa de internet.
+
+### 2.1 Uma pasta inteira
+
+```powershell
+.venv\Scripts\python.exe -m src.scanner exemplos_dev/ --saida resultados/tmp/minha_execucao
+```
+
+Saída verificada:
+
+```
+6 arquivo(s): 4 concluído(s), 1 parcial(is), 1 erro(s) de parsing, 0 não suportado(s), 0 erro(s) interno(s); 1 achado(s)
+relatórios em resultados\tmp\minha_execucao
+```
+
+A pasta de saída recebe `relatorio.json` (completo) e `relatorio.csv` (uma linha por arquivo). Sem `--saida`, só o resumo é impresso.
+
+### 2.2 Um arquivo só
+
+```powershell
+.venv\Scripts\python.exe -m src.scanner exemplos_dev/01_concatenado.java --saida resultados/tmp/um_arquivo
+```
+
+Saída: `1 arquivo(s): 1 concluído(s), ... 1 achado(s)`.
+
+### 2.3 Escolher regras (revisão dedicada)
+
+```powershell
+.venv\Scripts\python.exe -m src.scanner exemplos_dev/ --regras SQLI001
+```
+
+Sem `--regras`, **todas** as regras registradas rodam (revisão geral). Um id inexistente (`--regras XXX`) termina com `KeyError: "regras desconhecidas: ['XXX']"`. Uma entrada que não existe termina com a mensagem `entrada não encontrada: ...` e código de saída 2.
+
+### 2.4 O que há em `exemplos_dev/` e `demo/`
+
+| Arquivo | Estado esperado | Para que serve |
+|---|---|---|
+| `exemplos_dev/01_concatenado.java` | `concluido`, **1 achado** | Entrada externa concatenada na consulta (vulnerável) |
+| `exemplos_dev/02_parametrizado.java` | `concluido`, sem achado | `PreparedStatement` com `setString` (seguro) |
+| `exemplos_dev/03_constante.java` | `concluido`, sem achado | Consulta constante |
+| `exemplos_dev/04_redefinido.java` | `concluido`, sem achado | Variável contaminada é sobrescrita antes do uso |
+| `exemplos_dev/05_metodo_auxiliar.java` | `parcial`, sem achado | Consulta vem de método auxiliar: origem indeterminada |
+| `exemplos_dev/06_malformado.java` | `erro_parsing` | Java com erro de sintaxe |
+| `demo/nao_suportado_if.java` | `parcial`, sem achado | **Vulnerável de verdade**, mas tem `if` e por isso não é concluído |
+| `demo/nao_suportado_interface.java` | `nao_suportado` | Interface, sem método com corpo |
+
+`demo/` fica fora de `exemplos_dev/` de propósito: não entra nos testes nem na avaliação. Rode com `.venv\Scripts\python.exe -m src.scanner demo/` (resultado verificado: 0 concluídos, 1 parcial, 1 não suportado, 0 achados).
+
+---
+
+## 3. Como ler o relatório
+
+### 3.1 Estados de cada arquivo
+
+| Estado | Significa | Pode ser lido como "seguro"? |
+|---|---|---|
+| `concluido` | O arquivo foi analisado inteiro, dentro das construções suportadas. | Só em relação **às regras executadas** e ao que o scanner entende (ver 3.4). |
+| `parcial` | Havia construções que o scanner não percorre (`if`, laços, `switch`, métodos auxiliares, ternário...). A análise é incompleta. | **Não.** |
+| `erro_parsing` | O arquivo tem erro de sintaxe Java; não foi analisado. | **Não.** |
+| `nao_suportado` | Nenhum método com corpo (ex.: interface). | **Não.** |
+| `erro_interno` | Falha inesperada no scanner ao processar o arquivo (o lote continua; o erro fica registrado em `erro`). | **Não.** |
+
+### 3.2 Campos do `relatorio.json`
+
+Nível da execução: `execucao_id`, `iniciado_em`, `versao_scanner`, `versoes_regras` (quais regras rodaram, ex.: `SQLI001@0.1.0`), `entrada`, `arquivos`, `cobertura`, `limitacoes_gerais`.
+
+Cada item de `arquivos`: `arquivo`, `hash_arquivo` (SHA-256, para provar qual versão do arquivo foi lida), `estado`, `regras_executadas`, `achados`, `limitacoes`, `erro`.
+
+Cada **achado**:
+
+| Campo | Significado | Exemplo (de `01_concatenado.java`) |
+|---|---|---|
+| `id` | Identificador único na execução (a IA só pode explicar IDs que existem) | `F-0001` |
+| `regra`, `cwe` | Regra que disparou e o tipo de vulnerabilidade | `SQLI001`, `89` |
+| `metodo` | Método Java onde ocorreu | `buscar` |
+| `linhas` | Linhas envolvidas (fonte, propagação, destino) | `[7, 8, 9]` |
+| `fonte` | De onde veio o valor externo | `request.getParameter("id") (linha 7)` |
+| `percurso` | Como o valor chegou até a consulta | `id <- request.getParameter(...)`, `sql <- "..." + id + "..."` |
+| `destino` | Chamada que executa a consulta | `stmt.executeQuery(sql) (linha 9)` |
+| `evidencia` | Trecho do código | `stmt.executeQuery(sql)` |
+| `motivo` | Explicação curta, escrita pela regra | "Valor externo chega à consulta passada a um destino SQL." |
+
+Cada **limitação** (quando o estado é `parcial`): `regra`, `metodo`, `linha` e `motivo`. Exemplos reais: `construção 'if' não analisada` (linha 9 de `demo/nao_suportado_if.java`) e `origem da consulta em stmt.executeQuery(sql) não pôde ser determinada`.
+
+### 3.3 Cobertura
+
+O bloco `cobertura` conta quantos arquivos terminaram em cada estado (`total`, `concluido`, `parcial`, `erro_parsing`, `nao_suportado`, `erro_interno`). A cobertura de um lote é a fração de arquivos `concluido`. **Ela é tão importante quanto os achados**: cobertura baixa significa que o "nenhum achado" quase não vale nada.
+
+### 3.4 Por que "sem achado" e "parcial" NÃO significam seguro
+
+- **`demo/nao_suportado_if.java` é vulnerável de verdade** (o valor externo entra na consulta dentro de um `if`) e mesmo assim o relatório diz `parcial` e **zero achados**. O scanner declara que não conseguiu concluir; ele não afirma que está seguro.
+- Mesmo `concluido` só vale para as regras listadas em `regras_executadas` e para as fontes e destinos conhecidos (lista fixa; frameworks como `JdbcTemplate` e JPA não são reconhecidos). Ver `docs/limitacoes.md`.
+- No OWASP Benchmark (CWE 89), o recorte linear atual produziu **cobertura de 2%**: 98 de 100 casos ficaram `parcial` e nenhum dos 50 casos vulneráveis foi sinalizado. É um resultado negativo real, documentado em `docs/limitacoes.md` e `docs/decisoes.md`.
+
+### 3.5 O CSV
+
+`relatorio.csv` tem uma linha por arquivo, com as colunas `arquivo,estado,n_achados,ids_achados,linhas_destino,n_limitacoes,erro`. Abre direto no Excel.
+
+---
+
+## 4. Rodar os testes
+
+```powershell
+.venv\Scripts\python.exe -m pytest -q
+```
+
+Resultado verificado hoje: `27 passed in 2.85s`. Os testes não usam a internet nem chave de API (a IA é testada com um cliente falso). Os arquivos estão em `tests/` (`test_scanner.py`, `test_sqli.py`, `test_avaliador.py`, `test_interpretador.py`, `test_app.py`). Se novas regras forem adicionadas, o número de testes aumentará; os testes não dependem da quantidade de regras.
+
+---
+
+## 5. Configurar a IA (opcional)
+
+**A IA só explica achados que o scanner já encontrou. Ela não detecta nada.** Sem ela o projeto é totalmente utilizável.
+
+### 5.1 Passo a passo
+
+1. Copie o modelo: `copy .env.example .env`
+2. Edite o `.env`:
+   ```
+   GEMINI_API_KEY=sua_chave_aqui
+   GEMINI_MODEL=nome_do_modelo
+   ```
+3. O `.env` está no `.gitignore`: **nunca** o envie ao Git nem o cole em relatórios.
+
+Modelo: o projeto foi validado com `gemini-3.5-flash` (uma explicação real, 7,1 s). O `gemini-3.8-flash` respondeu 503 nas três tentativas feitas em 03/11/2026. A escolha final do modelo segue pendente (`docs/decisoes.md`).
+
+A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto "free" sem permissão gerou 403 durante o desenvolvimento.
+
+### 5.2 Erros comuns
+
+| Erro | Causa provável | O que fazer |
+|---|---|---|
+| `RuntimeError: defina GEMINI_API_KEY e GEMINI_MODEL no .env` (verificado) | Variáveis ausentes ou vazias | Criar/preencher o `.env` na raiz do projeto. A interface mostra isso como aviso; o relatório continua válido. |
+| `403 PERMISSION_DENIED` ("free tier is not available for this project") | A chave pertence a um projeto sem acesso (ex.: conta free incorreta) | Usar chave de outro projeto/conta com acesso. Trocar de modelo **não** resolve. |
+| `503 UNAVAILABLE` ("high demand") | Servidor sobrecarregado (transitório) | Esperar e tentar de novo, ou trocar `GEMINI_MODEL` para outro modelo. |
+| `400 INVALID_ARGUMENT` | Requisição recusada pela API (ocorreu quando o schema Pydantic era enviado; já corrigido com `SCHEMA_GEMINI`) | Se reaparecer após mexer em `src/interpretador_ia.py`, verifique o schema enviado. |
+| Status `falha` na interpretação | Timeout, cota, rede ou resposta fora do formato (2 tentativas, 1 s de espera) | O relatório técnico **não é afetado**; tente de novo mais tarde. |
+| Explicação com `rejeitadas` | A IA citou ID inexistente/duplicado ou deixou um achado sem explicação | É o comportamento esperado de proteção; o ID inventado é descartado. |
+
+Na interface, quando não há achado, o botão "Pedir explicação" fica desabilitado (a IA não tem o que explicar).
+
+**Não verificado neste guia:** a chamada real à IA (não executada por falta de chave nesta tarefa). O histórico das tentativas reais está em `docs/decisoes.md` e um exemplo de resposta gravada em `resultados/2026-11-03_piloto_ia/interpretacao_gemini-3.5-flash.json`.
+
+---
+
+## 6. Interface Streamlit
+
+```powershell
+.venv\Scripts\streamlit.exe run app.py
+```
+
+O navegador abre em `http://localhost:8501`. Para encerrar, `Ctrl+C` no terminal. A interface carrega o `.env` sozinha, se existir.
+
+> Nota: a descrição abaixo vem da leitura de `app.py`. Nesta tarefa a interface **não foi aberta em navegador** (e o teste de subida do servidor não pôde ser repetido). O modo sem API é coberto por `tests/test_app.py`, e a subida do servidor foi validada na instalação limpa (M7).
+
+### 6.1 Cada controle, de cima para baixo
+
+| Controle | O que faz |
+|---|---|
+| **Código: Exemplo / Colar código / Enviar arquivo** | Escolhe a origem. *Exemplo* lista os arquivos de `exemplos_dev/`; *Colar* abre uma caixa de texto; *Enviar* aceita um `.java`. O código escolhido é mostrado na tela. |
+| **Tipo de revisão: Geral / Dedicada** | *Geral* roda todas as regras registradas e mostra quais são. *Dedicada* mostra uma lista para escolher uma ou mais regras. |
+| **Executar scanner** | Roda a análise (desabilitado sem código). Mostra regras executadas, contagem por estado, limitações, e cada achado com fonte, destino e percurso. Se não houver achado e a análise for parcial, aparece o aviso de que isso **não** indica código seguro. |
+| **Pedir explicação** | Envia o relatório à IA e mostra a explicação por ID de achado e a correção sugerida. Desabilitado sem achados. Sem chave, mostra um aviso e o relatório segue válido. |
+| **Relatório JSON / Relatório CSV** | Baixam o relatório técnico original. |
+| **Explicação JSON** | Aparece depois de uma explicação; baixa a explicação, separada do relatório. |
+
+### 6.2 Roteiro rápido para testar
+
+1. Escolha *Exemplo* → `01_concatenado.java` → *Executar scanner*: deve mostrar `F-0001`.
+2. Troque para `05_metodo_auxiliar.java`: aparece o aviso de parcial.
+3. Com `.env` configurado, volte ao `01` e clique em *Pedir explicação*.
+
+---
+
+## 7. Avaliação no OWASP Benchmark
+
+A avaliação mede o scanner contra o gabarito do Benchmark. O gabarito é lido **apenas** pelo avaliador (`src/avaliador.py`), nunca pelas regras.
+
+### 7.1 Obter o Benchmark no commit fixado
+
+```powershell
+git clone https://github.com/OWASP-Benchmark/BenchmarkJava dados/benchmark/BenchmarkJava
+git -C dados/benchmark/BenchmarkJava checkout 1fa16b84f77a438a7b7c929f0e67b947b0766861
+```
+
+São cerca de 5.700 arquivos; a pasta `dados/benchmark/` é ignorada pelo Git. O clone existente foi conferido: `git -C dados/benchmark/BenchmarkJava rev-parse HEAD` devolve exatamente `1fa16b84f77a438a7b7c929f0e67b947b0766861`. (O clone em si, partindo do zero, **não** foi refeito neste guia.)
+
+### 7.2 Rodar o piloto/avaliação
+
+```powershell
+.venv\Scripts\python.exe tools/piloto_benchmark.py --cwe 89 --regras SQLI001 --n 5 --semente 7 --excluir resultados/2026-11-03_piloto/metricas.json --saida resultados/tmp/meu_piloto
+```
+
+| Opção | Significado |
+|---|---|
+| `--cwe` | CWE do gabarito a avaliar (padrão 89). |
+| `--regras` | **Obrigatório.** Ids das regras que rodam (só elas). Use o ID da regra correspondente à CWE (liste com o comando da seção 1.4). |
+| `--n` | Casos **por classe**: `--n 5` sorteia 5 vulneráveis + 5 seguros = 10 arquivos. |
+| `--semente` | Semente do sorteio; mesma semente = mesma amostra (reprodutível). |
+| `--excluir` | `metricas.json` de uma execução anterior cuja amostra deve ser evitada, tornando a nova amostra **disjunta** (importante para não avaliar nos mesmos casos usados antes). |
+| `--benchmark` | Pasta do Benchmark (padrão `dados/benchmark/BenchmarkJava`). |
+| `--saida` | **Obrigatório.** Pasta de saída. |
+
+Saída verificada (execução acima): 10 arquivos, todos `parcial`, `TP=FP=TN=FN=0`, `cobertura 0.0`. Isso é coerente com o resultado documentado do projeto (cobertura muito baixa). Gera em `--saida`: `relatorio.json`, `relatorio.csv` e `metricas.json`. A amostra copiada para análise fica em `resultados/tmp/amostra_cwe<CWE>` (ignorada pelo Git).
+
+> Aviso (verificado): o comando de avaliação do `README.md` (`--n 50 --semente 2026 --excluir ... --saida ...`) **falha hoje** com `error: the following arguments are required: --regras`, porque `--regras` passou a ser obrigatório. Use o comando acima, acrescentando `--regras SQLI001`. A avaliação final registrada usou `--n 50 --semente 2026` excluindo o piloto de `semente 42`.
+
+### 7.3 Análise de erros
+
+```powershell
+.venv\Scripts\python.exe tools/analise_erros.py resultados/tmp/meu_piloto
+```
+
+Lê o `relatorio.json` da pasta e grava `analise_erros.md` lá mesmo (também imprime na tela), com: estado por classe real (vulnerável/seguro), quantos arquivos foram afetados por cada limitação (`if`, `for`, `while`, `switch`, "origem da consulta indeterminada em destino X") e a primeira limitação de cada arquivo. Aceita `--cwe` e `--benchmark`. Sem argumento, mostra o uso. **Isso responde "por que a cobertura é baixa".**
+
+### 7.4 Como interpretar `metricas.json`
+
+| Campo | Significado |
+|---|---|
+| `TP` | Verdadeiro positivo: achado em caso realmente vulnerável. |
+| `FP` | Falso positivo: achado em caso seguro. |
+| `TN` | Verdadeiro negativo: análise **concluída** sem achado em caso seguro. |
+| `FN` | Falso negativo: análise **concluída** sem achado em caso vulnerável. |
+| `avaliados` | `TP+FP+TN+FN`. |
+| `total_planejado` | Todos os casos sorteados. |
+| `precisao` | `TP / (TP+FP)`: dos alertas, quantos eram reais. |
+| `recall` | `TP / (TP+FN)`: dos vulneráveis, quantos foram achados. |
+| `f1` | Média harmônica de precisão e recall. |
+| `taxa_fp` | `FP / (FP+TN)`. |
+| `cobertura` | `avaliados / total_planejado`. |
+
+Regras de contagem (`docs/decisoes.md`):
+
+- Achado presente → positivo previsto (mesmo em arquivo `parcial`).
+- Sem achado e `concluido` → negativo previsto.
+- Sem achado e `parcial`/erro/não suportado → **não avaliado**: entra só na cobertura, nunca vira "negativo".
+
+`null` em precisão/recall/F1 quer dizer **indefinido** (divisão por zero, por exemplo, quando não houve nenhum positivo previsto). Não é erro: significa que não há dados para a métrica. **Sempre leia as métricas junto com a cobertura.**
+
+---
+
+## 8. Adicionar uma regra nova
+
+Resumo (a documentação completa está no código e nos documentos citados):
+
+1. Leia a interface em `src/regras/base.py`: uma regra herda de `Regra`, define `id`, `cwe`, `nome`, `versao`, opcionalmente `fonte(expr)` e implementa `analisar(metodo, fluxo)`, devolvendo `ResultadoRegra` (achados e limitações). Use `registrar(...)` para entrar em `REGRAS`.
+2. Use `src/regras/sqli.py` (SQLI001) como modelo: listas de fontes e destinos e verificação do primeiro argumento da chamada.
+3. Registre o módulo novo em `src/regras/__init__.py` (hoje ele importa `sqli`; a nova regra precisa ser importada ali para aparecer em `REGRAS`).
+4. Escreva exemplos rotulados e testes em `tests/`; não consulte rótulos do Benchmark dentro da regra.
+5. Avalie com `tools/piloto_benchmark.py --cwe <CWE> --regras <ID>` em amostra **disjunta** de qualquer amostra usada para desenvolver a regra.
+6. O plano das próximas vulnerabilidades (CWEs, fases A/B/C, tipo de regra) está em `docs/roadmap_vulnerabilidades.md`.
+
+Verifique o registro com o comando da seção 1.4.
+
+---
+
+## 9. Solução de problemas
+
+| Sintoma | Causa | Solução |
+|---|---|---|
+| `pip install` falha com `WinError 206` | Caminho do projeto longo demais (limite de 260 caracteres) | Clonar em `C:\tcc` ou habilitar Long Paths |
+| Acentos quebrados no terminal | Terminal em cp1252 | `PYTHONUTF8=1` (os arquivos gerados já são UTF-8) |
+| `python` não encontrado / pacotes não importam | Está usando o Python global | Usar sempre `.venv\Scripts\python.exe` |
+| `ModuleNotFoundError: src` | Comando rodado fora da raiz | `cd` para a raiz do repositório (onde está `app.py`) |
+| `entrada não encontrada: ...` | Caminho digitado errado | Conferir o caminho do `.java` ou da pasta |
+| `KeyError: regras desconhecidas` | ID de regra inexistente em `--regras` | Listar com o comando da seção 1.4 |
+| `piloto_benchmark.py: error: ... --regras` | `--regras` é obrigatório | Passar `--regras <ID>` (e `--saida`) |
+| Piloto falha por falta do Benchmark | Clone ausente ou em outra pasta | Seção 7.1, ou usar `--benchmark` |
+| `relatorio.json não encontrado em ...` (`analise_erros.py`) | Pasta errada | Passar a pasta `--saida` do piloto |
+| Tudo `parcial`, sem achados | Limitação do recorte (fluxo linear) | Normal no Benchmark; veja `analise_erros.md`. **Não é "seguro".** |
+| IA: erro 403, 503, 400 ou "defina GEMINI_API_KEY" | Ver seção 5.2 | Ver seção 5.2 |
+| Streamlit não abre | Porta ocupada ou servidor não iniciou | Rodar `streamlit run app.py --server.port 8502`; use a linha de comando (seção 2) como alternativa |
+| Resultados aparecem como arquivos novos no Git | Saída fora de `resultados/tmp/` | Usar `--saida resultados/tmp/...` |
+
+---
+
+## 10. Glossário
+
+| Termo | Significado |
+|---|---|
+| **SQL Injection (CWE 89)** | Valor controlado pelo usuário vai parar, sem tratamento, dentro de uma consulta SQL. |
+| **Análise estática** | Examina o código sem executá-lo. |
+| **AST** | Árvore sintática do código, produzida pelo `tree-sitter`. |
+| **Fonte** | Onde um dado externo entra (ex.: `request.getParameter`). |
+| **Destino (sink)** | Onde o dado é perigoso (ex.: `executeQuery`). |
+| **Fluxo de dados** | O caminho do valor da fonte ao destino. |
+| **Regra** | Lógica que decide se um fluxo é um achado (ex.: `SQLI001`). |
+| **Achado** | Possível vulnerabilidade apontada pelo scanner, com evidência. |
+| **Estado** | Situação da análise de um arquivo (`concluido`, `parcial`, ...). |
+| **Cobertura** | Fração dos casos que o scanner conseguiu concluir. |
+| **OWASP Benchmark** | Projeto de teste com casos Java rotulados (vulnerável/seguro) e gabarito. |
+| **Gabarito** | Arquivo `expectedresults-1.2.csv` com o rótulo real de cada caso. |
+| **TP / FP / TN / FN** | Verdadeiro/falso positivo/negativo. |
+| **Precisão / Recall / F1** | Qualidade dos alertas / dos achados reais encontrados / média harmônica. |
+| **Amostra disjunta** | Amostra sem nenhum caso em comum com outra, para não contaminar a avaliação. |
+| **IA (Gemini)** | Modelo que apenas explica achados já existentes; não detecta. |
+| **venv** | Ambiente virtual Python (`.venv`) com as dependências do projeto. |

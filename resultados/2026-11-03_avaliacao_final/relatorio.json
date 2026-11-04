@@ -1,0 +1,2577 @@
+{
+  "execucao_id": "20261103T231749",
+  "iniciado_em": "2026-11-03T23:17:49-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "SQLI001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_piloto",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00008.java",
+      "hash_arquivo": "sha256:9bc49dbe491a39162c97b0c43b8ce5e42a4de5c0552c52117b1a51b0a541dfbe",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00024.java",
+      "hash_arquivo": "sha256:6886ac19a08825f801e4222341f2ba26685abf710203ac2ee85f7e2b46216fd4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "origem da consulta em connection.prepareStatement(\n                            sql,\n                            java.sql.ResultSet.TYPE_FORWARD_ONLY,\n                            java.sql.ResultSet.CONCUR_READ_ONLY,\n                            java.sql.ResultSet.CLOSE_CURSORS_AT_COMMIT) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00112.java",
+      "hash_arquivo": "sha256:3fa3a50f956d88f45393c498211647f6a4c94f191d3a2f0674e4cd270450330c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 75,
+          "motivo": "origem da consulta em statement.executeUpdate(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00115.java",
+      "hash_arquivo": "sha256:bd235449e44d6f98d6bcde97c5c74bad1d1b518be497b6c1c9fa0c1f813fe86b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "origem da consulta em statement.executeUpdate(sql, new String[] {\"USERNAME\", \"PASSWORD\"}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00191.java",
+      "hash_arquivo": "sha256:258434bdbb2c3b20f1e83824ac7a69bf430cbdcb3d85173bedb0c2a88ee403ce",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00193.java",
+      "hash_arquivo": "sha256:94901c24fa4f60d35046c15b2e133f9b87d4c52f0b08d8810085efa9c650cd9e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem da consulta em connection.prepareStatement(sql, new String[] {\"Column1\", \"Column2\"}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00196.java",
+      "hash_arquivo": "sha256:3b1e41f2d1f720f770801449e4bfe5939e5f2d888a8ea18976b25113e87eba0d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem da consulta em org.owasp.benchmark.helpers.DatabaseHelper.JDBCtemplate.execute(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00203.java",
+      "hash_arquivo": "sha256:335be3344cf62f7a2c6bb11a572e88a937e8b144abd16a2a98be7d9cf9bd6c9b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem da consulta em statement.executeUpdate(sql, new String[] {\"USERNAME\", \"PASSWORD\"}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00206.java",
+      "hash_arquivo": "sha256:4317e25ba16149a0fe3d6a72655c34236723e5ce6e47a2982758242c8a6170b6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 79,
+          "motivo": "origem da consulta em statement.executeUpdate(sql, new String[] {\"USERNAME\", \"PASSWORD\"}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00428.java",
+      "hash_arquivo": "sha256:fb3d6d6ead187f9b5f5815679fc71810e92a894aa91b8940473584173a1dc78a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem da consulta em connection.prepareStatement(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00430.java",
+      "hash_arquivo": "sha256:bf2a098dbcfed56148fb89324a446757824f27f2952492a47bd2a6b4eb428f8f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "origem da consulta em connection.prepareStatement(\n                            sql,\n                            java.sql.ResultSet.TYPE_FORWARD_ONLY,\n                            java.sql.ResultSet.CONCUR_READ_ONLY,\n                            java.sql.ResultSet.CLOSE_CURSORS_AT_COMMIT) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00437.java",
+      "hash_arquivo": "sha256:555f5cc124535a3eea2c296387d30931791dfa670701395048b05a35c6838b01",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "origem da consulta em statement.execute(sql, new int[] {1, 2}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00511.java",
+      "hash_arquivo": "sha256:b5d13e4524e18ba55d9a6f99a650b9468e1669889e6e0cc214096172af6aa2a0",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00514.java",
+      "hash_arquivo": "sha256:1bb4144593f7de3281e06cc8cda17706d34336f39d64d95b45a7950bf35eb0bb",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 62,
+          "motivo": "origem da consulta em statement.execute(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00519.java",
+      "hash_arquivo": "sha256:0d31008d279366a3472e899ef240edae1ac483a1ae7c1b7b736cb0e4abbb8254",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem da consulta em statement.executeUpdate(sql, new String[] {\"USERNAME\", \"PASSWORD\"}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00595.java",
+      "hash_arquivo": "sha256:b56ae21c5271105cb1b68a8fe928a5686404123f81ff56ea14e42204a719cd94",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem da consulta em connection.prepareStatement(sql, new String[] {\"Column1\", \"Column2\"}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00597.java",
+      "hash_arquivo": "sha256:33b3c251425db4433260f56a689eeb369e8868e2493e01e7d5ee23c925a2cf9b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 71,
+          "motivo": "construção 'for' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00599.java",
+      "hash_arquivo": "sha256:6be13d1e4c1bfc6513d399374fd4a51213c08642d6cfd721fef4714db8e4fe0d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00677.java",
+      "hash_arquivo": "sha256:1e94b891e455904c1534ac7d71e4bc792a1fd90f8b853ee8fa9b55df54b65532",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 49,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "construção 'for' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00678.java",
+      "hash_arquivo": "sha256:26fbedaf5c68ad50e3c985d467c25b4e948317b7c8bd393d479fd0c199487583",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00760.java",
+      "hash_arquivo": "sha256:9cafd62a98f91f7ea70ce2c02b7586455717bb74fe1ab7c19fb30fd58f06454b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00839.java",
+      "hash_arquivo": "sha256:826ccea5b25eea2f6094aa3baac2239ef60f99d8e08d40ae27c2fdafb913aa57",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 83,
+          "motivo": "origem da consulta em connection.prepareStatement(sql, new String[] {\"Column1\", \"Column2\"}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00840.java",
+      "hash_arquivo": "sha256:f24cbb6f769b31e8945537c355c0fdbf39930bc786809c78ff7205580b3fe9d3",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00847.java",
+      "hash_arquivo": "sha256:b0846b38a2f5cdc7151702e6f932ea806ebe1bfa33a57fcb1bda72fc3ca3e0f6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 71,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 87,
+          "motivo": "origem da consulta em statement.addBatch(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00929.java",
+      "hash_arquivo": "sha256:b5f51a587493fb79571dd4d248c48375575ed7e507b42f114375925cdaf49c5e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "construção 'switch' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 74,
+          "motivo": "origem da consulta em connection.prepareStatement(\n                            sql,\n                            java.sql.ResultSet.TYPE_FORWARD_ONLY,\n                            java.sql.ResultSet.CONCUR_READ_ONLY) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00930.java",
+      "hash_arquivo": "sha256:1c318f3b118dc686a65edb1ff44324eda0cf98f4105059bdfdbc700b9e7c1f94",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 48,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest00938.java",
+      "hash_arquivo": "sha256:8051ff6ed3f6bcf648f383597349c1ab70ea1ad68c2dd757d9a3f7ce731b669c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 48,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem da consulta em statement.execute(sql, new String[] {\"username\", \"password\"}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01000.java",
+      "hash_arquivo": "sha256:25219aa90bec47307d7226210eceafe85251856e10295122247d4fa502dadcc6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 95,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01003.java",
+      "hash_arquivo": "sha256:0aa98b6ba8958aa58d296bcae29890d64e037abab5261c5f4ba1a08a44ab4f4c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 74,
+          "motivo": "origem da consulta em connection.prepareStatement(sql, new String[] {\"Column1\", \"Column2\"}) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 91,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01005.java",
+      "hash_arquivo": "sha256:a9a5469552f72e7c4fba0b4eff7567d0079be4c415b0d89e0782a862f3c1d240",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 93,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01011.java",
+      "hash_arquivo": "sha256:617fbdacf592a9cd53689cb122899cca1a3d7c9c980be08e0df5cec2046cf4a5",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem da consulta em statement.addBatch(sql) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 92,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01090.java",
+      "hash_arquivo": "sha256:8966be0a2d591133550747c3c145939f557cf5cd55f9a4293362b3629db645c1",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "origem da consulta em statement.addBatch(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01098.java",
+      "hash_arquivo": "sha256:c482b39cb22d1ec1856a35e30d91ad93518a2100bf49c46ab702d30fd5205f71",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "origem da consulta em statement.executeUpdate(sql, new int[] {1, 2}) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 73,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01302.java",
+      "hash_arquivo": "sha256:8e60e3d72c889d5ec9102122e9d0ae778e893a9e7348867d2ace3569c13b9790",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 74,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01306.java",
+      "hash_arquivo": "sha256:9e2b7705dcd9498994191933c37e73b44a50a35c99032fa72c423d2decd2912d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem da consulta em connection.prepareStatement(sql, new String[] {\"Column1\", \"Column2\"}) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 71,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01308.java",
+      "hash_arquivo": "sha256:1f5650d2cedf1a0788d625a66a8d878c6f56c2f284bdadf14de44c005608c505",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01310.java",
+      "hash_arquivo": "sha256:2501e15e26e6d4b2e8a0151af926cd52b0aa9d75a2ccf2db3aa2d8fafc6a03a4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "origem da consulta em statement.execute(sql) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 68,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01312.java",
+      "hash_arquivo": "sha256:abfdd932dd67d69ed6fb78a4935a02341c593bc5975d51c039c7a9840c041d16",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "origem da consulta em statement.execute(sql, new String[] {\"username\", \"password\"}) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 72,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01315.java",
+      "hash_arquivo": "sha256:ac5496ead236996f80698cabfcf20d30c1a84f799a7dad83481c24abbfd3a1b1",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "origem da consulta em statement.executeUpdate(sql, java.sql.Statement.RETURN_GENERATED_KEYS) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01390.java",
+      "hash_arquivo": "sha256:f2bc1b9f4e5cb79dd4d2cecfdccc4196e968c0aae0d87896c03080a9a1f5a05a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01392.java",
+      "hash_arquivo": "sha256:a36823104f435e3b30e47b7aa3f43cf0d46b736d8f26971549951516d57b0d79",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "origem da consulta em statement.executeQuery(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01393.java",
+      "hash_arquivo": "sha256:d06411936bf33eb119a969ef99878fbb06aa47198b658c95779acb57187a9094",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "origem da consulta em statement.executeUpdate(sql, new int[] {1, 2}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01462.java",
+      "hash_arquivo": "sha256:1c49e2aff78407665d35092212ce613387c37f29f088f5ac4f96a89a28382997",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01469.java",
+      "hash_arquivo": "sha256:48bf0f1a7b977d33b4c52f36f28930afd08e6f7dec3adf750cb2e2f1f1e1d42e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 69,
+          "motivo": "construção 'for' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01472.java",
+      "hash_arquivo": "sha256:95f928d46eb6a1e351eb2eb2e7dd206fe9959da5739696483583bce625cba791",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 67,
+          "motivo": "origem da consulta em statement.addBatch(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01473.java",
+      "hash_arquivo": "sha256:ce798f5165bf3e490c2626ed101714f67509dd3a95539e79d6ddcb8a993c5036",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 67,
+          "motivo": "origem da consulta em statement.execute(sql, new int[] {1, 2}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01552.java",
+      "hash_arquivo": "sha256:a8bd75a2a0bea547963b74d1132b92d51a77a8d246718e095bdd89cf9ff67e65",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "origem da consulta em connection.prepareStatement(\n                            sql,\n                            java.sql.ResultSet.TYPE_FORWARD_ONLY,\n                            java.sql.ResultSet.CONCUR_READ_ONLY,\n                            java.sql.ResultSet.CLOSE_CURSORS_AT_COMMIT) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01553.java",
+      "hash_arquivo": "sha256:760d1c5aeed359621792be6bb2f6a32d2c215fc02f3e9f0d82b2e00994153e76",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "origem da consulta em org.owasp.benchmark.helpers.DatabaseHelper.JDBCtemplate.execute(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01623.java",
+      "hash_arquivo": "sha256:229bf786420ea02b8a6214776be1ca2ef6bbdb015601b2f556ebdd7aa4a636c3",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 79,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01712.java",
+      "hash_arquivo": "sha256:1df773989329231eb1cee5fe25b597ee09d5b8c479d0499cfd3be953e3e595ca",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01714.java",
+      "hash_arquivo": "sha256:c35ef410915367348f9d6c17d0e516b92a33cd4b2979505326ab62c488b5759f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01719.java",
+      "hash_arquivo": "sha256:660259572f716f192b768fe580a17fa04fc5d29bacb1510bf588c88701d1b4fb",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "origem da consulta em connection.prepareStatement(sql, new String[] {\"Column1\", \"Column2\"}) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 95,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01723.java",
+      "hash_arquivo": "sha256:6c3845dc2826a3da53d506935e4afaadc1304adf35c7ce323285a4a4310da328",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01725.java",
+      "hash_arquivo": "sha256:ce1447af5b6fff502e81ffcb8b91e7d3daea7e8fc2b93b1db7db818d257b60da",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01729.java",
+      "hash_arquivo": "sha256:8743de073de13b960de523f751a18deb2e39b6f761b846e0318767b53b5703d1",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 77,
+          "motivo": "origem da consulta em statement.addBatch(sql) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 97,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01803.java",
+      "hash_arquivo": "sha256:ed7693433648ebd1fb6821e60cd9d3422e80c166d2651cebbc8fdd4a429c4086",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 75,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01805.java",
+      "hash_arquivo": "sha256:e0746d2db36831266177d693b3753efff11ea31e5bf62c8bb52fe7d84bc43e61",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "origem da consulta em connection.prepareStatement(\n                            sql,\n                            java.sql.ResultSet.TYPE_FORWARD_ONLY,\n                            java.sql.ResultSet.CONCUR_READ_ONLY) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01807.java",
+      "hash_arquivo": "sha256:80284277f34e3ee4068782d4f468d28172e56c186cadd4970db80418d35a180b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 78,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01809.java",
+      "hash_arquivo": "sha256:4c849b731fe92fd61f6cab4a711801a50c2332564493f82de224a94b0e53238b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "construção 'for' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01811.java",
+      "hash_arquivo": "sha256:fe23cd1b513b8b4ba92012ca9b0eaa295095b18e963b8c81d3cb8d8f56dcb861",
+      "estado": "concluido",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01813.java",
+      "hash_arquivo": "sha256:698c2d5c424c82f61a3063cee29f3ea08154a93121e1681ba5478e7107d7a881",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 80,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01814.java",
+      "hash_arquivo": "sha256:bb1cc52b7647e7ad99837b4905ac0dd1a16cdc40f939800e8a98560a31f3e854",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 87,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01815.java",
+      "hash_arquivo": "sha256:93e3c853ccdf7112a8f9e40453d049cfb72e0958a0df3382535e68f12f161a7f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem da consulta em statement.addBatch(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01816.java",
+      "hash_arquivo": "sha256:cb8aa676d29ce0f14d0298fac1f6945db1306b40e60bda0db2422dda44326aeb",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem da consulta em statement.addBatch(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01878.java",
+      "hash_arquivo": "sha256:30bc312a1a9e422dc630dc576fd62885ea13bd932928d997cea5c99e71717dd8",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 74,
+          "motivo": "origem da consulta em connection.prepareStatement(sql, java.sql.Statement.RETURN_GENERATED_KEYS) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01880.java",
+      "hash_arquivo": "sha256:e9955c38bb729f0a2e3e4f9861fe505bf34f8e2789e86a3593ab2df63dc858f2",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 74,
+          "motivo": "origem da consulta em connection.prepareStatement(\n                            sql,\n                            java.sql.ResultSet.TYPE_FORWARD_ONLY,\n                            java.sql.ResultSet.CONCUR_READ_ONLY,\n                            java.sql.ResultSet.CLOSE_CURSORS_AT_COMMIT) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01882.java",
+      "hash_arquivo": "sha256:20e44a51d9dbfa81142a3b07229803d76ae2049fb47a03ac7f6719cd7a6a20b1",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 89,
+          "motivo": "construção 'for' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01886.java",
+      "hash_arquivo": "sha256:82dd600db6f5ec816b91948ea245fd99cfac3081a5049f55a55dd225cee720d9",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem da consulta em statement.execute(sql, new String[] {\"username\", \"password\"}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01887.java",
+      "hash_arquivo": "sha256:c9836e4304960012d0b3aff8123c8179c5d3888e52f7911a8884daa1e38e063f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem da consulta em statement.executeUpdate(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01962.java",
+      "hash_arquivo": "sha256:94bad909b5dc937551abcf5740870b7f76c98712b5c4aa113e9516ea8351a502",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "origem da consulta em connection.prepareStatement(sql, new String[] {\"Column1\", \"Column2\"}) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 74,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01967.java",
+      "hash_arquivo": "sha256:9ceebec83c5e58a8d75ad86c74b54e9503604c2f1414d365c0d251e7cbbf62d1",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 83,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01969.java",
+      "hash_arquivo": "sha256:5a777dc094f1e07e045bd969e54c94f718c329073b12e9ec1a18259bccdce5a4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "origem da consulta em statement.addBatch(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01970.java",
+      "hash_arquivo": "sha256:f7f36344da3a3480252cf16abd64f6e1a3006e627aa671d1d03729b1e2baad61",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "origem da consulta em statement.addBatch(sql) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 76,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest01972.java",
+      "hash_arquivo": "sha256:c2da9b292c174a082c94e29ae74f20662bd8f96167c6eaa37a3555d77991dcc6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "origem da consulta em statement.execute(sql, new String[] {\"username\", \"password\"}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02092.java",
+      "hash_arquivo": "sha256:ff80f5451248b14267170e7348034b06f1f5f4093469f04f5159905a30dfce1b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "origem da consulta em statement.execute(sql) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 73,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02095.java",
+      "hash_arquivo": "sha256:ab0f7308c95004779292e50797d78121a7e3502f222000ae5d4b4062cc4d9fec",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "origem da consulta em statement.execute(sql, java.sql.Statement.RETURN_GENERATED_KEYS) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02096.java",
+      "hash_arquivo": "sha256:dcae7b13b1f3ca105bfc5f124c78b5adc8a4faffa6a856455feb7d0d56d5d09b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "origem da consulta em statement.execute(sql, new int[] {1, 2}) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 73,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02175.java",
+      "hash_arquivo": "sha256:5ef5368b7306a6300a1001e7a5d91c58536df9a95de62c72a09fb1f010263503",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem da consulta em org.owasp.benchmark.helpers.DatabaseHelper.JDBCtemplate.execute(sql) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 70,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02176.java",
+      "hash_arquivo": "sha256:c045c78f82d62eb62dd03fd222f1995bdc5f53e0d598e4ed2e6eb0344e48db09",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem da consulta em org.owasp.benchmark.helpers.DatabaseHelper.JDBCtemplate.execute(sql) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 73,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02177.java",
+      "hash_arquivo": "sha256:753b7c720a9669e27b2679c6bc47998b6939044ef5786c257bd27ffe88e32e17",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 69,
+          "motivo": "construção 'for' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 93,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02270.java",
+      "hash_arquivo": "sha256:472d7a2a888af687cb5c7357bc7b6badf66fac0e4dcaf7aac7df4c82ff3aa6e0",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "origem da consulta em connection.prepareStatement(\n                            sql,\n                            java.sql.ResultSet.TYPE_FORWARD_ONLY,\n                            java.sql.ResultSet.CONCUR_READ_ONLY,\n                            java.sql.ResultSet.CLOSE_CURSORS_AT_COMMIT) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 81,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02274.java",
+      "hash_arquivo": "sha256:7042715cd6b2b06d49c607122de97657706fdd976957c7e553e4c9bb5756652d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "construção 'for' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 97,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02275.java",
+      "hash_arquivo": "sha256:3952ebf3c71af6a617ad959da1f10579384fdd8d9a3d14476078d17fa346d285",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02276.java",
+      "hash_arquivo": "sha256:521fbab7906c3caa9c1c20461abc7372bf2bd5b76b5facaf12ce544da60471dc",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 81,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02277.java",
+      "hash_arquivo": "sha256:34efc011a3d8ded7d57f05b0d82fc1688608114a371f414f255ec1f5083b3e35",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "construção 'for' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 81,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02354.java",
+      "hash_arquivo": "sha256:f5e0e8b8c9ead73d6164b471674506e2c2fee6f4d7421de6fea18e38a35d9737",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "origem da consulta em connection.prepareStatement(sql, new int[] {1, 2}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02363.java",
+      "hash_arquivo": "sha256:91c2c788a8feb77631799cadf6abd4351aca9c02242105ffca04ca15cf70e1c7",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02365.java",
+      "hash_arquivo": "sha256:72e99e9fddcc7ceb4d9d12652b70372210eb0375a548483436c4b18bec1d7d39",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 67,
+          "motivo": "origem da consulta em statement.execute(sql, java.sql.Statement.RETURN_GENERATED_KEYS) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 80,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02367.java",
+      "hash_arquivo": "sha256:cb9861110d90834688d8d22bdc8cc52caa4caa169123c29657468470ea64bec3",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 67,
+          "motivo": "origem da consulta em statement.execute(sql, new int[] {1, 2}) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02454.java",
+      "hash_arquivo": "sha256:810c5f48e53e47163f4d70766517adaeb5dbc63faa6493e23bf2fb03e6f7e07b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "origem da consulta em statement.addBatch(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02540.java",
+      "hash_arquivo": "sha256:6c5b0aeedfcc6ca1ec559ab0a3a3990a11156e8e0c6d53ca0fcc43cb400e734a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 74,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02632.java",
+      "hash_arquivo": "sha256:2cf610bd6a30f8f1911e5488a273c4437bac5a430cf85407270c7cd03e3462e4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 77,
+          "motivo": "origem da consulta em connection.prepareStatement(sql) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 96,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02644.java",
+      "hash_arquivo": "sha256:f891d97958e222e40894289377d73d4211f309701322a95d6323f8a7d34d586d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "construção 'while' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02651.java",
+      "hash_arquivo": "sha256:b10d2d53955d018e66474a8af586bee14a752166cd61bf22d7737440234bac00",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 77,
+          "motivo": "origem da consulta em statement.execute(sql, new String[] {\"username\", \"password\"}) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 90,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02655.java",
+      "hash_arquivo": "sha256:5439bb192648fcd95064b99fd4d493e438feb7ee3acc1226340480f11aec0ed7",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 77,
+          "motivo": "origem da consulta em statement.executeUpdate(sql) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02732.java",
+      "hash_arquivo": "sha256:fa19ab8632731ea2c5dabfe8b6033d6c00093450a62c2387055980bd1013ad1a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 70,
+          "motivo": "construção 'for' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02736.java",
+      "hash_arquivo": "sha256:22f7e726050c71dc3bf5cd6eba4d3842692680066ceed416cae604f1da8c9fca",
+      "estado": "concluido",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02737.java",
+      "hash_arquivo": "sha256:db4b5a0379a775f48a3f26767dd64802aa1bcd53178def72c46690d68d740c4c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 84,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02738.java",
+      "hash_arquivo": "sha256:aa047d95762408880476b7e56f17629a6be58756f01f121de28adbb358ae40eb",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem da consulta em statement.execute(sql) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 67,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_piloto/BenchmarkTest02740.java",
+      "hash_arquivo": "sha256:c6ae0ee13166dc706178828ae8d9bdbdd7461cedcd37b8f4ce35a764ac40aa59",
+      "estado": "parcial",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem da consulta em statement.executeUpdate(sql) não pôde ser determinada"
+        },
+        {
+          "regra": "SQLI001",
+          "metodo": "doSomething",
+          "linha": 70,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 100,
+    "concluido": 2,
+    "parcial": 98,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}

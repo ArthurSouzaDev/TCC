@@ -4,7 +4,7 @@ Scanner estático **próprio**, escrito em Python, que sinaliza possíveis casos
 
 Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 
-> **Estado em 20/10/2026:** fase de planejamento e fundação. Nenhum parser, regra, teste ou integração com IA foi implementado ainda. As seções "Como executar" e "Stack" descrevem o que está **planejado**, não o que já funciona.
+> **Estado em 03/11/2026:** scanner SQLI001 sem IA, relatório JSON/CSV, avaliador, interpretação por IA (Gemini) e interface Streamlit implementados e testados (`pytest`). **Resultado no OWASP Benchmark: cobertura de 2% (2/100 casos concluídos)**, por causa do recorte linear (ver [docs/limitacoes.md](docs/limitacoes.md)). Marcos M1 a M7 do plano original concluídos; plano ampliado em [docs/Plano_de_Marcos_TCC1.1.md](docs/Plano_de_Marcos_TCC1.1.md). Guia passo a passo: [docs/como_executar.md](docs/como_executar.md).
 
 ---
 
@@ -14,12 +14,12 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 - [O que são "os logs" neste projeto](#o-que-são-os-logs-neste-projeto)
 - [O que o projeto não é](#o-que-o-projeto-não-é)
 - [Stack](#stack)
-- [Estrutura planejada](#estrutura-planejada)
+- [Estrutura do repositório](#estrutura-do-repositório)
 - [Primeira regra: SQLI001 (rascunho)](#primeira-regra-sqli001-rascunho)
 - [Formato do relatório técnico](#formato-do-relatório-técnico)
 - [Escopo e limites](#escopo-e-limites)
 - [Avaliação](#avaliação)
-- [Como executar (planejado)](#como-executar-planejado)
+- [Como executar](#como-executar)
 - [Visão futura](#visão-futura)
 - [Plano e marcos](#plano-e-marcos)
 - [Princípios do projeto](#princípios-do-projeto)
@@ -64,19 +64,19 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 
 | Camada | Tecnologia | Status |
 |---|---|---|
-| Linguagem | Python 3 | Planejado |
-| Parsing de Java | Biblioteca a escolher no piloto do M1 (candidatos a testar: `javalang`, `tree-sitter` com gramática Java) | **Pendente** |
-| Esquemas e validação | Pydantic | Planejado |
-| Interface | Streamlit (local) | Planejado |
-| Formatos de saída | JSON (relatório), CSV (avaliação) | Planejado |
-| IA para interpretação | Gemini via API (candidato; modelo, limites e custos não testados) | **Pendente** |
-| Testes | pytest | Planejado |
-| Versionamento | Git | Planejado |
-| Dados de avaliação | OWASP Benchmark Java, commit fixado, filtro CWE 89 | Planejado |
+| Linguagem | Python 3 | Implementado |
+| Parsing de Java | `tree-sitter` + `tree-sitter-java` (escolhido no piloto; ver `docs/decisoes.md`) | Implementado |
+| Esquemas e validação | Pydantic | Implementado |
+| Interface | Streamlit (local) | Implementado |
+| Formatos de saída | JSON (relatório), CSV (avaliação) | Implementado |
+| IA para interpretação | Gemini via `google-genai`; modelo em `GEMINI_MODEL` (validado com `gemini-3.5-flash`) | Implementado (validado em 1 caso) |
+| Testes | pytest | Implementado |
+| Versionamento | Git | Implementado |
+| Dados de avaliação | OWASP Benchmark Java, commit fixado, filtro CWE 89 | Implementado |
 
 O parser fornece apenas a estrutura do código. Fontes, destinos, propagação e critérios de SQL Injection são implementados neste projeto.
 
-## Estrutura planejada
+## Estrutura do repositório
 
 ```
 scanner-sqli-java/
@@ -91,13 +91,16 @@ scanner-sqli-java/
 │   ├── regras/
 │   │   ├── base.py            # interface Regra + registro REGRAS (regras plugáveis)
 │   │   └── sqli.py            # regra SQLI001: fontes, destinos, critérios
-│   ├── scanner.py             # coordena arquivos e regras; roda sem IA
+│   ├── config.py              # carrega o .env
+│   ├── scanner.py             # coordena arquivos e regras; roda sem IA (CLI: python -m src.scanner)
 │   ├── schemas.py             # modelos Pydantic do relatório e da explicação
 │   ├── relatorio.py           # exportação JSON/CSV
 │   ├── interpretador_ia.py    # envia relatório à API; valida IDs da resposta
 │   └── avaliador.py           # TP/FP/TN/FN, métricas e cobertura
 ├── tests/                     # testes automatizados (pytest)
 ├── exemplos_dev/              # exemplos Java próprios, rotulados à mão
+├── demo/                      # casos da demonstração (fora dos testes e da avaliação)
+├── tools/                     # piloto/avaliação no Benchmark e análise de erros
 ├── dados/
 │   └── benchmark/             # cópia do OWASP Benchmark (commit fixado), fora do desenvolvimento
 ├── resultados/                # relatórios gerados, métricas, revisões da IA
@@ -140,34 +143,62 @@ O contrato completo ficará em `docs/contrato_SQLI001.md`.
 
 ## Formato do relatório técnico
 
-Exemplo **ilustrativo** (não é resultado de execução):
+Exemplo gerado pelo scanner real com `exemplos_dev/01_concatenado.java` (`execucao_id` e data ajustados para o exemplo; o relatório completo também traz `limitacoes_gerais`):
 
 ```json
 {
-  "execucao_id": "2026-11-05T14:00:00-03:00_ab12",
+  "execucao_id": "20261103T140000",
+  "iniciado_em": "2026-11-03T14:00:00-03:00",
   "versao_scanner": "0.1.0",
-  "versao_regras": "SQLI001@0.1.0",
-  "arquivo": "exemplos_dev/01_vulneravel.java",
-  "hash_arquivo": "sha256:...",
-  "estado": "concluido",
-  "achados": [
+  "versoes_regras": [
+    "SQLI001@0.1.0"
+  ],
+  "entrada": "exemplos_dev/01_concatenado.java",
+  "arquivos": [
     {
-      "id": "F-0001",
-      "regra": "SQLI001",
-      "cwe": 89,
-      "linhas": [3, 4, 5],
-      "fonte": "request.getParameter(\"id\") (linha 3)",
-      "destino": "stmt.executeQuery(sql) (linha 5)",
-      "percurso": ["id <- fonte", "sql <- concatenação com id"],
-      "evidencia": "stmt.executeQuery(sql);",
-      "motivo": "Valor externo concatenado na consulta que chega a executeQuery."
+      "arquivo": "exemplos_dev/01_concatenado.java",
+      "hash_arquivo": "sha256:1f1dfcf440fc3bfdb2b9c4212406a24fad5e2bee4e39cd004f2e4ec593f880ee",
+      "estado": "concluido",
+      "regras_executadas": [
+        "SQLI001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0001",
+          "regra": "SQLI001",
+          "cwe": 89,
+          "metodo": "buscar",
+          "linhas": [
+            7,
+            8,
+            9
+          ],
+          "fonte": "request.getParameter(\"id\") (linha 7)",
+          "destino": "stmt.executeQuery(sql) (linha 9)",
+          "percurso": [
+            "id <- request.getParameter(\"id\") (linha 7)",
+            "sql <- \"SELECT * FROM users WHERE id = '\" + id + \"'\" (linha 8)"
+          ],
+          "evidencia": "stmt.executeQuery(sql)",
+          "motivo": "Valor externo chega à consulta passada a um destino SQL."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
     }
   ],
-  "limitacoes": []
+  "cobertura": {
+    "total": 1,
+    "concluido": 1,
+    "parcial": 0,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  }
 }
 ```
 
-Estados possíveis: `concluido`, `parcial`, `erro_parsing`, `nao_suportado`. **Um relatório sem achados e com estado `parcial` não significa código seguro.**
+Estados possíveis por arquivo: `concluido`, `parcial`, `erro_parsing`, `nao_suportado`, `erro_interno`. **Um relatório sem achados e com estado `parcial` não significa código seguro.**
 
 ## Escopo e limites
 
@@ -180,7 +211,8 @@ Estados possíveis: `concluido`, `parcial`, `erro_parsing`, `nao_suportado`. **U
 
 **Fora do escopo (TCC 1)**
 
-- XSS (CWE 79), proposto como trabalho futuro do TCC 2, ainda a confirmar com o orientador.
+- Demais vulnerabilidades do [roadmap](docs/roadmap_vulnerabilidades.md), propostas como trabalho futuro, ainda a confirmar com o orientador.
+- **XSS (CWE 79): decisão alterada em 03/11/2026.** Estava previsto para o TCC 2; o autor decidiu implementá-lo agora (regra XSS001, só saída HTML genérica, sem distinguir contexto). Decisão, riscos e resultados em [docs/decisoes/xss.md](docs/decisoes/xss.md). **Aprovação do orientador ainda pendente.** Cobertura no Benchmark: 0% (0/120 casos concluídos).
 - Fluxos entre métodos ou arquivos, laços e desvios arbitrários.
 - Hotspots, complexidade, duplicação, esforço de correção.
 - Correção automática, treinamento de modelo próprio.
@@ -206,29 +238,36 @@ Scanner e IA são avaliados **separadamente**.
 - Prompt, modelo, entrada, saída bruta, tempo e consumo registrados.
 - Métricas de detecção pertencem ao scanner, nunca à IA.
 
-## Como executar (planejado)
+## Como executar
 
-Ambiente inicial no Windows (em macOS ou Linux, use `python3` e `.venv/bin/python`):
+Windows (em macOS ou Linux, use `python3` e `.venv/bin/python`):
 
 ```bash
 py -m venv .venv
-.venv\Scripts\python.exe -m pip install --upgrade pip
-.venv\Scripts\python.exe -m pip install pydantic streamlit pytest
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-A biblioteca de parsing será instalada após o piloto de seleção, e o SDK da IA só na etapa de interpretação.
+**Requisitos e cuidados no Windows:**
 
-Uso previsto (comandos ainda não implementados):
+- Python 3.14.0 (única versão testada; `requirements.txt` fixa todas as versões).
+- **Clone perto da raiz** (ex.: `C:\tcc`). Em caminhos muito longos (~150 caracteres ou mais), o `pip install` pode falhar com `WinError 206` por causa do limite de 260 caracteres do Windows (alternativa: habilitar Long Paths).
+- Se os acentos aparecerem quebrados no terminal, defina `PYTHONUTF8=1` (os arquivos gerados já são UTF-8).
+- Saídas para teste devem ir em `resultados/tmp/` (ignorado pelo Git); exemplo: `--saida resultados/tmp/minha_execucao`.
 
 ```bash
-# Só o scanner, sem IA
-.venv\Scripts\python.exe -m src.scanner exemplos_dev/ --saida resultados/
+# Só o scanner, sem IA e sem internet
+.venv\Scripts\python.exe -m src.scanner exemplos_dev/ --saida resultados/tmp/minha_execucao
+
+# Testes
+.venv\Scripts\python.exe -m pytest
 
 # Interface completa
 .venv\Scripts\streamlit.exe run app.py
 ```
 
-A chave de API ficará em `.env` (fora do Git). Sem chave, o scanner e o relatório técnico continuam funcionando.
+**IA (opcional):** copie `.env.example` para `.env` e preencha `GEMINI_API_KEY` e `GEMINI_MODEL`. O `.env` nunca vai para o Git. Sem chave, o scanner e o relatório técnico funcionam normalmente.
+
+**Benchmark (avaliação):** `git clone https://github.com/OWASP-Benchmark/BenchmarkJava dados/benchmark/BenchmarkJava`, depois `git -C dados/benchmark/BenchmarkJava checkout 1fa16b84f77a438a7b7c929f0e67b947b0766861`. Avaliação: `.venv\Scripts\python.exe tools/piloto_benchmark.py --cwe 89 --regras SQLI001 --n 50 --semente 2026 --excluir resultados/2026-11-03_piloto/metricas.json --saida resultados/<pasta>` e `.venv\Scripts\python.exe tools/analise_erros.py resultados/<pasta> --cwe 89`.
 
 ## Visão futura
 
@@ -263,7 +302,10 @@ def escanear(arquivo, regras_escolhidas=None):
 
 **Trabalho futuro (TCC 2 ou depois)**
 
-- XSS (CWE 79) e outras CWEs como novas regras. XSS exige tratar o contexto de saída (HTML, atributo, JavaScript), não só fontes e destinos.
+- Novas vulnerabilidades como regras plugáveis, em fases, com avaliação por regra no OWASP Benchmark. Plano completo em [docs/roadmap_vulnerabilidades.md](docs/roadmap_vulnerabilidades.md):
+  - **Fase A (regras de padrão):** aleatoriedade fraca (CWE 330), hash fraco (CWE 328), criptografia fraca (CWE 327), cookie sem `Secure` (CWE 614).
+  - **Fase B (fluxo, reaproveitando `fluxo.py`):** injeção de comando (CWE 78), path traversal (CWE 22), injeção LDAP (CWE 90), injeção XPath (CWE 643), violação de limite de confiança (CWE 501).
+  - **Fase C:** XSS (CWE 79): **primeira versão (XSS001) já implementada** (ver acima); falta tratar o contexto de saída (HTML, atributo, JavaScript), não só fontes e destinos.
 - Análise de logs de acesso ou tráfego de aplicações. É um problema diferente (detecção de ataques em tempo de execução), com técnicas, dados e avaliação próprios, e só entraria como objetivo separado.
 
 ## Plano e marcos

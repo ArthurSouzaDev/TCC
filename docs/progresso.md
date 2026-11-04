@@ -1,0 +1,90 @@
+# Progresso
+
+## 2026-11-03
+
+- **Marco e objetivo da sessão:** M1, M2 (não haviam sido feitos; estrutura só tinha arquivos vazios) e M3.
+- **Decisões confirmadas:** parser tree-sitter (ver `decisoes.md`).
+- **Arquivos alterados e commit:** `.gitignore`, `requirements.txt`, `exemplos_dev/01..06`, `src/{parser_java,fluxo,schemas,scanner}.py`, `src/regras/{base,sqli}.py`, `tests/test_{sqli,scanner,avaliador}.py`, `src/{relatorio,avaliador}.py`, `tools/piloto_benchmark.py`, `resultados/2026-11-03_piloto/`, `docs/{contrato_SQLI001,decisoes}.md`.
+- **Verificações executadas e evidências:** `pytest` → 21 passed (M1: parser lista atribuições e chamadas com linha; M2: concatenado gera achado, parametrizado não, relatório registra regras executadas).
+- **Informações relatadas ainda não verificadas:** o plano não informa se o orientador aprovou o recorte.
+- **Pendências ou bloqueios:** decidir como tratar a cobertura 0% (opções em `decisoes.md`); fixar amostra final (depende dessa decisão); commit ainda não feito.
+- **Próxima tarefa:** decidir o recorte frente à cobertura; depois M4 (IA).
+- **Mudanças no escopo ou cronograma:** M1 a M3 foram feitos em 03/11 (atraso de ~1 semana frente ao plano); critério de M3 "fixar amostra final" fica bloqueado pela decisão de recorte.
+
+## 2026-11-03 (M4/M5)
+
+- **Marco e objetivo da sessão:** M4 e M5.
+- **Decisões confirmadas:** manter o recorte e seguir (usuário).
+- **Arquivos alterados e commit:** `src/{interpretador_ia,config}.py`, `app.py`, `tests/{test_interpretador,test_app}.py`, `tools/piloto_benchmark.py`, `resultados/2026-11-03_avaliacao_final/`, `requirements.txt`.
+- **Verificações executadas e evidências:** `pytest` → 27 passed. Falha simulada da API mantém o relatório (teste). Chamada real ao Gemini: requisição aceita, resposta 403 (free tier indisponível no projeto). Avaliação final: cobertura 2%.
+- **Informações relatadas ainda não verificadas:** aprovação do orientador do recorte.
+- **Pendências ou bloqueios:** billing/chave da API; sem ela não há explicações reais nem revisão humana da IA; cobertura 2% a discutir com o orientador.
+- **Próxima tarefa:** resolver API; M6 (análise de erros, documentação, README).
+- **Mudanças no escopo ou cronograma:** nenhuma além do atraso já registrado.
+
+## 2026-11-03 (validação do modelo)
+
+- **Marco e objetivo da sessão:** M4, validar chamada real com `gemini-3.5-flash`.
+- **Verificações executadas e evidências:** mesma falha 403 (projeto sem free tier). Cronologia completa em `decisoes.md`.
+- **Pendências ou bloqueios:** billing ou chave de outro projeto.
+- **Próxima tarefa:** reteste após a chave; M6 em paralelo.
+
+## 2026-11-03 (API validada)
+
+- **Marco e objetivo da sessão:** M4, validar a API após troca para conta PRO.
+- **Decisões confirmadas:** causa do 403 era a conta free (usuário). Usar `gemini-3.5-flash` por ora.
+- **Arquivos alterados e commit:** `docs/{decisoes,progresso}.md`, `resultados/2026-11-03_piloto_ia/`.
+- **Verificações executadas e evidências:** 3.8-flash: 503 em 4 tentativas; 3.5-flash: ok, ID válido, 7,1 s. Evidência de M4 atendida (explicação vinculada a ID existente; falha da API mantém relatório).
+- **Pendências ou bloqueios:** 3.8-flash sobrecarregado; `.env` ainda no 3.8; revisão humana da IA precisa de mais relatórios com achados.
+- **Próxima tarefa:** M6 (análise dos 98 parciais, documentação, README).
+
+## 2026-11-03 (M6)
+
+- **Marco e objetivo da sessão:** M6, análise de erros e documentação. Modelo da IA alterado para `gemini-3.5-flash` no `.env` (usuário).
+- **Arquivos alterados e commit:** `tools/analise_erros.py`, `resultados/2026-11-03_avaliacao_final/analise_erros.md`, `docs/{limitacoes,decisoes,progresso}.md`, `README.md`.
+- **Verificações executadas e evidências:** análise gerada a partir do relatório real (100 arquivos); README conferido contra os comandos existentes.
+- **Informações relatadas ainda não verificadas:** aprovação do orientador do recorte; comandos do README em instalação limpa (será o M7).
+- **Pendências ou bloqueios:** cobertura 2% e 0/50 vulneráveis detectados; decidir com o orientador se amplia o suporte a `if`/`while` ou muda o corpus. Revisão humana da IA ainda não feita.
+- **Próxima tarefa:** M7 (instalação limpa e ensaio), com modo sem API e caso não suportado na demonstração.
+
+## 2026-11-03 (roadmap de vulnerabilidades)
+
+- **Marco e objetivo da sessão:** planejamento a pedido do usuário: incluir mais vulnerabilidades nos planos totais.
+- **Arquivos alterados e commit:** `docs/roadmap_vulnerabilidades.md` (novo), `README.md`, `docs/estrutura.md`, `docs/decisoes.md`.
+- **Verificações executadas e evidências:** contagens por categoria/CWE extraídas do gabarito do Benchmark.
+- **Pendências ou bloqueios:** aprovação do orientador. O PDF "Plano de Marcos do TCC 1" é externo e **não foi alterado**.
+- **Próxima tarefa:** M7 (instalação limpa e ensaio).
+
+## 2026-11-03 (M7)
+
+- **Marco e objetivo da sessão:** M7, instalação limpa e ensaio; criar o plano TCC 1.1.
+- **Decisões confirmadas:** plano TCC 1.1 com novas vulnerabilidades (usuário); uso de agentes para validar (usuário).
+- **Arquivos alterados e commit:** `docs/{Plano_de_Marcos_TCC1.1,demonstracao,decisoes,progresso}.md`, `demo/`, `README.md`, `.gitignore`, `tools/analise_erros.py`.
+- **Verificações executadas e evidências:** instalação limpa por agente independente (ver `decisoes.md`); `pytest` 27 passed após as correções; demo gerou `parcial` e `nao_suportado` como esperado.
+- **Informações relatadas ainda não verificadas:** aprovação do orientador; correções não revalidadas em nova instalação limpa; demonstração não cronometrada com humano.
+- **Pendências ou bloqueios:** aprovação do orientador (condiciona M8 a M10).
+- **Próxima tarefa:** M8 (parametrizar piloto por CWE; HASH001 e WEAKRAND001), somente após a aprovação.
+
+## 2026-11-03 (orquestração de agentes)
+
+- **Marco e objetivo da sessão:** M7 concluído; delegação a 3 agentes (guia de execução, XSS, demais vulnerabilidades).
+- **Arquivos alterados e commit:** `docs/como_executar.md` (agente), correções de README/parser/scanner, renomeação `docs/estrutura.md`, refactor das tools por CWE (`529f0f9`).
+- **Verificações executadas e evidências:** `pytest` 27 passed; `--regras XXX` retorna mensagem e saída 2; erro de parsing mostra a linha.
+- **Informações relatadas ainda não verificadas:** guia não testou a interface em navegador nem a IA real.
+- **Pendências ou bloqueios:** agentes XSS e Fases A/B em andamento em worktrees; integração (merge, conflito esperado em `src/regras/__init__.py`) depois.
+- **Próxima tarefa:** validar e integrar as entregas dos agentes.
+
+## 2026-11-03 (XSS integrado)
+
+- **Marco e objetivo da sessão:** antecipar XSS (decisão do autor) via agente; integrar.
+- **Arquivos alterados e commit:** merge `aad6cc6` (XSS001, motor, testes, resultados); docs integradas (README, roadmap, limitações, plano 1.1, decisões).
+- **Verificações executadas e evidências:** `pytest` 40 passed após o merge; exemplos XSS com o resultado esperado; revisão geral lista `['SQLI001', 'XSS001']`; métricas conferidas nos `metricas.json` (cobertura 0.0).
+- **Informações relatadas ainda não verificadas:** o agente afirma não ter lido `.java` do Benchmark (não verificável por mim); aprovação do orientador.
+- **Pendências ou bloqueios:** cobertura 0% em XSS; agente das Fases A e B ainda em andamento.
+- **Próxima tarefa:** integrar a entrega das Fases A e B.
+
+## 2026-11-03 (issues e GitHub)
+
+- **Autorização do usuário:** commits, pushes, merges e issues conforme as demandas terminam.
+- **Feito:** branch `ArthurSouzaDev/staghorn` publicada; busca da chave de API no histórico não encontrou nada (o `.env` nunca foi versionado). Issues criadas em `ArthurSouzaDev/TCC`: #1 a #10 (trabalho concluído, fechadas), #11 a #18 (pendentes/em andamento, abertas: aprovação do orientador, cobertura baixa, Fase A, Fase B, revisão humana da IA, cronometrar demo, modelo de IA final, rótulos do `analise_erros.py`).
+- **Convenção daqui em diante:** cada demanda concluída ganha issue (fechada com evidência), commit, push e PR/merge para `main`.

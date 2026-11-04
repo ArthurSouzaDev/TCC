@@ -1,0 +1,2711 @@
+{
+  "execucao_id": "20261103T234530",
+  "iniciado_em": "2026-11-03T23:45:30-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "XSS001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe79",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00013.java",
+      "hash_arquivo": "sha256:359a81ca3f56c8f11a1319c54ead9ee6f86a2d7c5a5413588cd9d4312b90f3a9",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "origem do valor escrito em response.getWriter().format(java.util.Locale.US, param, obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00030.java",
+      "hash_arquivo": "sha256:40f43eb901d09793728038844b4cff95a946b5e1fd79d3632aa1637f95019a8d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "origem do valor escrito em response.getWriter().printf(param, obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00276.java",
+      "hash_arquivo": "sha256:446bfb4da4ab3cebb5ce0db5cc63143719070f47223bff0e488736effe37ff81",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00279.java",
+      "hash_arquivo": "sha256:18689c734b1ff6ee4c06d9fdb03928122f9f823970edf8b8388fd012c8dda28d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 66,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00282.java",
+      "hash_arquivo": "sha256:3d2a4832e2ad8769f0462f1c56fd6d237a80f88822a11f3f96cfc402f07cc23c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "origem do valor escrito em response.getWriter().printf(\"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00292.java",
+      "hash_arquivo": "sha256:224736793f5cb0099fc33b7ef45b23c960ac2a6c14692b01c4564c41eee9245b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00375.java",
+      "hash_arquivo": "sha256:ef8edac1c62d5c72cdc5329746df1b74e2dc2404005775f1907b9c73566f8306",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem do valor escrito em response.getWriter().format(java.util.Locale.US, bar, obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00378.java",
+      "hash_arquivo": "sha256:55f2f6ef425e04efb820f410fb7c969c7f09ec262d5db306fae1a401913a8d3a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem do valor escrito em response.getWriter().format(bar, obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00381.java",
+      "hash_arquivo": "sha256:c8d5bc778bdc90aeedb70d856f60c9a6e0f65a9571d0fb704678d8792f3c9e6c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00382.java",
+      "hash_arquivo": "sha256:9b22dbd1d5a1bbff2691546e275a29e237dc2e288c52792673785f02caf54ddd",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, bar, obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00479.java",
+      "hash_arquivo": "sha256:719969e968476ca057db43029d29e5c83d3635ab863070c39d1de47b5c3f6239",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00493.java",
+      "hash_arquivo": "sha256:a6650d23264515e1ea7ada18cea4b2fdd4db4dc35b34cef56aff560d8c970a99",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "origem do valor escrito em response.getWriter().write(\"Parameter value: \" + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00546.java",
+      "hash_arquivo": "sha256:da3a026f01fd352a0414836f14dc4829e800ef96917db747b2ca736fcd89d0c4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00553.java",
+      "hash_arquivo": "sha256:232507aa9f7c19762029079b53cd84ad9fe648a14a30c1cd74e963349d6f02c7",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'switch' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 82,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00557.java",
+      "hash_arquivo": "sha256:008ff5257af7cce116ee297c5d7d94595d0f6718506c8a38b16848cfa2cfdd54",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00646.java",
+      "hash_arquivo": "sha256:0fadbefcb7689b789ce9ccea2f97a8e441d8ae524e2118c1dfd15413c6aa8df7",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 49,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar.toCharArray()) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00648.java",
+      "hash_arquivo": "sha256:34748241e72a8ccae65ec476686879bbc72a92c8959253cb3565e2d9967a782e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00651.java",
+      "hash_arquivo": "sha256:cc4b9971e3a074ad4debe703183593397331af96f774b2088e828226daf41e54",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00712.java",
+      "hash_arquivo": "sha256:a87995469dc2ebefb095cb037cf27c734903659f613e8c3679191450483673ca",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "origem do valor escrito em out.format(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00719.java",
+      "hash_arquivo": "sha256:e58557f3b7b529ebb135c9dc16f02546dc59d547db4e5406a88b8e2f630253a2",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, bar, obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00725.java",
+      "hash_arquivo": "sha256:5a62d93bb752d1eba88a8995bbb425a2fbd58fab9edd4408547151606c3ce4a3",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 71,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00804.java",
+      "hash_arquivo": "sha256:ad0f394dbb8e0f87bcec10051429fe6a2a527f380c5bfede1ff65bcf1cf41797",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 74,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00822.java",
+      "hash_arquivo": "sha256:cb91083f928f0592ed6bab5d532c3b3de4c5a85dd4a9cbea0a55e378888ef0cb",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 74,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "origem do valor escrito em response.getWriter().write(\"Parameter value: \" + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00887.java",
+      "hash_arquivo": "sha256:14865412068a096f582bec96ad30e67dcb61aced6131f52f0ffda2d7e56383b4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar.toCharArray()) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest00888.java",
+      "hash_arquivo": "sha256:9115dae95962afaf4cdbc2814e073631bbf04505fc61663e4c076b3709b3e804",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar.toCharArray()) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01046.java",
+      "hash_arquivo": "sha256:a0c4825b7333527977a13f259fed6757ea76a8f8ed4cc4bd46f7c10c1f767a16",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "origem do valor escrito em out.format(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01051.java",
+      "hash_arquivo": "sha256:f42bbaf91d33282d47f03fca138813f7351ffddb0d14f76b7c8c49b7780a5d02",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "origem do valor escrito em response.getWriter().printf(\"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01057.java",
+      "hash_arquivo": "sha256:fc615b97c1a89cab1127d6363720f3e24893523e1229dd929ba576208c1963f6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem do valor escrito em response.getWriter().write(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01171.java",
+      "hash_arquivo": "sha256:dad0f4244241aef550779b720cf50dcfd3852a555a6943d3554f8a83b04609df",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "origem do valor escrito em response.getWriter().format(java.util.Locale.US, bar, obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 66,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01173.java",
+      "hash_arquivo": "sha256:e8aec68c413cc2bc01bc54717699224c5fd438b8f1ecd074da9b7569dde59600",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01181.java",
+      "hash_arquivo": "sha256:a0cb397a468908ca812432a00a6104a5bd1cbeb41984e7d3ec4c7e9a659cc651",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "origem do valor escrito em response.getWriter().write(bar.toCharArray()) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01188.java",
+      "hash_arquivo": "sha256:6fb2939464794005dc054dff76b44fc3daabceb78899327adf38c8772564d817",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "origem do valor escrito em response.getWriter().write(\"Parameter value: \" + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01251.java",
+      "hash_arquivo": "sha256:f22c8b1b5d95cc0fb1fbf584db29d72c8bc7b0fa1c058bc137f8a0669f279e88",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "origem do valor escrito em out.format(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01259.java",
+      "hash_arquivo": "sha256:e0e37ac7808d87efed1348a36f387c4ce66dd26d31eded80d617a0057dea1725",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do valor escrito em response.getWriter().printf(\"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01265.java",
+      "hash_arquivo": "sha256:88ad3966b8b1b8f2e256f971772207418d20966553d762b12c11442b233a628b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01267.java",
+      "hash_arquivo": "sha256:2cb4993b50b1da16cf4d66eddcdb61083bd1601be2ce285f52c9aaa2234b5a0b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 49,
+          "motivo": "origem do valor escrito em response.getWriter().write(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01346.java",
+      "hash_arquivo": "sha256:ccc5aea265e88d500623ed858340b5d0f08c7ad2826503abdd662de53244eb97",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 66,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01350.java",
+      "hash_arquivo": "sha256:a1c3fd981ea3b34a6b387227afc0b3c13258a91735c1db00169d2cc87140b3e6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01420.java",
+      "hash_arquivo": "sha256:9eb4048f4d9959afec3cf6f5ed10d9cc6f694fb9c8d0181d6aead2f17578e89e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar.toCharArray()) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01421.java",
+      "hash_arquivo": "sha256:d29d48860791db65bce869f5c58a128f1e1ec33ab532f1fe487ae5198fa5e0f3",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 76,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01438.java",
+      "hash_arquivo": "sha256:d4864da89962c9808d13ab6cc1e422f08065e1116392de1814ce3507eadb9d04",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem do valor escrito em response.getWriter().write(\"Parameter value: \" + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01507.java",
+      "hash_arquivo": "sha256:64e37ea32e0336db8755fb27c1fb59948cec90e38d70e408169fa1fc72c2fef1",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "origem do valor escrito em response.getWriter().format(bar, obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 64,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01511.java",
+      "hash_arquivo": "sha256:05c869b072f3203da16c7aadc9b22a8bf3e1bf3374fe6b5518de1ddcef38660d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "origem do valor escrito em response.getWriter().printf(\"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 65,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01515.java",
+      "hash_arquivo": "sha256:0c97562b5d3c62653502ffc70a78121da36211261cef5b8a4f17a912e51140a9",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem do valor escrito em response.getWriter().write(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01585.java",
+      "hash_arquivo": "sha256:f48ca5eb48a73cbfb31a555591dabfa2e3b8e47a26b353c17aedad31bc0f15f0",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "origem do valor escrito em response.getWriter().format(bar, obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01594.java",
+      "hash_arquivo": "sha256:f783a1917f1e53e476f23b39e280efa6e1996f2a1165a8ff742213202c2c4ae7",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01597.java",
+      "hash_arquivo": "sha256:eb589558da76128cd50ca808ccc64be6cf3c3124dd0cfd709ead01a0fb8eb2b0",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01599.java",
+      "hash_arquivo": "sha256:176da193eee41ab3bfadd70f7d6a9c21562b976b07f01a2487d8e88d05b205db",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem do valor escrito em response.getWriter().write(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01659.java",
+      "hash_arquivo": "sha256:75f834f6d23d62c39e6c48d591ede4a7c2b538d92375a02e026ccbd7248df211",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01660.java",
+      "hash_arquivo": "sha256:5212fe9597576b3eedb24d2f89145c3ea417f6f1519382419350f3da7312e950",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01661.java",
+      "hash_arquivo": "sha256:4660118cd897b36ea4220fa5f86075f65bcdbe74431b0ae56dd552300839406e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 74,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01667.java",
+      "hash_arquivo": "sha256:629a958286a9b029bc79aa139785e350b06bc0ccf876671d35762208653202bc",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01768.java",
+      "hash_arquivo": "sha256:d93f6be7d45c6458894bb6c078cafd1af084edc5feaa307b2589202a9340c018",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem do valor escrito em response.getWriter().format(\"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 60,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01769.java",
+      "hash_arquivo": "sha256:fa0acf11218102385bd86a89d45d36cd8a039a27fbe197635d8bc08d5a92cf96",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, bar, obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 60,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01770.java",
+      "hash_arquivo": "sha256:585bdbfbadbc8bf8a308515bd5095583cd102ddd420f6abb4a2dd89ca6f3193e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem do valor escrito em response.getWriter().printf(bar, obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01772.java",
+      "hash_arquivo": "sha256:a24163852c23ea991681080513c69356ce125c4919092471d79e0d74b4491576",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do valor escrito em response.getWriter().write(bar.toCharArray()) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01774.java",
+      "hash_arquivo": "sha256:0fcbbc54e0d521abf5537e02321b133cb68a63bbf1c3be7191b4fe59c4628493",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do valor escrito em response.getWriter().write(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01775.java",
+      "hash_arquivo": "sha256:40e239123db90263bd8590dfd49b2719b0af775861da1db51c19573274fe8f61",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do valor escrito em response.getWriter().write(bar) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 62,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01777.java",
+      "hash_arquivo": "sha256:b2edd41146266f7ac560717d15e45154f7883511f412b7b9f418c070ccbd75d3",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 66,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01914.java",
+      "hash_arquivo": "sha256:9e09ba24e07f25bd50c7c91d8800d8d1095c4c27856889b1b446158a0e228e73",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "origem do valor escrito em out.format(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 68,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01917.java",
+      "hash_arquivo": "sha256:233c6e6abb5a73eec24c4376ae7e6eaedb33fad6a90fc4d420a49c068f20eaca",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01919.java",
+      "hash_arquivo": "sha256:e5c90baa49be73cd53f521ef9b4f523fd5067e64ff60f351adaa4af59de6ab51",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, bar, obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01924.java",
+      "hash_arquivo": "sha256:43d90dc100865af830f3b63283df02a532cc7d3ea4528511b4535a569dd6d510",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "origem do valor escrito em response.getWriter().printf(bar, obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01925.java",
+      "hash_arquivo": "sha256:8efa70791542177d70a4898ed368eea79d6c4bcc2d1fa727b71cc4b5b4e4c9d4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 61,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest01927.java",
+      "hash_arquivo": "sha256:ffeeb17accd2464ff8d8912d611763ad79eaac2cb60256043678588cd0a2034b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem do valor escrito em response.getWriter().write(bar) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 61,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02045.java",
+      "hash_arquivo": "sha256:8a0b15bc95126a82deb5672db271b881d2764645a5416c377663413ac2e43602",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "origem do valor escrito em out.format(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 70,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02049.java",
+      "hash_arquivo": "sha256:3eea0d4d5907784de7e71e119bba7d10ce162347746c0cb95563312fb1ce930c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02051.java",
+      "hash_arquivo": "sha256:0ce7e10a4fef00c325f27eecd2142cd85ea8e664ca79e88552987500d4ac8fbb",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "origem do valor escrito em response.getWriter().printf(\"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02052.java",
+      "hash_arquivo": "sha256:d662caae3f99829e34f623ea97f644dac4d1c835020818b63e2efc7c7670b927",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "origem do valor escrito em response.getWriter().printf(\"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02055.java",
+      "hash_arquivo": "sha256:a6c7e02ccbca63d156382d9d2170288710e3c78512504b32914dda97a536e53a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar.toCharArray()) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02125.java",
+      "hash_arquivo": "sha256:720db87fd9a5b34b79ab35719b878f7c9a4b581af0889b9c102aed0a6fa272ee",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 49,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02129.java",
+      "hash_arquivo": "sha256:c767ebf25b1544db7b9a71b0db8760e1d7a9b1f94cef252b7d7979e9cf13fa5e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02131.java",
+      "hash_arquivo": "sha256:e1a33ead30e245e3c0235e10c30481117db6dae49fe775357247a4ebd048e425",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, bar, obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02229.java",
+      "hash_arquivo": "sha256:a10fe5916807d083825dfa8e147e37d8e3bec6494b59da6bdd632758d510858e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02230.java",
+      "hash_arquivo": "sha256:42da88e65afb7a94a434dbae849c53d5d1917e83b86b11f883eaaaf17f22e3c4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 61,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02231.java",
+      "hash_arquivo": "sha256:7435bb322835b0b5de4225328b469f3e2919b7ea1aba153eef32440aa713b64b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem do valor escrito em response.getWriter().printf(\"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02234.java",
+      "hash_arquivo": "sha256:89bb73157ba8ecda59a2fb01b7501e55f8eef229f90a777038f21e7620a5fa9f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "origem do valor escrito em response.getWriter().printf(bar, obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02236.java",
+      "hash_arquivo": "sha256:46a8827cc77855d3ee0ff32b8bd937f6a40860c2c58f6bd0635bca755163891f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 63,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02239.java",
+      "hash_arquivo": "sha256:97fbafcff882367ab465f9637a7d2985eb3f4afdf2780631db715ea847839d7b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "origem do valor escrito em response.getWriter().write(bar.toCharArray()) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 60,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02313.java",
+      "hash_arquivo": "sha256:758b3d052d9211d3332bb87f17c726bbf44fa91f9fc16a112681324d4743cf5a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 66,
+          "motivo": "origem do valor escrito em out.format(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02315.java",
+      "hash_arquivo": "sha256:f841238c830a35e65deae2c8ddb50c0f9e4eb8e71fd42b3e8c68d3d00737c17d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do valor escrito em response.getWriter().format(\"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02317.java",
+      "hash_arquivo": "sha256:8dd3685b92fe2d69b1074c8595688c052337c847736dc294ca64e3b257e718fc",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do valor escrito em response.getWriter().format(bar, obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 74,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02324.java",
+      "hash_arquivo": "sha256:9ca16d788a1303a0fb426240e1d056e54499baa9ce752a53b7d8e4ee6a84f4e0",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do valor escrito em response.getWriter().printf(\"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 71,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02325.java",
+      "hash_arquivo": "sha256:dacf9017980eaff3c5b3f0056981c18ffc70d156c56531d32bfd74e6d1de443b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02326.java",
+      "hash_arquivo": "sha256:80c37bfd2c9ec7763cec5165a4bfd5af798715e99154422615810ad952ef1a85",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem do valor escrito em response.getWriter().write(bar.toCharArray()) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 70,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02327.java",
+      "hash_arquivo": "sha256:649ec5599e5f819bd1f4f0933f0c3a67ba3ff12369abd01c101aed68bcdc577f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 74,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02332.java",
+      "hash_arquivo": "sha256:353e841bbe8ae1b0b301139cbf225f170f8eb5eb38d5dc0124f5b7f560ce81f9",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem do valor escrito em response.getWriter().write(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02485.java",
+      "hash_arquivo": "sha256:34c98005dd8bd21ce1d303fd4eda818d051efce2b171013ff91a139a4ece0151",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 59,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02487.java",
+      "hash_arquivo": "sha256:a0fb3e5f116e68c184d90c561609ace37b46a4d58831ae00695be5167006d13d",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "origem do valor escrito em response.getWriter().printf(\"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02578.java",
+      "hash_arquivo": "sha256:d3a038e73c550c959f93145862c7b2240e226dee1b70900f77769f40157cbbd1",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 74,
+          "motivo": "origem do valor escrito em response.getWriter().format(java.util.Locale.US, bar, obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02579.java",
+      "hash_arquivo": "sha256:f6f422ecf491d08e3bbc8a1b3d3955a52b634ea6347167dccad954f29ec04454",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 74,
+          "motivo": "origem do valor escrito em response.getWriter().format(bar, obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 81,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02586.java",
+      "hash_arquivo": "sha256:3c6e36e14245d89664cabfc04f5a832f544665b2232344287d20085fec12f351",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 84,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02597.java",
+      "hash_arquivo": "sha256:44a2e67111a69e2271600bcd0932091be3f9e3990f6a19037f81ca0c1ae6493c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 80,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02679.java",
+      "hash_arquivo": "sha256:c3a9125f0d7c5987a11534550d4e14383b63463cc13f5ff99bb788f617cb9b5b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "origem do valor escrito em out.format(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02680.java",
+      "hash_arquivo": "sha256:7b2c46a07fdbb50a10470f88f7f6300874e5319b3ecf52969959f4c5947e31fa",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem do valor escrito em response.getWriter().format(java.util.Locale.US, bar, obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 61,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02682.java",
+      "hash_arquivo": "sha256:a989fb1aaba37be02054e00142719e59e72d775d640ed7790031df2c9bfdbdf9",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02684.java",
+      "hash_arquivo": "sha256:92852c2ca68d51c28f960bf9bdda2ba744132c17b37a67161d26ef7fc6fb8171",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do valor escrito em response.getWriter().print(bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02685.java",
+      "hash_arquivo": "sha256:648175ab9130583a63f4a36dc2c50fbe7e7e666c02bf11a864aecbe12da4533a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, \"Formatted like: %1$s and %2$s.\", obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 58,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02687.java",
+      "hash_arquivo": "sha256:be16813d45e5eaa326474da9eabe095a5e8687903494430c97f7311cee37666c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "origem do valor escrito em response.getWriter().printf(java.util.Locale.US, bar, obj) não pôde ser determinada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "doSomething",
+          "linha": 61,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe79/BenchmarkTest02691.java",
+      "hash_arquivo": "sha256:5b08be2d35f5920622a48fae94420b403216376866b6562cf23a4fc7f50840f2",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XSS001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "origem do valor escrito em response.getWriter().println(bar.toCharArray()) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 100,
+    "concluido": 0,
+    "parcial": 100,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}
