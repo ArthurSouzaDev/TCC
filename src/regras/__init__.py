@@ -7,4 +7,5 @@ from . import cmdi as _cmdi  # noqa: F401  (CMDI001)
 from . import pathtraver as _pathtraver  # noqa: F401  (PATH001)
 from . import ldapi as _ldapi  # noqa: F401  (LDAPI001)
 from . import xpathi as _xpathi  # noqa: F401  (XPATH001)
+from . import trustbound as _trustbound  # noqa: F401  (TRUST001)
 from .base import REGRAS, Regra, selecionar  # noqa: F401

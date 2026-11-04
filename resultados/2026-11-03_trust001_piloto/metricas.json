@@ -1,0 +1,42 @@
+{
+  "cwe": 501,
+  "regras": [
+    "TRUST001"
+  ],
+  "benchmark_total": 126,
+  "excluidos": 0,
+  "semente": 42,
+  "amostra": [
+    "BenchmarkTest00099",
+    "BenchmarkTest00189",
+    "BenchmarkTest00251",
+    "BenchmarkTest00253",
+    "BenchmarkTest00426",
+    "BenchmarkTest00508",
+    "BenchmarkTest00587",
+    "BenchmarkTest00670",
+    "BenchmarkTest00835",
+    "BenchmarkTest00922",
+    "BenchmarkTest00923",
+    "BenchmarkTest00995",
+    "BenchmarkTest01143",
+    "BenchmarkTest01299",
+    "BenchmarkTest01802",
+    "BenchmarkTest02085",
+    "BenchmarkTest02167",
+    "BenchmarkTest02523",
+    "BenchmarkTest02623",
+    "BenchmarkTest02723"
+  ],
+  "TP": 0,
+  "FP": 0,
+  "TN": 0,
+  "FN": 0,
+  "avaliados": 0,
+  "total_planejado": 20,
+  "precisao": null,
+  "recall": null,
+  "f1": null,
+  "taxa_fp": null,
+  "cobertura": 0.0
+}

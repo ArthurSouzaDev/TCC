@@ -206,3 +206,51 @@ Categoria muito pequena: piloto **n=5** por classe; avaliação final **n=10** p
 | **avaliação final** (semente 2026, disjunta) | 10 | 0 | 0 | 0 | 0 | 0/20 | **0%** |
 
 Os 20 arquivos da final ficaram `parcial`: origem indeterminada do argumento de `compile` (14) e `evaluate` (6). Precisão e recall **não calculáveis**. Mesma causa de fundo das demais regras de fluxo.
+
+## TRUST001 (CWE 501, categoria trustbound)
+
+**Data: 03/11/2026.** Contrato: `docs/contrato_TRUST001.md`. Código: `src/regras/trustbound.py`. Exemplos: `exemplos_dev/trust001/` (5). Testes: `tests/test_trustbound.py` (7).
+
+### Decisões
+- Destino: `S.setAttribute(nome, valor)` / `S.putValue(nome, valor)`, verificando os dois argumentos (chave controlada pelo usuário também mistura dados não confiáveis na sessão). `S` é sessão se for chamada a `getSession(...)` ou variável local que recebeu `getSession(...)` (rastreio por variável; reatribuída deixa de valer).
+- **Falso negativo silencioso declarado**: sessão vinda de parâmetro/campo não é reconhecida (sem tipos, `request.setAttribute` e `session.setAttribute` não se distinguem pelo nome do método). Teste documenta isso.
+
+### Tentativas
+Uma versão. Não ajustada após o piloto.
+
+### Resultados (Benchmark, CWE 501: 126 casos, 83 vulneráveis, 43 seguros)
+Piloto n=10 por classe; final **n=30** por classe (restavam 33 seguros).
+| Execução | n por classe | TP | FP | TN | FN | Avaliados/planejados | Cobertura |
+|---|---|---|---|---|---|---|---|
+| piloto (semente 42) | 10 | 0 | 0 | 0 | 0 | 0/20 | 0% |
+| **avaliação final** (semente 2026, disjunta) | 30 | 0 | 0 | 0 | 0 | 0/60 | **0%** |
+
+Todos os 60 arquivos da final `parcial`, uma só causa: origem indeterminada dos argumentos de `...getSession().setAttribute/putValue`. Precisão e recall **não calculáveis**.
+
+## Síntese e hipótese do roadmap (03/11/2026)
+
+Hipótese: "regras de padrão cobrem mais que as de fluxo". **Resultado medido (amostras finais disjuntas dos pilotos):**
+
+| Regra | Tipo | n por classe | Avaliados/planejados | Cobertura | TP | FP | TN | FN |
+|---|---|---|---|---|---|---|---|---|
+| HASH001 | padrão | 50 | 72/100 | 72% | 36 | 0 | 36 | 0 |
+| WEAKRAND001 | padrão | 50 | 94/100 | 94% | 50 | 0 | 44 | 0 |
+| CRYPTO001 | padrão | 50 | 75/100 | 75% | 36 | 0 | 39 | 0 |
+| COOKIE001 | padrão (ausência) | 20 | 40/40 | 100% | 20 | 0 | 20 | 0 |
+| CMDI001 | fluxo | 50 | 0/100 | 0% | 0 | 0 | 0 | 0 |
+| PATH001 | fluxo | 50 | 0/100 | 0% | 0 | 0 | 0 | 0 |
+| LDAPI001 | fluxo | 20 | 0/40 | 0% | 0 | 0 | 0 | 0 |
+| XPATH001 | fluxo | 10 | 0/20 | 0% | 0 | 0 | 0 | 0 |
+| TRUST001 | fluxo | 30 | 0/60 | 0% | 0 | 0 | 0 | 0 |
+| SQLI001 (já existente, referência) | fluxo | 50 | 2/100 | 2% | 0 | 0 | 2 | 0 |
+
+A hipótese é **sustentada nesta amostra e neste benchmark**: as quatro regras de padrão cobriram de 72% a 100% (sem erro entre os casos avaliados); as cinco regras de fluxo novas, 0%, igual ao que a SQLI001 já tinha (2%). Ressalvas: (a) as regras de padrão só ficaram altas depois de expor ao parser as chamadas dentro de `if/catch` (HASH001 v1 tinha 30%); (b) precisão/recall 1,00 valem apenas para os casos avaliados e o Benchmark é sintético; (c) a causa do 0% nas regras de fluxo é o motor linear (ramos, coleções e valores que atravessam métodos auxiliares), não a especificação dos destinos; os exemplos de `exemplos_dev/` mostram que as regras de fluxo detectam os casos lineares; (d) causa exata de o valor externo nunca ser reconhecido no Benchmark **não foi confirmada** (não foi permitido ler o código); hipótese a verificar depois da amostra final: as fontes do Benchmark passam por métodos auxiliares/decodificação (`URLDecoder.decode` etc.), que o motor trata como desconhecido.
+
+## Pendências para o orquestrador
+
+1. **Aprovação do orientador do escopo (M8 a M11): NÃO existe.** Nada aqui afirma aprovação.
+2. Integrar este diário a `docs/decisoes.md` e as limitações a `docs/limitacoes.md`; atualizar `README.md` e `docs/roadmap_vulnerabilidades.md` (hoje dizem "nada além da SQLI001 está implementado").
+3. `src/regras/__init__.py` tem uma linha de import por regra; uma regra XSS de outro agente deve ser acrescentada sem remover as demais. `tests/test_interpretador.py` foi alterado em uma linha (`analisar_pasta(EX, ["SQLI001"])`): mantenha esse filtro ao mesclar.
+4. Decidir se o critério restrito de construções (CMDI001 em diante) é retroportado à SQLI001 (aumentaria cobertura; mudaria o contrato e exigiria nova medição).
+5. Necessidades de `src/fluxo.py` (não alterado): junção de ramos, propagação por coleções, tratamento de campos estáticos qualificados (`Classe.CONSTANTE`) como constantes. Sem isso as regras de fluxo medem ~0% no Benchmark.
+6. M11 (revisão humana da IA em ~20 relatórios) **não foi feita** por este agente (não é implementação de regra e a IA não deve ser rodada).
