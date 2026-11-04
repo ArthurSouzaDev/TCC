@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 resultados/tmp/
 dados/benchmark/BenchmarkJava/
+resultados/minha_execucao/

@@ -54,3 +54,13 @@
 - **Verificações executadas e evidências:** contagens por categoria/CWE extraídas do gabarito do Benchmark.
 - **Pendências ou bloqueios:** aprovação do orientador. O PDF "Plano de Marcos do TCC 1" é externo e **não foi alterado**.
 - **Próxima tarefa:** M7 (instalação limpa e ensaio).
+
+## 2026-11-03 (M7)
+
+- **Marco e objetivo da sessão:** M7, instalação limpa e ensaio; criar o plano TCC 1.1.
+- **Decisões confirmadas:** plano TCC 1.1 com novas vulnerabilidades (usuário); uso de agentes para validar (usuário).
+- **Arquivos alterados e commit:** `docs/{Plano_de_Marcos_TCC1.1,demonstracao,decisoes,progresso}.md`, `demo/`, `README.md`, `.gitignore`, `tools/analise_erros.py`.
+- **Verificações executadas e evidências:** instalação limpa por agente independente (ver `decisoes.md`); `pytest` 27 passed após as correções; demo gerou `parcial` e `nao_suportado` como esperado.
+- **Informações relatadas ainda não verificadas:** aprovação do orientador; correções não revalidadas em nova instalação limpa; demonstração não cronometrada com humano.
+- **Pendências ou bloqueios:** aprovação do orientador (condiciona M8 a M10).
+- **Próxima tarefa:** M8 (parametrizar piloto por CWE; HASH001 e WEAKRAND001), somente após a aprovação.

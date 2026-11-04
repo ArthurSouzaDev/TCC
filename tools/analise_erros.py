@@ -11,6 +11,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.avaliador import carregar_gabarito  # noqa: E402
 
+if len(sys.argv) != 2 or not (Path(sys.argv[1]) / "relatorio.json").exists():
+    sys.exit("uso: analise_erros.py <pasta com relatorio.json (saída de piloto_benchmark.py)>")
 pasta = Path(sys.argv[1])
 rel = json.loads((pasta / "relatorio.json").read_text(encoding="utf-8"))
 gab = carregar_gabarito(Path("dados/benchmark/BenchmarkJava/expectedresults-1.2.csv"))

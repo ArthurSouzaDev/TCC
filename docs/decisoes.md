@@ -89,3 +89,30 @@ Outros erros e ocorrências do dia:
 - Hipótese registrada, **não medida**: regras de padrão devem ter cobertura maior que as de fluxo no Benchmark. Precisa de piloto antes de ser afirmada.
 - Mudanças de arquitetura identificadas e não feitas: regras de ausência (COOKIE001), rastrear objeto por variável, tipos, parametrizar `tools/piloto_benchmark.py` por CWE.
 - Pendente: decidir com o orientador se alguma regra da Fase A entra no TCC 1 (poderia mitigar a cobertura de 2%).
+
+## 2026-11-03 · M7: instalação limpa (validada por agente independente)
+Um agente separado clonou o repositório (`git clone --branch ArthurSouzaDev/staghorn`) em pasta nova e seguiu só o README, sem `.env`, em Windows 11 com Python 3.14.0.
+
+| Etapa | Resultado | Tempo |
+|---|---|---|
+| clone | OK | 0,5 s |
+| venv + `pip install -r requirements.txt` (caminho curto) | OK, 0 avisos | 13 s + 119 s |
+| scanner CLI em `exemplos_dev/` | OK (4 concluídos, 1 parcial, 1 erro de parsing, 1 achado) | 1 s |
+| `pytest` | 27 passed | 2,7 s |
+| Streamlit sem `.env` | sobe; `/_stcore/health` = ok (interface **não** aberta em navegador) | ~12 s |
+
+Problemas encontrados e tratamento:
+1. **Média:** em caminho de instalação longo (~150+ caracteres), `pip install` falhou com `WinError 206` (limite de 260 caracteres do Windows, em arquivos do Streamlit). Corrigido no README: clonar perto da raiz ou habilitar Long Paths.
+2. `python` em vez de `.venv\Scripts\python.exe` nos comandos do Benchmark. Corrigido.
+3. Sumário com âncora quebrada e tabela de Stack/estrutura desatualizadas no README. Corrigido.
+4. `resultados/minha_execucao/` aparecia como não rastreado. README passa a usar `resultados/tmp/` (já ignorado) e `.gitignore` ganhou a pasta antiga.
+5. `tools/analise_erros.py` dava traceback sem a pasta de entrada. Agora mostra mensagem de uso.
+6. Acentos quebrados no terminal cp1252 e versão do Python não declarada. README agora cita `PYTHONUTF8=1` e Python 3.14.0 (única versão testada).
+
+Não encontrado: arquivos faltando no clone, dependências fora do `requirements.txt`, caminhos absolutos no código, testes dependentes de arquivos ignorados.
+**Não verificado:** os comandos de avaliação do Benchmark (clone de ~5.700 arquivos) não foram executados no ambiente limpo; as correções acima não foram revalidadas em nova instalação limpa (verificado apenas: 27 testes passando e mensagem do `analise_erros.py`).
+
+## 2026-11-03 · Plano de Marcos TCC 1.1 e demonstração
+- Criado `docs/Plano_de_Marcos_TCC1.1.md` (M7 a M12, ~84 h até 15/12) incorporando as Fases A, B e C do roadmap, **condicionado à aprovação do orientador**; sem aprovação até 10/11, M8 a M10 não começam. O PDF original não foi alterado.
+- Criado `docs/demonstracao.md` (roteiro de 8 min, plano B) e `demo/` com um caso não suportado (`if`, vulnerável de verdade e mesmo assim `parcial`) e um `nao_suportado`. A cronometragem real com a pessoa apresentando **não foi feita**.
+- Orquestração: um agente independente validou a instalação limpa; o orquestrador corrigiu os achados.

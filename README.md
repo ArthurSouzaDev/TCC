@@ -14,12 +14,12 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 - [O que são "os logs" neste projeto](#o-que-são-os-logs-neste-projeto)
 - [O que o projeto não é](#o-que-o-projeto-não-é)
 - [Stack](#stack)
-- [Estrutura planejada](#estrutura-planejada)
+- [Estrutura do repositório](#estrutura-do-repositório)
 - [Primeira regra: SQLI001 (rascunho)](#primeira-regra-sqli001-rascunho)
 - [Formato do relatório técnico](#formato-do-relatório-técnico)
 - [Escopo e limites](#escopo-e-limites)
 - [Avaliação](#avaliação)
-- [Como executar (planejado)](#como-executar-planejado)
+- [Como executar](#como-executar)
 - [Visão futura](#visão-futura)
 - [Plano e marcos](#plano-e-marcos)
 - [Princípios do projeto](#princípios-do-projeto)
@@ -64,19 +64,19 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 
 | Camada | Tecnologia | Status |
 |---|---|---|
-| Linguagem | Python 3 | Planejado |
+| Linguagem | Python 3 | Implementado |
 | Parsing de Java | `tree-sitter` + `tree-sitter-java` (escolhido no piloto; ver `docs/decisoes.md`) | Implementado |
-| Esquemas e validação | Pydantic | Planejado |
-| Interface | Streamlit (local) | Planejado |
-| Formatos de saída | JSON (relatório), CSV (avaliação) | Planejado |
+| Esquemas e validação | Pydantic | Implementado |
+| Interface | Streamlit (local) | Implementado |
+| Formatos de saída | JSON (relatório), CSV (avaliação) | Implementado |
 | IA para interpretação | Gemini via `google-genai`; modelo em `GEMINI_MODEL` (validado com `gemini-3.5-flash`) | Implementado (validado em 1 caso) |
-| Testes | pytest | Planejado |
-| Versionamento | Git | Planejado |
-| Dados de avaliação | OWASP Benchmark Java, commit fixado, filtro CWE 89 | Planejado |
+| Testes | pytest | Implementado |
+| Versionamento | Git | Implementado |
+| Dados de avaliação | OWASP Benchmark Java, commit fixado, filtro CWE 89 | Implementado |
 
 O parser fornece apenas a estrutura do código. Fontes, destinos, propagação e critérios de SQL Injection são implementados neste projeto.
 
-## Estrutura planejada
+## Estrutura do repositório
 
 ```
 scanner-sqli-java/
@@ -91,13 +91,16 @@ scanner-sqli-java/
 │   ├── regras/
 │   │   ├── base.py            # interface Regra + registro REGRAS (regras plugáveis)
 │   │   └── sqli.py            # regra SQLI001: fontes, destinos, critérios
-│   ├── scanner.py             # coordena arquivos e regras; roda sem IA
+│   ├── config.py              # carrega o .env
+│   ├── scanner.py             # coordena arquivos e regras; roda sem IA (CLI: python -m src.scanner)
 │   ├── schemas.py             # modelos Pydantic do relatório e da explicação
 │   ├── relatorio.py           # exportação JSON/CSV
 │   ├── interpretador_ia.py    # envia relatório à API; valida IDs da resposta
 │   └── avaliador.py           # TP/FP/TN/FN, métricas e cobertura
 ├── tests/                     # testes automatizados (pytest)
 ├── exemplos_dev/              # exemplos Java próprios, rotulados à mão
+├── demo/                      # casos da demonstração (fora dos testes e da avaliação)
+├── tools/                     # piloto/avaliação no Benchmark e análise de erros
 ├── dados/
 │   └── benchmark/             # cópia do OWASP Benchmark (commit fixado), fora do desenvolvimento
 ├── resultados/                # relatórios gerados, métricas, revisões da IA
@@ -215,9 +218,16 @@ py -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+**Requisitos e cuidados no Windows:**
+
+- Python 3.14.0 (única versão testada; `requirements.txt` fixa todas as versões).
+- **Clone perto da raiz** (ex.: `C:\tcc`). Em caminhos muito longos (~150 caracteres ou mais), o `pip install` pode falhar com `WinError 206` por causa do limite de 260 caracteres do Windows (alternativa: habilitar Long Paths).
+- Se os acentos aparecerem quebrados no terminal, defina `PYTHONUTF8=1` (os arquivos gerados já são UTF-8).
+- Saídas para teste devem ir em `resultados/tmp/` (ignorado pelo Git); exemplo: `--saida resultados/tmp/minha_execucao`.
+
 ```bash
 # Só o scanner, sem IA e sem internet
-.venv\Scripts\python.exe -m src.scanner exemplos_dev/ --saida resultados/minha_execucao
+.venv\Scripts\python.exe -m src.scanner exemplos_dev/ --saida resultados/tmp/minha_execucao
 
 # Testes
 .venv\Scripts\python.exe -m pytest
@@ -228,7 +238,7 @@ py -m venv .venv
 
 **IA (opcional):** copie `.env.example` para `.env` e preencha `GEMINI_API_KEY` e `GEMINI_MODEL`. O `.env` nunca vai para o Git. Sem chave, o scanner e o relatório técnico funcionam normalmente.
 
-**Benchmark (avaliação):** `git clone https://github.com/OWASP-Benchmark/BenchmarkJava dados/benchmark/BenchmarkJava`, depois `git -C dados/benchmark/BenchmarkJava checkout 1fa16b84f77a438a7b7c929f0e67b947b0766861`. Avaliação: `python tools/piloto_benchmark.py --n 50 --semente 2026 --excluir resultados/2026-11-03_piloto/metricas.json --saida resultados/<pasta>` e `python tools/analise_erros.py resultados/<pasta>`.
+**Benchmark (avaliação):** `git clone https://github.com/OWASP-Benchmark/BenchmarkJava dados/benchmark/BenchmarkJava`, depois `git -C dados/benchmark/BenchmarkJava checkout 1fa16b84f77a438a7b7c929f0e67b947b0766861`. Avaliação: `.venv\Scripts\python.exe tools/piloto_benchmark.py --n 50 --semente 2026 --excluir resultados/2026-11-03_piloto/metricas.json --saida resultados/<pasta>` e `.venv\Scripts\python.exe tools/analise_erros.py resultados/<pasta>`.
 
 ## Visão futura
 
