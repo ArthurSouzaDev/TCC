@@ -28,3 +28,12 @@
 - **Verificações executadas e evidências:** mesma falha 403 (projeto sem free tier). Cronologia completa em `decisoes.md`.
 - **Pendências ou bloqueios:** billing ou chave de outro projeto.
 - **Próxima tarefa:** reteste após a chave; M6 em paralelo.
+
+## 2026-11-03 (API validada)
+
+- **Marco e objetivo da sessão:** M4, validar a API após troca para conta PRO.
+- **Decisões confirmadas:** causa do 403 era a conta free (usuário). Usar `gemini-3.5-flash` por ora.
+- **Arquivos alterados e commit:** `docs/{decisoes,progresso}.md`, `resultados/2026-11-03_piloto_ia/`.
+- **Verificações executadas e evidências:** 3.8-flash: 503 em 4 tentativas; 3.5-flash: ok, ID válido, 7,1 s. Evidência de M4 atendida (explicação vinculada a ID existente; falha da API mantém relatório).
+- **Pendências ou bloqueios:** 3.8-flash sobrecarregado; `.env` ainda no 3.8; revisão humana da IA precisa de mais relatórios com achados.
+- **Próxima tarefa:** M6 (análise dos 98 parciais, documentação, README).

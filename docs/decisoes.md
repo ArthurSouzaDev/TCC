@@ -67,3 +67,12 @@ Outros erros e ocorrências do dia:
 - `exemplos_dev/01_concatenado.java` tinha o rótulo da fonte na linha errada (6 em vez de 7); corrigido.
 
 **Estado:** chamada real à IA ainda não obteve resposta; explicações reais e revisão humana da IA permanecem pendentes até haver billing ou chave de outro projeto.
+
+## 2026-11-03 · API Gemini validada (causa do 403 encontrada)
+- **Causa dos erros 2 e 3 da tabela acima:** a chave pertencia a uma conta/projeto **free** incorreta. Após o usuário trocar para a conta **PRO**, a autenticação passou.
+- 4 · `gemini-3.8-flash`, 1 tentativa: **503 UNAVAILABLE** ("high demand"), 12,6 s. Erro transitório do servidor, não de configuração.
+- 5 · `gemini-3.8-flash`, 3 tentativas com espera de 5 s: 503 nas três (50 s no total). O comportamento de falha segura funcionou (status `falha`, relatório intacto).
+- 6 · `gemini-3.5-flash`, 1 tentativa: **OK em 7,1 s**. Uma explicação para F-0001 (`exemplos_dev/01_concatenado.java`), ID válido, sem rejeitadas, correção sugerida com `PreparedStatement`. Registro bruto: `resultados/2026-11-03_piloto_ia/interpretacao_gemini-3.5-flash.json`.
+- **Decisão:** usar `gemini-3.5-flash` enquanto o 3.8 estiver sobrecarregado (a escolha final do modelo segue pendente para o piloto de interpretação do M4, com mais casos). O `.env` do usuário ainda aponta para `gemini-3.8-flash`.
+- Observação: o texto saiu com acentos corrompidos apenas no terminal do Windows (cp1252); o JSON gravado está em UTF-8 correto.
+- Verificação adicional pendente: o piloto tem 1 achado só; a qualidade das explicações precisa ser avaliada em mais relatórios (M5, revisão humana), o que depende de casos com achados (ver cobertura de 2%).
