@@ -44,8 +44,9 @@ def analisar_codigo(
     achados: list[Achado] = []
     limitacoes: list[Limitacao] = []
     for metodo in java.metodos:
-        fluxo = analisar_fluxo(metodo, [r.fonte for r in escolhidas])
         for regra in escolhidas:
+            # um fluxo por regra: fontes e sanitizadores de uma regra não afetam as outras
+            fluxo = analisar_fluxo(metodo, [regra.fonte], [regra.sanitizador])
             resultado = regra.analisar(metodo, fluxo)
             achados.extend(resultado.achados)
             limitacoes.extend(resultado.limitacoes)

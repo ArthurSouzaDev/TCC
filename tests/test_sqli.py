@@ -107,4 +107,4 @@ def test_selecao_dedicada_e_geral():
     assert [r.id for r in selecionar(["SQLI001"])] == ["SQLI001"]
     assert [r.id for r in selecionar(None)] == list(REGRAS)
     with pytest.raises(KeyError):
-        selecionar(["XSS001"])
+        selecionar(["REGRA_INEXISTENTE"])

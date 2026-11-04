@@ -19,6 +19,10 @@ class Regra(ABC):
         """Descrição da fonte externa se `expr` for uma, senão None."""
         return None
 
+    def sanitizador(self, expr: Expr) -> bool:
+        """True se `expr` é uma chamada que neutraliza o valor para esta regra."""
+        return False
+
     @abstractmethod
     def analisar(self, metodo: Metodo, fluxo: ResultadoFluxo) -> ResultadoRegra:
         """Decide, para um método já percorrido pelo fluxo, se há achados."""
