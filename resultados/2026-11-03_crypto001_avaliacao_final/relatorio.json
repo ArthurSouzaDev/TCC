@@ -1,0 +1,1838 @@
+{
+  "execucao_id": "20261103T235102",
+  "iniciado_em": "2026-11-03T23:51:02-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "CRYPTO001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe327",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00005.java",
+      "hash_arquivo": "sha256:d0c8ba1cf523346cce805fdc434a8100db734b729fc8d5a50a20ad3b2a1da2a1",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0001",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            63
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 63)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00019.java",
+      "hash_arquivo": "sha256:39ef449167a10c54914c3675b696975b3e8c41db3ecb9e5531568a831da4cffe",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 51,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00122.java",
+      "hash_arquivo": "sha256:cd771069702bc9ababe131a036034cc92617256496966cc1cc8f1a67578b7a13",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00123.java",
+      "hash_arquivo": "sha256:7ed3fbeffb425cc158e96da42ac9335ad21de55ab8d494c2a4221eab84d8229e",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0002",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            64
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 64)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00124.java",
+      "hash_arquivo": "sha256:9bfe2ea663b598ae9e6fafb44d871db8dd69478a2647fbdbbdf17e498ae012c2",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0003",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            69
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 69)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00125.java",
+      "hash_arquivo": "sha256:3775cd4a01a312d3eb48e620ac9b47671257f6539ae1771144e8355213e3af9d",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0004",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            64
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 64)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00128.java",
+      "hash_arquivo": "sha256:633733c41ba4c62f679e59e4449e2bef5aa7ec375784ad2f7723206a44d10bac",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00208.java",
+      "hash_arquivo": "sha256:df05a1ced9ffff7a3fe57dd8fc2d52c80ef32077196bf7ada5ddcc6d0fcb14e1",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0005",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            80
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 80)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00210.java",
+      "hash_arquivo": "sha256:cb083e6a7ba24655eb22b736cabf6c74b10c2c7bd8431b330375aa75d4af220d",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0006",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            77
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 77)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00213.java",
+      "hash_arquivo": "sha256:a7ff88090b2af937fe02fcc06a301f94c4ac51aa1c1303b25360c73156aba58a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 88,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00254.java",
+      "hash_arquivo": "sha256:25e1c3b8dab3cf1f5c6d3df9336f6474dd66300f233bc929decc2c4dc8842059",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0007",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            74
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\n                            \"DES/CBC/PKCS5PADDING\", java.security.Security.getProvider(\"SunJCE\")) (linha 74)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\n                            \"DES/CBC/PKCS5PADDING\", java.security.Security.getProvider(\"SunJCE\"))",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5PADDING."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00255.java",
+      "hash_arquivo": "sha256:c236390ddf2f8ce7ba1a17c3857518558cbe22e2ab61062da67a5833fd4e9999",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00256.java",
+      "hash_arquivo": "sha256:66621793c0989b069125d4761e22a080227b0c61075bc423bf2058a508fca985",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0008",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            77
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 77)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00259.java",
+      "hash_arquivo": "sha256:aaa1c0d7cc29e83709ae5e4b3111c84d2b57f87b6e9d221bf33413f317a82819",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00260.java",
+      "hash_arquivo": "sha256:81d19c8c3ef130bbcd96c48b510243d761ca7a1cdf7c8b09c44be8a11d7e4da8",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00345.java",
+      "hash_arquivo": "sha256:4b978190ad10d223c7bdd96d972b6cce377d789d47b3ee9ba49aaf8ab2c0bd23",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00351.java",
+      "hash_arquivo": "sha256:bb1cd41b7e8e0307faea6ac1479c0b0d6a6f6737a097c6b4c09e6856c3a6bad8",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00610.java",
+      "hash_arquivo": "sha256:2f0fb8634c343568388c81f07f3f06be653866c5d7c258c427d283adf450c584",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0009",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            83
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\n                            \"DES/CBC/PKCS5PADDING\", java.security.Security.getProvider(\"SunJCE\")) (linha 83)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\n                            \"DES/CBC/PKCS5PADDING\", java.security.Security.getProvider(\"SunJCE\"))",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5PADDING."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00613.java",
+      "hash_arquivo": "sha256:cc925ee8f4d464d607a6c9a8954db2033533b9d3979c6172888988129b52b1bf",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00614.java",
+      "hash_arquivo": "sha256:d82fc3226a519747caaedaa30d0805105396728c49b5fc918962c03186df1868",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0010",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            71
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 71)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00617.java",
+      "hash_arquivo": "sha256:e2be929ed7435c8ca3fc9964c5767ee913614303e6ffa557eab0bad0b382f3a2",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00618.java",
+      "hash_arquivo": "sha256:1cd4e294b2e82b0608bf22f4dc884560f212ef3d217da809d6ac496a393ed546",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 70,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00685.java",
+      "hash_arquivo": "sha256:3e18b08337afd07fcd59ec3dbd1031dfe1aaaa1fc311ba1e7929ce37f3f0b8ae",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0011",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            66
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\n                            \"DES/CBC/PKCS5PADDING\", java.security.Security.getProvider(\"SunJCE\")) (linha 66)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\n                            \"DES/CBC/PKCS5PADDING\", java.security.Security.getProvider(\"SunJCE\"))",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5PADDING."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00686.java",
+      "hash_arquivo": "sha256:17e5f3c62c6faa96d6764ee9cb5c836ab9fda9be13f027e39f5f85718d5dc994",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00690.java",
+      "hash_arquivo": "sha256:edd8107db696eee390c1d0ea2bd2cdf66b159032dadcb90e8ee8cc0e739bf2ea",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00693.java",
+      "hash_arquivo": "sha256:38b5c90c28e7af5c716f6926abf9cbe7eba1872d75ab0a4cf766646f2401e8a9",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0012",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            64
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 64)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00775.java",
+      "hash_arquivo": "sha256:2fb7a947c1deb0be6fa58e9e1f041aeb185fca96573d107c1318dc0eb8ba92a7",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00779.java",
+      "hash_arquivo": "sha256:6a0bafe8e621eb9bce1958082f82b6cb6a856d5c3cba98644c725861cb635a4f",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0013",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            84
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 84)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00782.java",
+      "hash_arquivo": "sha256:886bdce5e5446b348348d08991cfa0a29ecbd36d5fe53bee529c21012339dcb6",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00854.java",
+      "hash_arquivo": "sha256:2f3bf7372a8b7d96bae206f71df87bff27c94748975855e595b153b39ef1ffc1",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00855.java",
+      "hash_arquivo": "sha256:ab2d529817d087b824017c75b5467c63ddad22ff2c2670af7103a74f69db97db",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0014",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            71
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 71)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00859.java",
+      "hash_arquivo": "sha256:3c563766a495896999bae1f46c517865ec9924e888562ea22f04eb16014ae1a6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00943.java",
+      "hash_arquivo": "sha256:b673eb6430fc4f89b356d2f3b00e655205654cf4955ff5e71f70c8e3b4ef4b75",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00944.java",
+      "hash_arquivo": "sha256:c0a769c3dceb32564fce5719e29d8957e15351bf073501aefbcfa2ac65f88543",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00945.java",
+      "hash_arquivo": "sha256:af100193bcfccd0bff2e961488e8d5a5c3628fd309c988218170128df0e60193",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest00946.java",
+      "hash_arquivo": "sha256:d476fe976c741b5d2a948ad4d2cb5c23f30b60536f03960264c1318533272f14",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01017.java",
+      "hash_arquivo": "sha256:59d082ae8a18d85b022b690a19e813aa1d4abf37dd2e807b5cc1927d72ae6ff8",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0015",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            65
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 65)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01019.java",
+      "hash_arquivo": "sha256:4a901cc6c81bc097fde9fb495478b83a70ec86c4819a8e881a1a28c2dc44f8cf",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01020.java",
+      "hash_arquivo": "sha256:8a68cef448da81d4fdfc0b1217d830e2ddd5536bb7f84d29f15124b78d43b665",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01021.java",
+      "hash_arquivo": "sha256:1f46a048022a2ef5d339b11d4bb4aceb5aa0a443e721e0fbda1c1f0e86a81e3f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01022.java",
+      "hash_arquivo": "sha256:fcace1cbc7a50ecd8262e7681ffa35949dda220e7527f48008f7353e57306a7c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01104.java",
+      "hash_arquivo": "sha256:b8e27c79d972d9454c133d8b2c232d61d07d4bcc9a883dd359254fc750638765",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01105.java",
+      "hash_arquivo": "sha256:82ed37fec03384793c0bc5cae6df3a3c28bb7912491c92874f78ee4104f72902",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01108.java",
+      "hash_arquivo": "sha256:a90ac6db058287eeec34a8639f0a8be189d6bb424fc3d214307589248d0c1591",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01149.java",
+      "hash_arquivo": "sha256:979d0900bdf676f6343eb983257dcab4a1fee8342c7e9c44f041280dfe58d9f0",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0016",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            67
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 67)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01150.java",
+      "hash_arquivo": "sha256:b53c88ef6ef646f536e08c0a0efa51af4bb0f3cab230056f6158a121c6c1a587",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0017",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            66
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 66)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01151.java",
+      "hash_arquivo": "sha256:d638256b4c92241bc103e1bf147d1f569f7871b5ba02c558cad9b3e8434150ab",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01152.java",
+      "hash_arquivo": "sha256:bacea8fa9cf6b250a0172a0447220046a8826f334cb89bbcac25f943e408b344",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01228.java",
+      "hash_arquivo": "sha256:d03955c4db8d9780e396719b07a022982dfd522ed814e9f3829b46fd892e57a9",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0018",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            59
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 59)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01320.java",
+      "hash_arquivo": "sha256:7383caa25ea2d92b20c7c1c3fe79a3de7c7d0b6563dd75ff48869bbe6c261bcb",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0019",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            64
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 64)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01323.java",
+      "hash_arquivo": "sha256:9e23243143c7e51c70a19c853dc80441b99f949663010378f1bd015d2b361483",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0020",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            63
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 63)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01324.java",
+      "hash_arquivo": "sha256:7a610ae642092ca41151f93966ae01df9ea53032d5422d3095846480552f4b7b",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01325.java",
+      "hash_arquivo": "sha256:3ea521a52172584990d5b32e6456ec37a889eb36266644bfd9d2ed819ebba83e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01399.java",
+      "hash_arquivo": "sha256:25c0b5b959478c432a56822cdcd40cee00a01604cf7697529f535e9a58a39baa",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01400.java",
+      "hash_arquivo": "sha256:f2a90ed88d4b67573382cbed64183497407accd198cea67d48b2b0df6bf7f93c",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01401.java",
+      "hash_arquivo": "sha256:ca4b7a45992a0f341009cd8a3140f533873cf2edffcf952ec2d9a47cdb15029c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 77,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01481.java",
+      "hash_arquivo": "sha256:a3a2eabfb1829b4f0ef5cc180e83e1c0892b4e5f3e9dcd4bcbb550cb72449993",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01482.java",
+      "hash_arquivo": "sha256:5cd5e24d219218ab7bd624408a843eca48aea7903856e5770b514e7cda8058bc",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01483.java",
+      "hash_arquivo": "sha256:4dcafea83c655fa8dbb4952701410f70e78a3d1850a9e9ec4e86faa143279fab",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0021",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            62
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 62)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01486.java",
+      "hash_arquivo": "sha256:bef191b9c404f29745dbdb76b36f67651151664eda4a625cb8e09b8605ad6109",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0022",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            61
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 61)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01487.java",
+      "hash_arquivo": "sha256:ecb09f9386882fe30379f3af05146e5355074bc3eeb501ee3531f6ab8dbe0fc6",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01488.java",
+      "hash_arquivo": "sha256:6c5e74ec03bf105919ac48ea3c0e6d643eaff5b2a2154767c1cc63b49f70bba4",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01489.java",
+      "hash_arquivo": "sha256:3a841f956a701407244855e111acd4cf64f32622199cbd7598bcc260b6e93010",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01563.java",
+      "hash_arquivo": "sha256:b401b57b963c21fe48f65e27c34b04c41fca9c151df96d655b9438be1071328b",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01566.java",
+      "hash_arquivo": "sha256:bb751217482e95a51e6e93b3824586365789c4672a769bfb3d4b44194994937e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01636.java",
+      "hash_arquivo": "sha256:98905d310a252ec061b2d16003c78a98fdcba55e278fda7270b39f28a4823339",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01637.java",
+      "hash_arquivo": "sha256:be363572bcf92cde0d57b870a3cefe1f4fbb0f27513876877db82e9a54784607",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0023",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            84
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 84)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01638.java",
+      "hash_arquivo": "sha256:cfae6e4e0c1c0b142d098fff7543076282fc5c92ee0801616896475864b08e64",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0024",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            83
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 83)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01641.java",
+      "hash_arquivo": "sha256:2d6e9e94ead151ed9bc6ca5a9cd0016286139f4847ef3725c0978009b2560ea2",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 77,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01737.java",
+      "hash_arquivo": "sha256:1c062b9938abc34f2173807f551e1721d87580551bf66b14bd2788ca610c54f6",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01738.java",
+      "hash_arquivo": "sha256:48a36e617edb3d334d5259b51227f9caa168e75af1eb38611ece2a5d97c10c7f",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01739.java",
+      "hash_arquivo": "sha256:254583595e413e422e0a720f10a72cd0d1900672ba6a36154f616a8b2e186faf",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01740.java",
+      "hash_arquivo": "sha256:1b293d6284a7d4ee84bd2ca82d62c3dde8eaa35b92489de8ef9a8d5a31269a2e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01822.java",
+      "hash_arquivo": "sha256:99417c69a624eda409f32efd06a54101e8bd6f58afbd4b5ca90304627b640726",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0025",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            80
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\n                            \"DES/CBC/PKCS5PADDING\", java.security.Security.getProvider(\"SunJCE\")) (linha 80)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\n                            \"DES/CBC/PKCS5PADDING\", java.security.Security.getProvider(\"SunJCE\"))",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5PADDING."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01826.java",
+      "hash_arquivo": "sha256:75f7db5fffecba67284b6311aee8685c328ac960184c3c42009134bb74afb360",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01828.java",
+      "hash_arquivo": "sha256:429768a2c212d04c95b76091c620ca65c3c128713364b6fe7059ce909417029a",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01897.java",
+      "hash_arquivo": "sha256:b6aed1e4d72ec84d809daac8d40dfab79a2d967a98b9bbc551e2a4a695eac623",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0026",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            64
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 64)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01976.java",
+      "hash_arquivo": "sha256:4c9855c6033068c12d0f902847b41c01ec263df29fc95ee30d9d684ea4d47c91",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01980.java",
+      "hash_arquivo": "sha256:6af5ae1825b6efd939e4736f734d1004ed10fd4617d9089bd07056205bd568cd",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest01982.java",
+      "hash_arquivo": "sha256:44c53320947512d95fb6ab3fe29ce91b39a99092b8a91d6ac4365fd67ea474a4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02017.java",
+      "hash_arquivo": "sha256:601240b38d2e5ec13ee13583c9e4e79f2634832b8aa9314c970b7d89b7e4e172",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0027",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            67
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\n                            \"DES/CBC/PKCS5PADDING\", java.security.Security.getProvider(\"SunJCE\")) (linha 67)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\n                            \"DES/CBC/PKCS5PADDING\", java.security.Security.getProvider(\"SunJCE\"))",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5PADDING."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02020.java",
+      "hash_arquivo": "sha256:0eb24eef785ee5d334c8e6d10d91faf78a5df9ff2bcc933175e102b4fd5bf5be",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0028",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            67
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 67)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02021.java",
+      "hash_arquivo": "sha256:8bb55386d28e0beb2f7580f244d6835b6142e23289dfa1a9d6ac5fdbb58b9398",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02023.java",
+      "hash_arquivo": "sha256:e2d66b9962d6f72aae49b1900a4b943e25d2338603c62177503f9558529307e5",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02024.java",
+      "hash_arquivo": "sha256:8e05166b9c0ff711c744eea525326e66f099d18b2c5c0ca9eff9a1c3ee0ffd99",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 70,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02190.java",
+      "hash_arquivo": "sha256:39e44cd263b2f044c5059724bca6401012571e68f4b5273126eab4a7defcc04f",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02191.java",
+      "hash_arquivo": "sha256:ef7a0f98f275662821dbc9fa2dda7a4b6a234d35ce976b73a9bf231c2c01a273",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02192.java",
+      "hash_arquivo": "sha256:a4e99f174810387ecb77aa157b4bc6d8b97b187ca4804524275025035696f2aa",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0029",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            64
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 64)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02193.java",
+      "hash_arquivo": "sha256:70ecd0a2b772a84a61efbf28022787265211201d5ef8f16cfab2f765c38cc5e1",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0030",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            64
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\") (linha 64)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\", \"SunJCE\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02194.java",
+      "hash_arquivo": "sha256:9ee3c35b0e3cf928304eee3a01884e7f18521b7154a30b5d406e514c34e94b27",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0031",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            63
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 63)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02195.java",
+      "hash_arquivo": "sha256:6b60ae76059471a8dc354af7b65eead839cd79a1ac360731d8beffcb4e7ba447",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0032",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            63
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 63)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02297.java",
+      "hash_arquivo": "sha256:e0dcbd62e778ecac77c3c5ce784dc96fc2e08cc45deb53a1a90c288348c97d73",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 77,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02373.java",
+      "hash_arquivo": "sha256:c47b55e5b7e7e39867f1a259e156986f6c58148a6e63d2deba3bf52c4be3f1d6",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0033",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            61
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 61)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02374.java",
+      "hash_arquivo": "sha256:3441d53a5ba697f41a9a7237322bcd684663910304199cf0a7cb67458b46f279",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0034",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            61
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 61)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02460.java",
+      "hash_arquivo": "sha256:a13c30c3977c1bbeefe34089670aa02f4d64616864d77b40b56938471fd7287f",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02547.java",
+      "hash_arquivo": "sha256:0765aff49836df75f3c58188b6f4deaaf7a19b4921015ed506a32fd1340ccbd8",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02552.java",
+      "hash_arquivo": "sha256:c01d559fc90e69f0dbc684df4dcce4a26a6051e38eca914d6b4a73b65e3ee190",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "doPost",
+          "linha": 87,
+          "motivo": "transformação em javax.crypto.Cipher.getInstance(algorithm) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02658.java",
+      "hash_arquivo": "sha256:be9591bae7db1ab077d7de8f98dc7e73183ac893a108206da33440ecdfc85ee3",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0035",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            61
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\n                            \"DES/CBC/PKCS5PADDING\", java.security.Security.getProvider(\"SunJCE\")) (linha 61)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\n                            \"DES/CBC/PKCS5PADDING\", java.security.Security.getProvider(\"SunJCE\"))",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5PADDING."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02661.java",
+      "hash_arquivo": "sha256:a2acb0fac808e7a3a8831aa03804d6f49deac9642ef46d9f5d5bdbd3ca58883a",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0036",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "doPost",
+          "linhas": [
+            60
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 60)",
+          "percurso": [],
+          "evidencia": "javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe327/BenchmarkTest02662.java",
+      "hash_arquivo": "sha256:a5256d29eaa1f6038c56a944ed9d589e75fdd261661157f85d920298d123636d",
+      "estado": "concluido",
+      "regras_executadas": [
+        "CRYPTO001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 100,
+    "concluido": 75,
+    "parcial": 25,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}

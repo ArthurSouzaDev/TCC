@@ -67,3 +67,26 @@ Casos não avaliados na final: 6, todos seguros e parciais, todos pela mesma lim
 
 ### Limitações
 Contexto de uso não distinguido; geradores em campos/inicializadores/construtores não são vistos; sem análise de tipos. Métricas perfeitas (precisão e recall 1,00 nos 94% avaliados) refletem um Benchmark sintético em que "vulnerável" ≈ "usa `Random`"; não indicam desempenho em código real.
+
+## CRYPTO001 (CWE 327, categoria crypto)
+
+**Data: 03/11/2026.** Contrato: `docs/contrato_CRYPTO001.md`. Código: `src/regras/crypto.py`. Exemplos: `exemplos_dev/crypto001/` (5). Testes: `tests/test_crypto.py` (7).
+
+### Decisões
+- Alvo: `Cipher.getInstance(transformação)`. Fraco: algoritmos DES, DESede, TripleDES, RC2, RC4, ARCFOUR; modo ECB (exceto RSA, onde "ECB" é só marcador da API); `AES` sem modo (a documentação do JCA/SunJCE informa que assume ECB).
+- Blowfish **não** entra na lista (decisão conservadora, declarada). `KeyGenerator`, `SecretKeySpec`, IV fixo, tamanho de chave e padding oracle **não** são cobertos.
+- Resolução do argumento: igual à HASH001 (literal ou variável com literal; senão limitação).
+
+### Tentativas
+Uma versão só. Regra **não ajustada** após o piloto.
+
+### Resultados (Benchmark, CWE 327: 246 casos, 130 vulneráveis, 116 seguros)
+| Execução | n por classe | TP | FP | TN | FN | Avaliados/planejados | Cobertura | Precisão | Recall |
+|---|---|---|---|---|---|---|---|---|---|
+| piloto (semente 42) | 10 | 6 | 0 | 9 | 0 | 15/20 | 75% | 1,00 | 1,00 |
+| **avaliação final** (semente 2026, disjunta) | 50 | 36 | 0 | 39 | 0 | 75/100 | **75%** | 1,00 | 1,00 |
+
+Não avaliados na final: 25 (14 vulneráveis, 11 seguros), todos `parcial` pela mesma causa: transformação em `getInstance` não literal. Não investigada lendo o Benchmark.
+
+### Limitações
+As do contrato. Observação: precisão e recall 1,00 valem só para os 75% avaliados; os 25% parciais podem esconder erros.
