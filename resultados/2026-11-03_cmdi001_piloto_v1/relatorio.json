@@ -1,0 +1,671 @@
+{
+  "execucao_id": "20261103T235453",
+  "iniciado_em": "2026-11-03T23:54:53-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "CMDI001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe78",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00017.java",
+      "hash_arquivo": "sha256:dba3b5aa942ad54c973a2905d8abe8d6961a79917bb71b81aa7f0ba2dc692f3a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 47,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem do argumento em r.exec(cmd + param) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00158.java",
+      "hash_arquivo": "sha256:0f8814857166c2731619ffc015eb10f57b82c65164799f16b0c6551ec8a82aa2",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 70,
+          "motivo": "origem do argumento em new ProcessBuilder(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00171.java",
+      "hash_arquivo": "sha256:d9a57ece3f1a52fe61a047d03447dca76086ec8173429970a91ffddcbf21b888",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 82,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00294.java",
+      "hash_arquivo": "sha256:ede79553a6a1672111b1e6a9114663a6da2b0f9331614c9dc3c029690882399e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 72,
+          "motivo": "origem do argumento em new ProcessBuilder(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00295.java",
+      "hash_arquivo": "sha256:d4a45fc4189e7cb9d38269781eab647fbad3cf9a15af5767f18dd1d34c67c8e2",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 72,
+          "motivo": "origem do argumento em new ProcessBuilder(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00304.java",
+      "hash_arquivo": "sha256:19e60bc3ed706586490116f34f1df718899930fb685cbfc2c62d6c526a0888c0",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 71,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 88,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00310.java",
+      "hash_arquivo": "sha256:2d1ef91813156cde68a970f761db59fcea4afbadd8dc4b7df0b63c20a6ec8c78",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "construção 'switch' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 76,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 85,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00500.java",
+      "hash_arquivo": "sha256:662b2150ce4814576b1754f5d74c0543e80440ed18173e7d4f3fc60bd6d7117f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00573.java",
+      "hash_arquivo": "sha256:222b7992828c852487dddab8d651c361fecd46baf2cccd22653deaacc2c0fa16",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'while' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 70,
+          "motivo": "origem do argumento em r.exec(cmd, argsEnv) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00658.java",
+      "hash_arquivo": "sha256:4074c624cdf6b35dced7d8f698cff2f0533ad04aba1874d02a5e482b9a662490",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do argumento em r.exec(cmd + bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00731.java",
+      "hash_arquivo": "sha256:f4cba62905d02f3ed0e424cc6b2913d306a1c9de0f70e53e55935c174fc0851b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 62,
+          "motivo": "origem do argumento em new ProcessBuilder(argList) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest00732.java",
+      "hash_arquivo": "sha256:ed7a609be0ade5a8efc684bd9c6bacedf82740eb4041ade7b7e42df14e24ed63",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "origem do argumento em new ProcessBuilder(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01068.java",
+      "hash_arquivo": "sha256:8582b15c41b6fda1546310b8e45f6a57db12aeba1e498adb906b673cbbc87ffa",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01526.java",
+      "hash_arquivo": "sha256:4b0abe88a8ae7ce125220cb9ca361644804d2512e6b069946e275b8780bd75fe",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 59,
+          "motivo": "origem do argumento em r.exec(cmd + bar) não pôde ser determinada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doSomething",
+          "linha": 78,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01600.java",
+      "hash_arquivo": "sha256:07ccc92624fd95b71ed35faa22e66d3495f5aa2c8a55ed6be413d26d3880a7d2",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 45,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do argumento em pb.command(argList) não pôde ser determinada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doSomething",
+          "linha": 82,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01865.java",
+      "hash_arquivo": "sha256:9c6de2cff0c8263aaf78dae1471ebf26677208ff008f69bccbb402f77a58b4e0",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 57,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 70,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv) não pôde ser determinada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doSomething",
+          "linha": 92,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01928.java",
+      "hash_arquivo": "sha256:edf58491abdafa851344976a402dcf7489943bd7148a9d3ee5c3c416875b543b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 56,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 67,
+          "motivo": "origem do argumento em pb.command(argList) não pôde ser determinada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doSomething",
+          "linha": 87,
+          "motivo": "construção 'switch' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest01942.java",
+      "hash_arquivo": "sha256:dd9a7fac34d6c4c6b761ee09807d325ea3d24cb39d8a1a2d27ceeb3b44d201fa",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 55,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do argumento em r.exec(cmd + bar, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02151.java",
+      "hash_arquivo": "sha256:e642c06f670311bfc913c143f87b6e28befee77b6b5d5d4fcdc0163053052597",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 44,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 71,
+          "motivo": "origem do argumento em r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\"))) não pôde ser determinada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doSomething",
+          "linha": 85,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe78/BenchmarkTest02413.java",
+      "hash_arquivo": "sha256:df681289adea294b929a2ca71d9c7aba3bf2fd532827cfb3d6c9837e11b26a17",
+      "estado": "parcial",
+      "regras_executadas": [
+        "CMDI001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 46,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 53,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "doPost",
+          "linha": 64,
+          "motivo": "origem do argumento em pb.command(args) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 20,
+    "concluido": 0,
+    "parcial": 20,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}

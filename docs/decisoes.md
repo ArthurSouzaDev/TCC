@@ -135,3 +135,11 @@ Não encontrado: arquivos faltando no clone, dependências fora do `requirements
 - Problemas do agente registrados: a worktree nasceu de um commit antigo (`82cf7d5`) e foi avançada até `529f0f9`; erro no contrato sobre codificadores não reconhecidos, pego pelos testes antes do piloto e corrigido no contrato.
 - Observação: os rótulos de `tools/analise_erros.py` falam em "consulta" (herdado da SQLI001); pendente ajustar.
 - **Pendente: aprovação do orientador** do escopo ampliado.
+
+## 2026-11-04 · Fases A e B integradas (agente em worktree isolada)
+- Nove regras entregues: HASH001, WEAKRAND001, CRYPTO001, COOKIE001 (padrão) e CMDI001, PATH001, LDAPI001, XPATH001, TRUST001 (fluxo). Diário completo e tabelas em `docs/decisoes/fases_a_b.md`. Merge no orquestrador com conflitos resolvidos em `src/regras/__init__.py` (união das linhas de import) e `tests/test_interpretador.py` (filtro `["SQLI001"]`). **116 testes passando**.
+- **Verificação independente:** reexecução das avaliações finais de WEAKRAND001, HASH001, CRYPTO001 e COOKIE001 deu amostra e contagens idênticas às registradas; controles SQLI001 (2/100) e XSS001 (0/100) inalterados após as mudanças do parser.
+- Resultados: regras de padrão 72% a 100% de cobertura sem erro nos casos avaliados; regras de fluxo 0% (SQLI001 2%). Ressalvas em `limitacoes.md` e no README.
+- **Ajustes de regra após o piloto (registrados pelo agente):** HASH001 (cobertura 30% na v1; passou a enxergar chamadas dentro de `if/catch` pelo parser, motivado pela métrica do piloto) e CMDI001 (0% na v1; critério de limitação restringido; amostra final de semente 2026, já vista, descartada e refeita com semente 2027). Resultados da v1 preservados em `resultados/2026-11-03_cmdi001_*_v1`. **Ressalva metodológica:** ajustar uma regra olhando a métrica do piloto reduz a independência do resultado; a amostra final só foi rodada depois.
+- Problema de ambiente do agente: worktree nasceu de commit antigo e foi reposicionada em `529f0f9`.
+- Pendentes: aprovação do orientador; decidir se o critério restrito é retroportado para a SQLI001; melhorias do motor listadas em `limitacoes.md`; revisão humana da IA.

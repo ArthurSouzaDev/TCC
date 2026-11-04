@@ -1,0 +1,42 @@
+{
+  "cwe": 328,
+  "regras": [
+    "HASH001"
+  ],
+  "benchmark_total": 236,
+  "excluidos": 0,
+  "semente": 42,
+  "amostra": [
+    "BenchmarkTest00072",
+    "BenchmarkTest00074",
+    "BenchmarkTest00143",
+    "BenchmarkTest00270",
+    "BenchmarkTest00374",
+    "BenchmarkTest00531",
+    "BenchmarkTest00533",
+    "BenchmarkTest00636",
+    "BenchmarkTest00641",
+    "BenchmarkTest00707",
+    "BenchmarkTest00791",
+    "BenchmarkTest01038",
+    "BenchmarkTest01123",
+    "BenchmarkTest01247",
+    "BenchmarkTest01581",
+    "BenchmarkTest01760",
+    "BenchmarkTest01849",
+    "BenchmarkTest01998",
+    "BenchmarkTest02215",
+    "BenchmarkTest02311"
+  ],
+  "TP": 7,
+  "FP": 0,
+  "TN": 7,
+  "FN": 0,
+  "avaliados": 14,
+  "total_planejado": 20,
+  "precisao": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "taxa_fp": 0.0,
+  "cobertura": 0.7
+}

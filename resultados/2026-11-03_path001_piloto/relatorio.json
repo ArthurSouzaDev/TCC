@@ -1,0 +1,425 @@
+{
+  "execucao_id": "20261103T235756",
+  "iniciado_em": "2026-11-03T23:57:56-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "PATH001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe22",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest00060.java",
+      "hash_arquivo": "sha256:be62b5b41111c4e672183a34d4b0f431b3499d0f677ec0f1e6f1022549d6285a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 77,
+          "motivo": "origem do argumento em new java.io.File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR) não pôde ser determinada"
+        },
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 76,
+          "motivo": "origem do argumento em new java.io.File(\n                        new java.io.File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR), bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest00062.java",
+      "hash_arquivo": "sha256:c44197ff092d91e57aad6e70b913ef1216b59af9d562f5c7ada9e3294e59b9f7",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "origem do argumento em new java.io.File(fileName) não pôde ser determinada"
+        },
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "origem do argumento em new java.io.FileInputStream(new java.io.File(fileName)) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest00136.java",
+      "hash_arquivo": "sha256:bb56517ab23e4f6dd420a6df27f224a38ea4128836d47233fd9ae858be7d9b58",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 78,
+          "motivo": "origem do argumento em new java.io.FileOutputStream(fileName, false) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest00137.java",
+      "hash_arquivo": "sha256:f00ba38b57cf7d207411638b997c61ea20350ca381c07fb86317acc9d27f57d0",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 63,
+          "motivo": "origem do argumento em java.nio.file.Paths.get(fileName) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest00452.java",
+      "hash_arquivo": "sha256:e00c14e1a000d7f2c48fbd17a2853e4011a83fcd9b3900e2fda7c0f3373a98d2",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem do argumento em new java.io.File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR) não pôde ser determinada"
+        },
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "origem do argumento em new java.io.File(\n                        new java.io.File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR), bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest00457.java",
+      "hash_arquivo": "sha256:a9c9e7969b0c2bffd9b4d11c407e297baf4863e7f248ae888b7406faa9a83ba3",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "origem do argumento em new java.io.File(fileName) não pôde ser determinada"
+        },
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "origem do argumento em new java.io.FileOutputStream(new java.io.File(fileName)) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest00525.java",
+      "hash_arquivo": "sha256:0f97ccc4ade8646fe3176a34e9591be8d72338b3b2f5ba805113d17c967749ac",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 73,
+          "motivo": "origem do argumento em new java.io.File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR, bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest00622.java",
+      "hash_arquivo": "sha256:a5153e307669584e2cf45b33cfc3dc92980c7729611d03820eda090602dfdddc",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 70,
+          "motivo": "origem do argumento em new java.io.File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR, bar) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest00624.java",
+      "hash_arquivo": "sha256:cfd26c51bf982b26e9d8afb2074ecba5d4a315cef79a5ed3a4b1312d832476aa",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "origem do argumento em new java.io.File(fileName) não pôde ser determinada"
+        },
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 58,
+          "motivo": "origem do argumento em new java.io.FileOutputStream(new java.io.File(fileName), false) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest01112.java",
+      "hash_arquivo": "sha256:5d1937fe903b1786d55907f94c8b3c7d48fdfbd10ff701861eb85a796011c94c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "origem do argumento em new java.io.FileInputStream(fileName) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest01113.java",
+      "hash_arquivo": "sha256:f0f9381fa89bc9b02b68d6258479bd0359260c9e953b9a53247e2cb313f5838c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 69,
+          "motivo": "origem do argumento em new java.io.File(fileName) não pôde ser determinada"
+        },
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 69,
+          "motivo": "origem do argumento em new java.io.FileOutputStream(new java.io.File(fileName), false) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest01157.java",
+      "hash_arquivo": "sha256:94b1b1374be830cfa0994db89dd40e1f75b2fff7b104776e210252b8006386e6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 72,
+          "motivo": "origem do argumento em new java.io.File(fileURI) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest01159.java",
+      "hash_arquivo": "sha256:dfd9423a5928b922c6540a48fea5e34840365177929e128195ae2ed67401623f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 60,
+          "motivo": "origem do argumento em new java.io.FileInputStream(fileName) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest01160.java",
+      "hash_arquivo": "sha256:0dd00276c2c5472e9109b1f41febfd575afe0026c118a28e381e71a5a662fe99",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem do argumento em new java.io.File(fileName) não pôde ser determinada"
+        },
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 61,
+          "motivo": "origem do argumento em new java.io.FileOutputStream(new java.io.File(fileName), false) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest01239.java",
+      "hash_arquivo": "sha256:6f5a5dfd7f9c4e8d3bf223ed6877911002f501f7c07dd7fcca48e2f9f54e7a6f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 50,
+          "motivo": "construção 'try-with-resources' não analisada contém destino new java.io.FileOutputStream(new java.io.FileInputStream(fileName).getFD())"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest01329.java",
+      "hash_arquivo": "sha256:c8c41931e6ba25675d5be36d82f28ae469ab83108798ac2e64c4aad0f5129a2c",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 72,
+          "motivo": "origem do argumento em new java.io.File(fileURI) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest02113.java",
+      "hash_arquivo": "sha256:60abe93c14efcefe34c07175539f7c954b6aa893dcdec4daa229d82ae505e4b0",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "origem do argumento em java.nio.file.Paths.get(fileName) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest02204.java",
+      "hash_arquivo": "sha256:fc15b148ea117e9d23a396e55f3385c04d9a485df54661eb4b6f0c36a6eb011b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 54,
+          "motivo": "construção 'try-with-resources' não analisada contém destino new java.io.FileOutputStream(new java.io.FileInputStream(fileName).getFD())"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest02381.java",
+      "hash_arquivo": "sha256:990d8f70af63e30723cfa257c1fde12719dd65967951160b59bf40ea2bf9cb24",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 52,
+          "motivo": "construção 'try-with-resources' não analisada contém destino new java.io.FileOutputStream(new java.io.FileInputStream(fileName).getFD())"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe22/BenchmarkTest02664.java",
+      "hash_arquivo": "sha256:554b6f6a515bea7a941fb9a2931ca309b2d1a154b0a3eef47c0ae50bf15eaa9b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "PATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "doPost",
+          "linha": 49,
+          "motivo": "origem do argumento em new java.io.File(bar, \"/Test.txt\") não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 20,
+    "concluido": 0,
+    "parcial": 20,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}

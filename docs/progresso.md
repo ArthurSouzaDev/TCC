@@ -88,3 +88,12 @@
 - **Autorização do usuário:** commits, pushes, merges e issues conforme as demandas terminam.
 - **Feito:** branch `ArthurSouzaDev/staghorn` publicada; busca da chave de API no histórico não encontrou nada (o `.env` nunca foi versionado). Issues criadas em `ArthurSouzaDev/TCC`: #1 a #10 (trabalho concluído, fechadas), #11 a #18 (pendentes/em andamento, abertas: aprovação do orientador, cobertura baixa, Fase A, Fase B, revisão humana da IA, cronometrar demo, modelo de IA final, rótulos do `analise_erros.py`).
 - **Convenção daqui em diante:** cada demanda concluída ganha issue (fechada com evidência), commit, push e PR/merge para `main`.
+
+## 2026-11-04 (Fases A e B integradas)
+
+- **Marco e objetivo da sessão:** integrar a entrega do agente das Fases A e B (M8 a M10 do plano 1.1, adiantados).
+- **Arquivos alterados e commit:** merge das Fases A e B (9 regras, contratos, exemplos, testes, resultados); README, roadmap, limitações, plano 1.1, decisões.
+- **Verificações executadas e evidências:** `pytest` 116 passed; reexecução independente de 4 avaliações finais (idênticas) e 2 controles (inalterados).
+- **Informações relatadas ainda não verificadas:** que o agente não leu `.java` do Benchmark; resultados de CMDI, PATH, LDAPI, XPATH e TRUST não reexecutados por mim; aprovação do orientador.
+- **Pendências ou bloqueios:** orientador; revisão humana da IA (agora há relatórios com achados das regras de padrão); motor de fluxo (ramos, coleções).
+- **Próxima tarefa:** PR/merge para `main`; issues; revisão humana da IA.

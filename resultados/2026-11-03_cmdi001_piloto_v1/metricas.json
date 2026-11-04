@@ -1,0 +1,42 @@
+{
+  "cwe": 78,
+  "regras": [
+    "CMDI001"
+  ],
+  "benchmark_total": 251,
+  "excluidos": 0,
+  "semente": 42,
+  "amostra": [
+    "BenchmarkTest00017",
+    "BenchmarkTest00158",
+    "BenchmarkTest00171",
+    "BenchmarkTest00294",
+    "BenchmarkTest00295",
+    "BenchmarkTest00304",
+    "BenchmarkTest00310",
+    "BenchmarkTest00500",
+    "BenchmarkTest00573",
+    "BenchmarkTest00658",
+    "BenchmarkTest00731",
+    "BenchmarkTest00732",
+    "BenchmarkTest01068",
+    "BenchmarkTest01526",
+    "BenchmarkTest01600",
+    "BenchmarkTest01865",
+    "BenchmarkTest01928",
+    "BenchmarkTest01942",
+    "BenchmarkTest02151",
+    "BenchmarkTest02413"
+  ],
+  "TP": 0,
+  "FP": 0,
+  "TN": 0,
+  "FN": 0,
+  "avaliados": 0,
+  "total_planejado": 20,
+  "precisao": null,
+  "recall": null,
+  "f1": null,
+  "taxa_fp": null,
+  "cobertura": 0.0
+}

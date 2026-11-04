@@ -1,0 +1,32 @@
+{
+  "cwe": 643,
+  "regras": [
+    "XPATH001"
+  ],
+  "benchmark_total": 35,
+  "excluidos": 0,
+  "semente": 42,
+  "amostra": [
+    "BenchmarkTest00118",
+    "BenchmarkTest00207",
+    "BenchmarkTest00442",
+    "BenchmarkTest00520",
+    "BenchmarkTest00683",
+    "BenchmarkTest01013",
+    "BenchmarkTest01224",
+    "BenchmarkTest01892",
+    "BenchmarkTest01894",
+    "BenchmarkTest02457"
+  ],
+  "TP": 0,
+  "FP": 0,
+  "TN": 0,
+  "FN": 0,
+  "avaliados": 0,
+  "total_planejado": 10,
+  "precisao": null,
+  "recall": null,
+  "f1": null,
+  "taxa_fp": null,
+  "cobertura": 0.0
+}

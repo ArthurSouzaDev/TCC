@@ -1,3 +1,12 @@
 from . import sqli  # noqa: F401  (registra as regras em REGRAS)
-from . import xss  # noqa: F401
+from . import xss  # noqa: F401  (XSS001)
+from . import hash as _hash  # noqa: F401  (HASH001)
+from . import weakrand as _weakrand  # noqa: F401  (WEAKRAND001)
+from . import crypto as _crypto  # noqa: F401  (CRYPTO001)
+from . import cookie as _cookie  # noqa: F401  (COOKIE001)
+from . import cmdi as _cmdi  # noqa: F401  (CMDI001)
+from . import pathtraver as _pathtraver  # noqa: F401  (PATH001)
+from . import ldapi as _ldapi  # noqa: F401  (LDAPI001)
+from . import xpathi as _xpathi  # noqa: F401  (XPATH001)
+from . import trustbound as _trustbound  # noqa: F401  (TRUST001)
 from .base import REGRAS, Regra, selecionar  # noqa: F401
