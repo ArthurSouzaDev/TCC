@@ -1,0 +1,32 @@
+{
+  "cwe": 90,
+  "regras": [
+    "LDAPI001"
+  ],
+  "benchmark_total": 59,
+  "excluidos": 0,
+  "semente": 42,
+  "amostra": [
+    "BenchmarkTest00012",
+    "BenchmarkTest00630",
+    "BenchmarkTest00860",
+    "BenchmarkTest00861",
+    "BenchmarkTest01023",
+    "BenchmarkTest01024",
+    "BenchmarkTest01569",
+    "BenchmarkTest01743",
+    "BenchmarkTest02037",
+    "BenchmarkTest02299"
+  ],
+  "TP": 0,
+  "FP": 0,
+  "TN": 0,
+  "FN": 0,
+  "avaliados": 0,
+  "total_planejado": 10,
+  "precisao": null,
+  "recall": null,
+  "f1": null,
+  "taxa_fp": null,
+  "cobertura": 0.0
+}

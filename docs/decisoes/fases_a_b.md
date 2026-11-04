@@ -167,3 +167,22 @@ Uma versão. Não ajustada após o piloto.
 | **avaliação final** (semente 2026, disjunta) | 50 | 0 | 0 | 0 | 0 | 0/100 | **0%** |
 
 Todos os 100 arquivos da final são `parcial`: "origem do argumento" em `new File(fileName)` (22), `new FileInputStream(new File(...))` (14), `new FileOutputStream(...)` (10), `Paths.get(...)` (10); também argumentos que são campos estáticos qualificados (`Classe.CONSTANTE`, tratados como desconhecidos) e `try-with-resources` (6). Precisão e recall **não calculáveis**. Mesma causa de fundo da CMDI001 (ver "Necessidades registradas para o motor de fluxo"), mais o fato de o motor tratar acesso a campo estático (`A.B`) como desconhecido.
+
+## LDAPI001 (CWE 90, categoria ldapi)
+
+**Data: 03/11/2026.** Contrato: `docs/contrato_LDAPI001.md`. Código: `src/regras/ldapi.py`. Exemplos: `exemplos_dev/ldapi001/` (5). Testes: `tests/test_ldapi.py` (6).
+
+### Decisões
+- Destino: `X.search(nome, filtro, ...)` com 2+ argumentos; verificados o 1º (DN base) e o 2º (filtro). O vetor `Object[]` do filtro parametrizado `{0}` não é verificado (forma correta da API). Fontes da SQLI001; critério de construção restrito a destinos escondidos.
+
+### Tentativas
+Uma versão. Não ajustada após o piloto.
+
+### Resultados (Benchmark, CWE 90: 59 casos, 27 vulneráveis, 32 seguros)
+Categoria pequena: piloto com **n=5** por classe e avaliação final com **n=20** por classe (disjunta).
+| Execução | n por classe | TP | FP | TN | FN | Avaliados/planejados | Cobertura |
+|---|---|---|---|---|---|---|---|
+| piloto (semente 42) | 5 | 0 | 0 | 0 | 0 | 0/10 | 0% |
+| **avaliação final** (semente 2026, disjunta) | 20 | 0 | 0 | 0 | 0 | 0/40 | **0%** |
+
+Os 40 arquivos da final ficaram `parcial` por uma única causa: origem indeterminada do argumento de `search` (o valor do filtro/DN não é externo reconhecido nem constante). Precisão e recall **não calculáveis**. Mesma causa de fundo da CMDI001/PATH001.
