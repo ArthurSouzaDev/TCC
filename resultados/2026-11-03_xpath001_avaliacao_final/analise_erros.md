@@ -13,12 +13,12 @@ Execução: `resultados/2026-11-03_xpath001_avaliacao_final` (20 arquivos)
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: compile | 14 |
-| origem da consulta indeterminada em destino: evaluate | 6 |
+| origem do argumento indeterminado(a) em: compile | 14 |
+| origem do argumento indeterminado(a) em: evaluate | 6 |
 
 ## Primeira limitação de cada arquivo
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: compile | 14 |
-| origem da consulta indeterminada em destino: evaluate | 6 |
+| origem do argumento indeterminado(a) em: compile | 14 |
+| origem do argumento indeterminado(a) em: evaluate | 6 |

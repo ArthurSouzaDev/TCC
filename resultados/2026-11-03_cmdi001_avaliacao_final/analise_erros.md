@@ -13,14 +13,14 @@ Execução: `resultados/2026-11-03_cmdi001_avaliacao_final` (100 arquivos)
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: exec | 73 |
-| origem da consulta indeterminada em destino: command | 14 |
-| origem da consulta indeterminada em destino: ? | 13 |
+| origem do argumento indeterminado(a) em: exec | 73 |
+| origem do argumento indeterminado(a) em: command | 14 |
+| origem do argumento indeterminado(a) em: new new ProcessBuilder | 13 |
 
 ## Primeira limitação de cada arquivo
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: exec | 73 |
-| origem da consulta indeterminada em destino: command | 14 |
-| origem da consulta indeterminada em destino: ? | 13 |
+| origem do argumento indeterminado(a) em: exec | 73 |
+| origem do argumento indeterminado(a) em: command | 14 |
+| origem do argumento indeterminado(a) em: new new ProcessBuilder | 13 |

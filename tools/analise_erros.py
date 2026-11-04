@@ -26,12 +26,16 @@ gab = carregar_gabarito(args.benchmark / "expectedresults-1.2.csv", args.cwe)
 
 
 def categoria(motivo: str) -> str:
+    """Resume o motivo de uma limitação (genérico para todas as regras)."""
     m = re.match(r"construção '([^']+)'", motivo)
     if m:
         return f"construção não analisada: {m.group(1)}"
-    mm = re.search(r"em ([\w.]+)\(", motivo)
-    nome = mm.group(1).split(".")[-1] if mm else "?"
-    return f"origem da consulta indeterminada em destino: {nome}"
+    m = re.match(r"(.+?) em (.+?) não pôde ser determinad[oa]", motivo, re.S)
+    if m:
+        o = m.group(2).split("(")[0].strip()
+        destino = ("new " + o.split(".")[-1]) if o.startswith("new ") else o.split(".")[-1]
+        return f"{m.group(1)} indeterminado(a) em: {destino}"
+    return re.sub(r"\s+", " ", motivo)[:70]
 
 
 por_categoria = collections.Counter()   # categorias distintas por arquivo

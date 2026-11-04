@@ -15,10 +15,10 @@ Execução: `resultados/2026-11-03_crypto001_avaliacao_final` (100 arquivos)
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: getInstance | 25 |
+| transformação indeterminado(a) em: getInstance | 25 |
 
 ## Primeira limitação de cada arquivo
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: getInstance | 25 |
+| transformação indeterminado(a) em: getInstance | 25 |

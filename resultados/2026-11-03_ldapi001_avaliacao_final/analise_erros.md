@@ -13,10 +13,10 @@ Execução: `resultados/2026-11-03_ldapi001_avaliacao_final` (40 arquivos)
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: search | 40 |
+| origem do argumento indeterminado(a) em: search | 40 |
 
 ## Primeira limitação de cada arquivo
 
 | limitação | arquivos |
 |---|---|
-| origem da consulta indeterminada em destino: search | 40 |
+| origem do argumento indeterminado(a) em: search | 40 |

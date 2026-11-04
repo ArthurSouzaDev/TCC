@@ -1,6 +1,6 @@
 # Análise dos casos parciais
 
-Execução: `resultados/2026-11-03_hash001_piloto` (20 arquivos)
+Execução: `resultados/2026-11-03_hash001_piloto_v1` (20 arquivos)
 
 ## Estado por classe real
 
@@ -15,7 +15,7 @@ Execução: `resultados/2026-11-03_hash001_piloto` (20 arquivos)
 | limitação | arquivos |
 |---|---|
 | construção não analisada: catch | 11 |
-| origem da consulta indeterminada em destino: getInstance | 6 |
+| algoritmo indeterminado(a) em: getInstance | 6 |
 | construção não analisada: if | 2 |
 
 ## Primeira limitação de cada arquivo
@@ -23,5 +23,5 @@ Execução: `resultados/2026-11-03_hash001_piloto` (20 arquivos)
 | limitação | arquivos |
 |---|---|
 | construção não analisada: catch | 9 |
-| origem da consulta indeterminada em destino: getInstance | 6 |
+| algoritmo indeterminado(a) em: getInstance | 6 |
 | construção não analisada: if | 2 |

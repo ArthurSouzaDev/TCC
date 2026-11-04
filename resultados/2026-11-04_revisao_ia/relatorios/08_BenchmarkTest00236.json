@@ -1,0 +1,49 @@
+{
+  "execucao_id": "20261103T234929",
+  "iniciado_em": "2026-11-03T23:49:29-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "WEAKRAND001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe330/BenchmarkTest00236.java",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00236.java",
+      "hash_arquivo": "sha256:dff1ec9f26656847f5d9e3ae1603ae95fe4da13c450b727f30f6bf3e15a2a0f9",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0001",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            68
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 68)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 1,
+    "concluido": 1,
+    "parcial": 0,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}

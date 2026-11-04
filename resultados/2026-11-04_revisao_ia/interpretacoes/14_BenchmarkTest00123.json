@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "modelo": "gemini-3.5-flash",
+  "explicacoes": [
+    {
+      "id_achado": "F-0001",
+      "explicacao": "No método doPost, na linha 64, foi detectado o uso de javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\"). O motivo do achado é o uso de um algoritmo de cifra fraco ou descontinuado (DES) referente ao CWE-327.",
+      "correcao_sugerida": null
+    }
+  ],
+  "rejeitadas": [],
+  "erro": null,
+  "tempo_s": 14.199,
+  "tentativas": 2,
+  "prompt": "Você explica achados de um scanner estático de SQL Injection para um estudante. Use SOMENTE as informações do relatório JSON abaixo. Não invente achados, linhas ou código. Para cada achado, devolva uma explicação curta e, se couber, uma correção sugerida (consulta parametrizada). Responda em JSON no formato {\"explicacoes\":[{\"id_achado\":\"F-0001\",\"explicacao\":\"...\",\"correcao_sugerida\":\"...\"}]}. Use apenas ids de achado existentes no relatório. Arquivos 'parcial' ou sem achados NÃO significam código seguro.\n\nRELATÓRIO:\n{\n  \"execucao_id\": \"20261103T235102\",\n  \"iniciado_em\": \"2026-11-03T23:51:02-03:00\",\n  \"versao_scanner\": \"0.1.0\",\n  \"versoes_regras\": [\n    \"CRYPTO001@0.1.0\"\n  ],\n  \"entrada\": \"resultados/tmp/amostra_cwe327/BenchmarkTest00123.java\",\n  \"arquivos\": [\n    {\n      \"arquivo\": \"resultados/tmp/amostra_cwe327/BenchmarkTest00123.java\",\n      \"hash_arquivo\": \"sha256:7ed3fbeffb425cc158e96da42ac9335ad21de55ab8d494c2a4221eab84d8229e\",\n      \"estado\": \"concluido\",\n      \"regras_executadas\": [\n        \"CRYPTO001@0.1.0\"\n      ],\n      \"achados\": [\n        {\n          \"id\": \"F-0001\",\n          \"regra\": \"CRYPTO001\",\n          \"cwe\": 327,\n          \"metodo\": \"doPost\",\n          \"linhas\": [\n            64\n          ],\n          \"fonte\": \"(regra de padrão: sem fonte externa)\",\n          \"destino\": \"javax.crypto.Cipher.getInstance(\\\"DES/CBC/PKCS5Padding\\\") (linha 64)\",\n          \"percurso\": [],\n          \"evidencia\": \"javax.crypto.Cipher.getInstance(\\\"DES/CBC/PKCS5Padding\\\")\",\n          \"motivo\": \"Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding.\"\n        }\n      ],\n      \"limitacoes\": [],\n      \"erro\": null\n    }\n  ],\n  \"cobertura\": {\n    \"total\": 1,\n    \"concluido\": 1,\n    \"parcial\": 0,\n    \"erro_parsing\": 0,\n    \"nao_suportado\": 0,\n    \"erro_interno\": 0\n  },\n  \"limitacoes_gerais\": [\n    \"Análise estática própria, limitada a fluxo linear dentro de um método.\",\n    \"Estado 'parcial' ou ausência de achados NÃO significa código seguro.\"\n  ]\n}",
+  "saida_bruta": "{\"explicacoes\":[{\"id_achado\":\"F-0001\",\"explicacao\":\"No método doPost, na linha 64, foi detectado o uso de javax.crypto.Cipher.getInstance(\\\"DES/CBC/PKCS5Padding\\\"). O motivo do achado é o uso de um algoritmo de cifra fraco ou descontinuado (DES) referente ao CWE-327.\"}]}"
+}

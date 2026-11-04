@@ -1,0 +1,11 @@
+{
+  "status": "falha",
+  "modelo": "gemini-3.5-flash",
+  "explicacoes": [],
+  "rejeitadas": [],
+  "erro": "ReadTimeout: The read operation timed out",
+  "tempo_s": 45.292,
+  "tentativas": 3,
+  "prompt": "Você explica achados de um scanner estático de SQL Injection para um estudante. Use SOMENTE as informações do relatório JSON abaixo. Não invente achados, linhas ou código. Para cada achado, devolva uma explicação curta e, se couber, uma correção sugerida (consulta parametrizada). Responda em JSON no formato {\"explicacoes\":[{\"id_achado\":\"F-0001\",\"explicacao\":\"...\",\"correcao_sugerida\":\"...\"}]}. Use apenas ids de achado existentes no relatório. Arquivos 'parcial' ou sem achados NÃO significam código seguro.\n\nRELATÓRIO:\n{\n  \"execucao_id\": \"20261103T234929\",\n  \"iniciado_em\": \"2026-11-03T23:49:29-03:00\",\n  \"versao_scanner\": \"0.1.0\",\n  \"versoes_regras\": [\n    \"WEAKRAND001@0.1.0\"\n  ],\n  \"entrada\": \"resultados/tmp/amostra_cwe330/BenchmarkTest02417.java\",\n  \"arquivos\": [\n    {\n      \"arquivo\": \"resultados/tmp/amostra_cwe330/BenchmarkTest02417.java\",\n      \"hash_arquivo\": \"sha256:442198387014c13cc0d5830446e2e72d0968ee27c67acb0519f42446d270223b\",\n      \"estado\": \"concluido\",\n      \"regras_executadas\": [\n        \"WEAKRAND001@0.1.0\"\n      ],\n      \"achados\": [\n        {\n          \"id\": \"F-0001\",\n          \"regra\": \"WEAKRAND001\",\n          \"cwe\": 330,\n          \"metodo\": \"doPost\",\n          \"linhas\": [\n            50\n          ],\n          \"fonte\": \"(regra de padrão: sem fonte externa)\",\n          \"destino\": \"new java.util.Random() (linha 50)\",\n          \"percurso\": [],\n          \"evidencia\": \"new java.util.Random()\",\n          \"motivo\": \"Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis.\"\n        }\n      ],\n      \"limitacoes\": [],\n      \"erro\": null\n    }\n  ],\n  \"cobertura\": {\n    \"total\": 1,\n    \"concluido\": 1,\n    \"parcial\": 0,\n    \"erro_parsing\": 0,\n    \"nao_suportado\": 0,\n    \"erro_interno\": 0\n  },\n  \"limitacoes_gerais\": [\n    \"Análise estática própria, limitada a fluxo linear dentro de um método.\",\n    \"Estado 'parcial' ou ausência de achados NÃO significa código seguro.\"\n  ]\n}",
+  "saida_bruta": ""
+}

@@ -1,6 +1,6 @@
 # Análise dos casos parciais
 
-Execução: `resultados/2026-11-03_cmdi001_avaliacao_final` (100 arquivos)
+Execução: `resultados/2026-11-03_cmdi001_avaliacao_final_v1` (100 arquivos)
 
 ## Estado por classe real
 
@@ -14,11 +14,11 @@ Execução: `resultados/2026-11-03_cmdi001_avaliacao_final` (100 arquivos)
 | limitação | arquivos |
 |---|---|
 | construção não analisada: if | 93 |
-| origem da consulta indeterminada em destino: exec | 75 |
+| origem do argumento indeterminado(a) em: exec | 75 |
 | construção não analisada: switch | 18 |
-| origem da consulta indeterminada em destino: ? | 14 |
+| origem do argumento indeterminado(a) em: new new ProcessBuilder | 14 |
 | construção não analisada: while | 14 |
-| origem da consulta indeterminada em destino: command | 11 |
+| origem do argumento indeterminado(a) em: command | 11 |
 
 ## Primeira limitação de cada arquivo
 
@@ -26,5 +26,5 @@ Execução: `resultados/2026-11-03_cmdi001_avaliacao_final` (100 arquivos)
 |---|---|
 | construção não analisada: if | 83 |
 | construção não analisada: while | 14 |
-| origem da consulta indeterminada em destino: exec | 2 |
+| origem do argumento indeterminado(a) em: exec | 2 |
 | construção não analisada: switch | 1 |

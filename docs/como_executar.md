@@ -1,8 +1,8 @@
 # Como executar o projeto (guia passo a passo)
 
-> **Data:** 03/11/2026
-> **Estado verificado:** Windows 11, Python 3.14.0, Streamlit 1.66.1, `pytest` com **27 testes passando** (2,9 s). Comandos executados de verdade, a partir da raiz do repositório, com o `.venv` do projeto.
-> **Regras registradas hoje:** apenas `SQLI001` (CWE 89). Outras regras estão sendo desenvolvidas à parte; por isso este guia nunca assume uma lista fixa (veja a seção 1.4 para listar).
+> **Data:** 04/11/2026 (revisado após a revalidação da instalação limpa na `main`)
+> **Estado verificado:** Windows 11, Python 3.14.0, Streamlit 1.66.1, `pytest` com **117 testes passando** (~4 s). Comandos executados de verdade, a partir da raiz do repositório, com o `.venv` do projeto.
+> **Regras registradas:** 11 (SQLI001, XSS001, HASH001, WEAKRAND001, CRYPTO001, COOKIE001, CMDI001, PATH001, LDAPI001, XPATH001, TRUST001). Este guia não assume uma lista fixa: veja a seção 1.4 para listar.
 > **Não verificado neste guia:** (a) abrir a interface Streamlit em navegador e clicar nos botões (a descrição da seção 6 vem da leitura de `app.py`; o modo sem API é coberto por `tests/test_app.py`); (b) chamada real à IA (sem uso de chave); (c) instalação do zero em máquina limpa (isso foi validado em outra etapa, ver `docs/decisoes.md`, seção M7).
 
 Este guia é para quem nunca viu o projeto (estudante, banca, orientador). Para entender **o que** o projeto é, leia o `README.md`; para entender **o que ele não consegue fazer**, leia `docs/limitacoes.md`.
@@ -26,6 +26,8 @@ Todos os comandos abaixo são executados na **raiz do repositório** (a pasta qu
 
 ---
 
+> **Instalação limpa validada em 04/11/2026** (clone da `main` em pasta nova, Python 3.14.0, sem `.env`): venv + `pip install` ~1 min 30 s, scanner, 116 testes e Streamlit (endpoint de saúde) OK. Interface não aberta em navegador.
+
 ## 1. Pré-requisitos e instalação
 
 ### 1.1 O que você precisa
@@ -42,7 +44,7 @@ Todos os comandos abaixo são executados na **raiz do repositório** (a pasta qu
 
 ```powershell
 # 1. Clone o repositório PERTO DA RAIZ do disco (ver aviso abaixo)
-git clone <url-do-repositorio> C:\tcc
+git clone https://github.com/ArthurSouzaDev/TCC C:\tcc
 cd C:\tcc
 
 # 2. Crie o ambiente virtual e instale as dependências (versões fixadas)
@@ -71,7 +73,7 @@ Dependências instaladas (todas com versão fixa em `requirements.txt`): `tree-s
 .venv\Scripts\python.exe -c "from src.regras import REGRAS; print(list(REGRAS))"
 ```
 
-Saída verificada hoje: `Python 3.14.0` e `['SQLI001']`. O segundo comando é **a forma correta de saber quais regras existem** no momento; se mais regras forem adicionadas, elas aparecerão na lista.
+Saída verificada em 04/11/2026: `Python 3.14.0` e `11` e a lista das 11 regras. O segundo comando é **a forma correta de saber quais regras existem** no momento; se mais regras forem adicionadas, elas aparecerão na lista.
 
 ---
 
@@ -88,7 +90,7 @@ O scanner é `python -m src.scanner ENTRADA [--saida PASTA] [--regras ID ...]`. 
 Saída verificada:
 
 ```
-6 arquivo(s): 4 concluído(s), 1 parcial(is), 1 erro(s) de parsing, 0 não suportado(s), 0 erro(s) interno(s); 1 achado(s)
+62 arquivo(s): 41 concluído(s), 20 parcial(is), 1 erro(s) de parsing, 0 não suportado(s), 0 erro(s) interno(s); 26 achado(s)    <- exemplo (os números mudam se `exemplos_dev/` mudar)
 relatórios em resultados\tmp\minha_execucao
 ```
 
@@ -108,7 +110,9 @@ Saída: `1 arquivo(s): 1 concluído(s), ... 1 achado(s)`.
 .venv\Scripts\python.exe -m src.scanner exemplos_dev/ --regras SQLI001
 ```
 
-Sem `--regras`, **todas** as regras registradas rodam (revisão geral). Um id inexistente (`--regras XXX`) termina com `KeyError: "regras desconhecidas: ['XXX']"`. Uma entrada que não existe termina com a mensagem `entrada não encontrada: ...` e código de saída 2.
+Atenção: `exemplos_dev/` tem subpastas com exemplos de cada regra (`xss/`, `hash001/`...), e o scanner varre tudo recursivamente; por isso o total de arquivos é maior que os 6 exemplos básicos da tabela abaixo. Para só os básicos, passe um arquivo por vez.
+
+Sem `--regras`, **todas** as regras registradas rodam (revisão geral). Um id inexistente (`--regras XXX`) termina com a mensagem `regras desconhecidas: ['XXX']` e código de saída 2. Uma entrada que não existe termina com a mensagem `entrada não encontrada: ...` e código de saída 2.
 
 ### 2.4 O que há em `exemplos_dev/` e `demo/`
 
@@ -183,7 +187,7 @@ O bloco `cobertura` conta quantos arquivos terminaram em cada estado (`total`, `
 .venv\Scripts\python.exe -m pytest -q
 ```
 
-Resultado verificado hoje: `27 passed in 2.85s`. Os testes não usam a internet nem chave de API (a IA é testada com um cliente falso). Os arquivos estão em `tests/` (`test_scanner.py`, `test_sqli.py`, `test_avaliador.py`, `test_interpretador.py`, `test_app.py`). Se novas regras forem adicionadas, o número de testes aumentará; os testes não dependem da quantidade de regras.
+Resultado em 04/11/2026: `117 passed` (~4 s). Os testes não usam a internet nem chave de API (a IA é testada com um cliente falso). Os arquivos estão em `tests/` (`test_scanner.py`, `test_sqli.py`, `test_avaliador.py`, `test_interpretador.py`, `test_app.py`). Se novas regras forem adicionadas, o número de testes aumentará; os testes não dependem da quantidade de regras.
 
 ---
 
@@ -225,7 +229,7 @@ Na interface, quando não há achado, o botão "Pedir explicação" fica desabil
 ## 6. Interface Streamlit
 
 ```powershell
-.venv\Scripts\streamlit.exe run app.py
+.venv\Scripts\streamlit.exe run app.py --browser.gatherUsageStats false
 ```
 
 O navegador abre em `http://localhost:8501`. Para encerrar, `Ctrl+C` no terminal. A interface carrega o `.env` sozinha, se existir.
@@ -342,7 +346,7 @@ Verifique o registro com o comando da seção 1.4.
 | `python` não encontrado / pacotes não importam | Está usando o Python global | Usar sempre `.venv\Scripts\python.exe` |
 | `ModuleNotFoundError: src` | Comando rodado fora da raiz | `cd` para a raiz do repositório (onde está `app.py`) |
 | `entrada não encontrada: ...` | Caminho digitado errado | Conferir o caminho do `.java` ou da pasta |
-| `KeyError: regras desconhecidas` | ID de regra inexistente em `--regras` | Listar com o comando da seção 1.4 |
+| `regras desconhecidas: [...]` (saída 2) | ID de regra inexistente em `--regras` | Listar com o comando da seção 1.4 |
 | `piloto_benchmark.py: error: ... --regras` | `--regras` é obrigatório | Passar `--regras <ID>` (e `--saida`) |
 | Piloto falha por falta do Benchmark | Clone ausente ou em outra pasta | Seção 7.1, ou usar `--benchmark` |
 | `relatorio.json não encontrado em ...` (`analise_erros.py`) | Pasta errada | Passar a pasta `--saida` do piloto |
