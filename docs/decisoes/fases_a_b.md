@@ -44,3 +44,26 @@ Os 28 arquivos não avaliados (14 vulneráveis, 14 seguros) são todos `parcial`
 
 ### Limitações
 Ver contrato. Em especial: propósito do hash não distinguido; origem do algoritmo fora do método vira `parcial`; código fora de `method_declaration` não é visto; precisão 1,00 e recall 1,00 valem **só para os 72% avaliados** em amostra de 100 casos de um único benchmark sintético.
+
+## WEAKRAND001 (CWE 330, categoria weakrand)
+
+**Data: 03/11/2026.** Contrato: `docs/contrato_WEAKRAND001.md`. Código: `src/regras/weakrand.py`. Exemplos: `exemplos_dev/weakrand001/` (5). Testes: `tests/test_weakrand.py` (9).
+
+### Decisões
+- Sinaliza no **ponto de criação** do gerador: `new Random`, `new SplittableRandom`, `Math.random()`, `ThreadLocalRandom.current()` (base: Javadoc de `java.util.Random`: não é criptograficamente seguro). `SecureRandom` e `UUID.randomUUID()` não sinalizam.
+- Uso (`nextInt`, `nextBytes`...) em receptor de origem desconhecida (parâmetro, campo, retorno de outro método) vira limitação (`parcial`), nunca "seguro". Efeito colateral aceito: `Scanner.nextInt()` com receptor desconhecido também gera limitação.
+- **O contexto (valor sensível ou não) não é distinguido**: qualquer `Random` é sinalizado. Possível FP em código real, assumido; o Benchmark não mede isso.
+
+### Tentativas
+Uma versão só. A regra **não foi ajustada** após o piloto.
+
+### Resultados (Benchmark, CWE 330: 493 casos, 218 vulneráveis, 275 seguros)
+| Execução | n por classe | TP | FP | TN | FN | Avaliados/planejados | Cobertura | Precisão | Recall |
+|---|---|---|---|---|---|---|---|---|---|
+| piloto (semente 42) | 10 | 10 | 0 | 9 | 0 | 19/20 | 95% | 1,00 | 1,00 |
+| **avaliação final** (semente 2026, disjunta) | 50 | 50 | 0 | 44 | 0 | 94/100 | **94%** | 1,00 | 1,00 |
+
+Casos não avaliados na final: 6, todos seguros e parciais, todos pela mesma limitação: `nextBytes` em receptor de origem desconhecida. Não investiguei o motivo lendo o Benchmark (proibido). Hipótese a testar em trabalho futuro: gerador obtido por outra fábrica documentada de `SecureRandom` (ex.: `getInstanceStrong()`); **não** foi implementado para não ajustar a regra olhando a amostra.
+
+### Limitações
+Contexto de uso não distinguido; geradores em campos/inicializadores/construtores não são vistos; sem análise de tipos. Métricas perfeitas (precisão e recall 1,00 nos 94% avaliados) refletem um Benchmark sintético em que "vulnerável" ≈ "usa `Random`"; não indicam desempenho em código real.

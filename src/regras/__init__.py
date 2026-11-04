@@ -1,3 +1,4 @@
 from . import sqli  # noqa: F401  (registra as regras em REGRAS)
 from . import hash as _hash  # noqa: F401  (HASH001)
+from . import weakrand as _weakrand  # noqa: F401  (WEAKRAND001)
 from .base import REGRAS, Regra, selecionar  # noqa: F401
