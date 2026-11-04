@@ -186,3 +186,23 @@ Categoria pequena: piloto com **n=5** por classe e avaliação final com **n=20*
 | **avaliação final** (semente 2026, disjunta) | 20 | 0 | 0 | 0 | 0 | 0/40 | **0%** |
 
 Os 40 arquivos da final ficaram `parcial` por uma única causa: origem indeterminada do argumento de `search` (o valor do filtro/DN não é externo reconhecido nem constante). Precisão e recall **não calculáveis**. Mesma causa de fundo da CMDI001/PATH001.
+
+## XPATH001 (CWE 643, categoria xpathi)
+
+**Data: 03/11/2026.** Contrato: `docs/contrato_XPATH001.md`. Código: `src/regras/xpathi.py`. Exemplos: `exemplos_dev/xpath001/` (5). Testes: `tests/test_xpathi.py` (6).
+
+### Decisões
+- Destino: `X.evaluate(expr, ...)` e `X.compile(expr)`; só o 1º argumento (a expressão). Fontes da SQLI001; critério de construção restrito a destinos escondidos.
+- **FP conhecido assumido**: `Pattern.compile(entradaExterna)` é sinalizado (sem análise de tipos; não abri exceção por nome). Há teste que documenta isso.
+
+### Tentativas
+Uma versão. Não ajustada após o piloto.
+
+### Resultados (Benchmark, CWE 643: 35 casos, 15 vulneráveis, 20 seguros)
+Categoria muito pequena: piloto **n=5** por classe; avaliação final **n=10** por classe (disjunta; restavam 10 vulneráveis).
+| Execução | n por classe | TP | FP | TN | FN | Avaliados/planejados | Cobertura |
+|---|---|---|---|---|---|---|---|
+| piloto (semente 42) | 5 | 0 | 0 | 0 | 0 | 0/10 | 0% |
+| **avaliação final** (semente 2026, disjunta) | 10 | 0 | 0 | 0 | 0 | 0/20 | **0%** |
+
+Os 20 arquivos da final ficaram `parcial`: origem indeterminada do argumento de `compile` (14) e `evaluate` (6). Precisão e recall **não calculáveis**. Mesma causa de fundo das demais regras de fluxo.

@@ -1,0 +1,221 @@
+{
+  "execucao_id": "20261103T235956",
+  "iniciado_em": "2026-11-03T23:59:56-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "XPATH001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe643",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe643/BenchmarkTest00118.java",
+      "hash_arquivo": "sha256:24a3ca56ff02a101ae66bd61515278fe785a17d234020ebe29920e4b5c252228",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XPATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 88,
+          "motivo": "origem do argumento em xp.evaluate(expression, xmlDocument) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe643/BenchmarkTest00207.java",
+      "hash_arquivo": "sha256:a4ac92580fcecee43c69bcb49c70a69d4b0d4c1aaf0ca3403d9302f8df447472",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XPATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 75,
+          "motivo": "origem do argumento em xp.evaluate(expression, xmlDocument) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe643/BenchmarkTest00442.java",
+      "hash_arquivo": "sha256:9a1ab8b593354ced8bd937e6a480b45779bb1e410c97e119d62abfdf9307a2c3",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XPATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 68,
+          "motivo": "origem do argumento em xp.evaluate(expression, xmlDocument) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe643/BenchmarkTest00520.java",
+      "hash_arquivo": "sha256:3788ee03cd25bbeced049e4bd7c5a8e641b5b730e0c0561c744cd41cdb800038",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XPATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 72,
+          "motivo": "origem do argumento em xp.evaluate(expression, xmlDocument) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe643/BenchmarkTest00683.java",
+      "hash_arquivo": "sha256:cfee3bbcf6795b81a526051be99e34dc721fc3e807d0e5b418acbdf043d01270",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XPATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 72,
+          "motivo": "origem do argumento em xp.compile(expression) não pôde ser determinada"
+        },
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 72,
+          "motivo": "origem do argumento em xp.compile(expression)\n                                    .evaluate(xmlDocument, javax.xml.xpath.XPathConstants.NODESET) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe643/BenchmarkTest01013.java",
+      "hash_arquivo": "sha256:206a543f30061644db0227bad8bfca9a0706cf3fa53e05aeef086d3f7bd6ab10",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XPATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 85,
+          "motivo": "origem do argumento em xp.compile(expression) não pôde ser determinada"
+        },
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 85,
+          "motivo": "origem do argumento em xp.compile(expression)\n                                    .evaluate(xmlDocument, javax.xml.xpath.XPathConstants.NODESET) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe643/BenchmarkTest01224.java",
+      "hash_arquivo": "sha256:b55b471c653f11e4565b57ade942506111e9c626b26c9eb5d88cf6894efe3a83",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XPATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 70,
+          "motivo": "origem do argumento em xp.evaluate(expression, xmlDocument) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe643/BenchmarkTest01892.java",
+      "hash_arquivo": "sha256:a716d0d0711e4d17567de284ae7623005ff486936610a83c1f325bef78ac25e4",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XPATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 85,
+          "motivo": "origem do argumento em xp.compile(expression) não pôde ser determinada"
+        },
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 85,
+          "motivo": "origem do argumento em xp.compile(expression)\n                                    .evaluate(xmlDocument, javax.xml.xpath.XPathConstants.NODESET) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe643/BenchmarkTest01894.java",
+      "hash_arquivo": "sha256:5b563dc318045d4225f8991651012bc6c768cbdd61e26e75ddb442e37f2f1a8a",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XPATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 83,
+          "motivo": "origem do argumento em xp.evaluate(expression, xmlDocument) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe643/BenchmarkTest02457.java",
+      "hash_arquivo": "sha256:a46a076b44a193aebf8e413ddb82f3dc84437f65504aabfaca9acb70b842c7b3",
+      "estado": "parcial",
+      "regras_executadas": [
+        "XPATH001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XPATH001",
+          "metodo": "doPost",
+          "linha": 65,
+          "motivo": "origem do argumento em xp.evaluate(expression, xmlDocument) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 10,
+    "concluido": 0,
+    "parcial": 10,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}
