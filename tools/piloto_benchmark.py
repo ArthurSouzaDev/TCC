@@ -20,11 +20,15 @@ BM = Path("dados/benchmark/BenchmarkJava")
 p = argparse.ArgumentParser()
 p.add_argument("--n", type=int, default=10, help="casos por classe (vulnerável / seguro)")
 p.add_argument("--semente", type=int, default=42)
+p.add_argument("--excluir", type=Path, help="metricas.json cuja amostra deve ser excluida (disjunta)")
 p.add_argument("--saida", type=Path, required=True)
 a = p.parse_args()
 
 gab = carregar_gabarito(BM / "expectedresults-1.2.csv")
 rng = random.Random(a.semente)
+excluidos = set(json.loads(a.excluir.read_text(encoding="utf-8"))["amostra"]) if a.excluir else set()
+gab_total = gab
+gab = {k: v for k, v in gab.items() if k not in excluidos}
 vuln = rng.sample(sorted(k for k, v in gab.items() if v), a.n)
 segu = rng.sample(sorted(k for k, v in gab.items() if not v), a.n)
 amostra = sorted(vuln + segu)
@@ -41,6 +45,6 @@ exportar_json(rel, a.saida / "relatorio.json")
 exportar_csv(rel, a.saida / "relatorio.csv")
 m = avaliar(rel, gab_amostra)
 (a.saida / "metricas.json").write_text(json.dumps({
-    "benchmark_total_cwe89": len(gab), "semente": a.semente, "amostra": amostra, **m.como_dict()}, indent=2), encoding="utf-8")
+    "benchmark_total_cwe89": len(gab_total), "excluidos": len(excluidos), "semente": a.semente, "amostra": amostra, **m.como_dict()}, indent=2), encoding="utf-8")
 print(json.dumps(m.como_dict(), indent=2))
 print(rel.cobertura)

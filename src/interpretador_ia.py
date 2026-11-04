@@ -29,6 +29,19 @@ INSTRUCAO = (
 )
 
 
+# Schema simples para a API (o do Pydantic tem additionalProperties, que o Gemini recusa).
+# A validação estrita continua sendo feita localmente com RespostaIA.
+SCHEMA_GEMINI = {
+    "type": "OBJECT",
+    "properties": {"explicacoes": {"type": "ARRAY", "items": {
+        "type": "OBJECT",
+        "properties": {"id_achado": {"type": "STRING"}, "explicacao": {"type": "STRING"},
+                       "correcao_sugerida": {"type": "STRING"}},
+        "required": ["id_achado", "explicacao"]}}},
+    "required": ["explicacoes"],
+}
+
+
 def montar_prompt(rel: RelatorioExecucao) -> str:
     return f"{INSTRUCAO}\n\nRELATÓRIO:\n{rel.model_dump_json(indent=2)}"
 
@@ -90,7 +103,7 @@ def registrar(interp: Interpretacao, caminho: Path) -> None:
 
 
 def cliente_gemini(timeout_s: float = 30.0) -> tuple[Cliente, str]:
-    """Cliente real (NÃO VERIFICADO: requer GEMINI_API_KEY e `pip install google-genai`).
+    """Cliente real (requer GEMINI_API_KEY, GEMINI_MODEL e google-genai; verificado em 03/11/2026 com google-genai 2.34.0).
 
     Confirmar na documentação oficial o SDK, a saída estruturada, limites e preços
     antes de usar. Modelo vem de GEMINI_MODEL.
@@ -106,7 +119,7 @@ def cliente_gemini(timeout_s: float = 30.0) -> tuple[Cliente, str]:
     def chamar(prompt: str) -> str:
         r = api.models.generate_content(
             model=modelo, contents=prompt,
-            config={"response_mime_type": "application/json", "response_schema": RespostaIA},
+            config={"response_mime_type": "application/json", "response_schema": SCHEMA_GEMINI},
         )
         return r.text
 

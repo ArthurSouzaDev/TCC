@@ -43,3 +43,9 @@ Decisão pendente (do autor): (a) manter o recorte e reportar cobertura ~0% no B
 - Implementado com cliente injetável (`src/interpretador_ia.py`); validação de IDs inventados/duplicados, retry limitado, falha da API devolve `status="falha"` e o relatório segue intacto. Testado com cliente falso (5 testes).
 - **Não verificado:** a integração real com o Gemini (`cliente_gemini`). A página de documentação consultada trouxe nomes de modelo e endpoint inconsistentes com o esperado; conferir manualmente SDK, saída estruturada, limites e preços antes de usar. Preços/free tier lidos na página (não confirmados): modelos Flash-Lite com camada gratuita; o free tier pode usar os dados para melhorar produtos do Google.
 - Modelo de IA: pendente (escolher após piloto com chave real).
+
+## 2026-11-03 · M5: interface e avaliação final do scanner
+- `app.py` (Streamlit) implementado: selecionar código, revisão geral/dedicada, relatório, pedir explicação, exportar JSON/CSV. Modo sem API verificado por teste (`tests/test_app.py`).
+- Integração Gemini: o schema do Pydantic (`additionalProperties`) é recusado pela API; usado schema simples em `SCHEMA_GEMINI`, validação estrita continua local. Com a correção a requisição é aceita, mas a chamada retorna **403: "free tier is not available for this project"** (modelo `gemini-3.8-flash` do `.env`). É preciso ativar billing no projeto da chave, ou usar chave de outro projeto/outro modelo. Plano: "testar outro modelo por API; o scanner segue sem IA".
+- Avaliação final do scanner (amostra fixada: 50 vulneráveis + 50 seguros, semente 2026, disjunta do piloto; `resultados/2026-11-03_avaliacao_final/`): **cobertura 2% (2/100 concluídos, ambos TN); 98 parciais**. TP=FP=FN=0; precisão, recall e F1 indefinidos. Nenhuma regra foi ajustada com base nesses casos.
+- Revisão humana da IA (20 relatórios): **não feita**, bloqueada pela API e porque o Benchmark gerou 0 achados; só `exemplos_dev` tem achado.

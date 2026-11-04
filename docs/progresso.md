@@ -10,3 +10,14 @@
 - **Pendências ou bloqueios:** decidir como tratar a cobertura 0% (opções em `decisoes.md`); fixar amostra final (depende dessa decisão); commit ainda não feito.
 - **Próxima tarefa:** decidir o recorte frente à cobertura; depois M4 (IA).
 - **Mudanças no escopo ou cronograma:** M1 a M3 foram feitos em 03/11 (atraso de ~1 semana frente ao plano); critério de M3 "fixar amostra final" fica bloqueado pela decisão de recorte.
+
+## 2026-11-03 (M4/M5)
+
+- **Marco e objetivo da sessão:** M4 e M5.
+- **Decisões confirmadas:** manter o recorte e seguir (usuário).
+- **Arquivos alterados e commit:** `src/{interpretador_ia,config}.py`, `app.py`, `tests/{test_interpretador,test_app}.py`, `tools/piloto_benchmark.py`, `resultados/2026-11-03_avaliacao_final/`, `requirements.txt`.
+- **Verificações executadas e evidências:** `pytest` → 27 passed. Falha simulada da API mantém o relatório (teste). Chamada real ao Gemini: requisição aceita, resposta 403 (free tier indisponível no projeto). Avaliação final: cobertura 2%.
+- **Informações relatadas ainda não verificadas:** aprovação do orientador do recorte.
+- **Pendências ou bloqueios:** billing/chave da API; sem ela não há explicações reais nem revisão humana da IA; cobertura 2% a discutir com o orientador.
+- **Próxima tarefa:** resolver API; M6 (análise de erros, documentação, README).
+- **Mudanças no escopo ou cronograma:** nenhuma além do atraso já registrado.
