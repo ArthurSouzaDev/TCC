@@ -116,3 +116,34 @@ Zero limitações nas duas amostras. Resultado perfeito em 60 dos 67 casos (89%)
 
 ### Limitações
 As do contrato. Em código real, a configuração do servidor pode forçar Secure (FP) e cookies configurados por métodos auxiliares geram `parcial`.
+
+## CMDI001 (CWE 78, categoria cmdi) — primeira regra de fluxo da Fase B
+
+**Data: 03/11/2026.** Contrato: `docs/contrato_CMDI001.md`. Código: `src/regras/cmdi.py` (sobre `RegraFluxo` em `comum.py`). Exemplos: `exemplos_dev/cmdi001/` (6). Testes: `tests/test_cmdi.py` (11).
+
+### Decisões
+- Fontes iguais às da SQLI001. Destinos: `X.exec(cmd, ...)` (só o 1º argumento), `new ProcessBuilder(...)` e `X.command(...)` (todos os argumentos).
+- Extensão do parser: `new T[]{a, b}` e `{a, b}` viram concatenação dos elementos (para `exec(String[])`).
+- **Critério de limitação por construção diferente da SQLI001** (decisão tomada depois do piloto, ver abaixo): em regras novas de fluxo, `if/for/while/switch/catch...` só é limitação se esconde um **destino** da regra. Variáveis escritas dentro já viram desconhecidas no fluxo e, se chegarem a um destino visível, geram a limitação "origem do argumento". A SQLI001 continua com o critério amplo (toda construção é limitação), portanto os números não são diretamente comparáveis.
+
+### Tentativas e resultados
+1. **Versão 1** (critério amplo, igual à SQLI001). Piloto (n=10, semente 42) e avaliação final (n=50, semente 2026): **TP=FP=TN=FN=0, cobertura 0%** nas duas (20/20 e 100/100 arquivos `parcial`). Limitações: `if` em 93 dos 100 arquivos, `exec` com origem indeterminada em 75, `switch` 18, `while` 14, `command` 11. Guardado em `resultados/2026-11-03_cmdi001_piloto_v1` e `..._avaliacao_final_v1`.
+2. **Versão 2** (critério restrito a construções que escondem destino). Motivo: cobertura 0% com `if` em quase todo arquivo; a mudança é de rigor do critério, não de lista de fontes/destinos, e não olhei código do Benchmark. A amostra final de 2026 já tinha sido vista, então foi **descartada para fins de avaliação** e refeita com **nova semente (2027)**, disjunta do piloto e da final v1 (lista de excluídos em `resultados/2026-11-03_cmdi001_excluidos_v1.json`).
+
+| Execução | Regra | n por classe | TP | FP | TN | FN | Avaliados/planejados | Cobertura |
+|---|---|---|---|---|---|---|---|---|
+| piloto v1 (semente 42) | v1 | 10 | 0 | 0 | 0 | 0 | 0/20 | 0% |
+| final v1 (semente 2026) | v1 | 50 | 0 | 0 | 0 | 0 | 0/100 | 0% |
+| piloto v2 (semente 42) | v2 | 10 | 0 | 0 | 0 | 0 | 0/20 | 0% |
+| **avaliação final** (semente 2027, disjunta de ambas) | v2 | 50 | 0 | 0 | 0 | 0 | 0/100 | **0%** |
+
+Com a v2 as construções deixaram de ser a causa. Restaram só limitações "origem do argumento" em `exec` (73 arquivos), `command` (14) e `new ProcessBuilder` (13). Pelos textos das limitações (saída do próprio relatório, não código do Benchmark): argumentos como `cmd + bar` e listas (`argList`, `args`) montadas por `List.add` chegam ao destino com origem desconhecida. **Precisão e recall não calculáveis (nenhum caso avaliado).** Para contexto, a SQLI001 (motor idêntico) teve cobertura 0% no piloto e 2% na final.
+
+### Necessidades registradas para o motor de fluxo (`src/fluxo.py` NÃO alterado, pois pode ser estendido por outro agente)
+1. **Junção de ramos** (`if/else`, `switch`, operador ternário): hoje a variável escrita em ramo vira "desconhecida"; uma análise que una os estados dos ramos permitiria concluir (externa se algum ramo for externo).
+2. **Propagação por coleções**: `lista.add(x)` deveria contaminar `lista` para `new ProcessBuilder(lista)`.
+3. **Fontes via métodos auxiliares** do projeto analisado (não confirmado como causa; a lista de fontes só deve ser revista depois de fixar a amostra final, conforme `docs/decisoes.md`).
+Sem isso, regras de fluxo medidas neste Benchmark têm cobertura próxima de zero; é um limite do motor, não da especificação da regra.
+
+### Limitações
+As do contrato. Os exemplos em `exemplos_dev/cmdi001/` mostram que a regra funciona em código linear simples (achados em 01, 03, 04), mas isso **não** mede desempenho em código real.

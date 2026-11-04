@@ -5,7 +5,7 @@ Nada aqui conhece o Benchmark. `sqli.py` não depende deste módulo.
 
 from __future__ import annotations
 
-from ..fluxo import ChamadaObservada, Estado, ResultadoFluxo, Valor
+from ..fluxo import DESCONHECIDO, ChamadaObservada, Estado, ResultadoFluxo, Valor
 from ..parser_java import Expr, Metodo
 from ..schemas import Achado, Limitacao, ResultadoRegra
 from .base import Regra
@@ -88,11 +88,23 @@ class RegraFluxo(Regra):
 
     def analisar(self, metodo: Metodo, fluxo: ResultadoFluxo) -> ResultadoRegra:
         achados: list[Achado] = []
-        limitacoes = [
-            Limitacao(regra=self.id, metodo=metodo.nome, linha=linha, motivo=motivo)
-            for linha, motivo in fluxo.limitacoes
-        ]
         ctx = self.contexto(metodo)
+        # Construção não analisada só é limitação desta regra se esconde um DESTINO dela.
+        # Variáveis escritas lá dentro já viram desconhecidas no fluxo e, se chegarem a um
+        # destino visível, geram a limitação "origem do argumento" mais abaixo. (A SQLI001
+        # usa o critério mais amplo: toda construção não analisada é limitação.)
+        limitacoes: list[Limitacao] = []
+        for ins in metodo.instrucoes:
+            if ins.tipo != "controle":
+                continue
+            for e in ins.chamadas:
+                cega = ChamadaObservada(e, DESCONHECIDO if e.receptor is not None else None,
+                                        tuple(DESCONHECIDO for _ in e.args))
+                if self.alvos(cega, ctx) is not None:
+                    limitacoes.append(Limitacao(
+                        regra=self.id, metodo=metodo.nome, linha=ins.linha,
+                        motivo=f"construção '{ins.construcao}' não analisada contém destino {e.texto}"))
+                    break
         for chamada in fluxo.chamadas:
             valores = self.alvos(chamada, ctx)
             if valores is None:

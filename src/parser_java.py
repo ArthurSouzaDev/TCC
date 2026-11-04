@@ -271,6 +271,12 @@ def _converter_expr(no: Node) -> Expr:
             receptor=_converter_expr(objeto) if objeto is not None else None,
             args=tuple(_converter_expr(a) for a in argumentos.named_children),
         )
+    if tipo == "array_creation_expression":
+        # `new T[]{a, b}`: tratado como concatenação dos elementos (externo se algum for externo)
+        valor = no.child_by_field_name("value")
+        return _converter_expr(valor) if valor is not None else Expr("outro", linha, texto)
+    if tipo == "array_initializer":
+        return Expr("concat", linha, texto, partes=tuple(_converter_expr(c) for c in no.named_children))
     if tipo == "object_creation_expression":
         # `new X(args)` vira uma chamada de nome "new X" (sem receptor), de modo que o
         # motor de fluxo a registre sem alteração. O nome é o último segmento do tipo.
