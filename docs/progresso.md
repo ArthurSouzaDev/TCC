@@ -37,3 +37,12 @@
 - **Verificações executadas e evidências:** 3.8-flash: 503 em 4 tentativas; 3.5-flash: ok, ID válido, 7,1 s. Evidência de M4 atendida (explicação vinculada a ID existente; falha da API mantém relatório).
 - **Pendências ou bloqueios:** 3.8-flash sobrecarregado; `.env` ainda no 3.8; revisão humana da IA precisa de mais relatórios com achados.
 - **Próxima tarefa:** M6 (análise dos 98 parciais, documentação, README).
+
+## 2026-11-03 (M6)
+
+- **Marco e objetivo da sessão:** M6, análise de erros e documentação. Modelo da IA alterado para `gemini-3.5-flash` no `.env` (usuário).
+- **Arquivos alterados e commit:** `tools/analise_erros.py`, `resultados/2026-11-03_avaliacao_final/analise_erros.md`, `docs/{limitacoes,decisoes,progresso}.md`, `README.md`.
+- **Verificações executadas e evidências:** análise gerada a partir do relatório real (100 arquivos); README conferido contra os comandos existentes.
+- **Informações relatadas ainda não verificadas:** aprovação do orientador do recorte; comandos do README em instalação limpa (será o M7).
+- **Pendências ou bloqueios:** cobertura 2% e 0/50 vulneráveis detectados; decidir com o orientador se amplia o suporte a `if`/`while` ou muda o corpus. Revisão humana da IA ainda não feita.
+- **Próxima tarefa:** M7 (instalação limpa e ensaio), com modo sem API e caso não suportado na demonstração.

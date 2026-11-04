@@ -76,3 +76,9 @@ Outros erros e ocorrências do dia:
 - **Decisão:** usar `gemini-3.5-flash` enquanto o 3.8 estiver sobrecarregado (a escolha final do modelo segue pendente para o piloto de interpretação do M4, com mais casos). O `.env` do usuário ainda aponta para `gemini-3.8-flash`.
 - Observação: o texto saiu com acentos corrompidos apenas no terminal do Windows (cp1252); o JSON gravado está em UTF-8 correto.
 - Verificação adicional pendente: o piloto tem 1 achado só; a qualidade das explicações precisa ser avaliada em mais relatórios (M5, revisão humana), o que depende de casos com achados (ver cobertura de 2%).
+
+## 2026-11-03 · M6: análise de erros, documentação e README
+- `tools/analise_erros.py` classifica as limitações da execução; saída em `resultados/2026-11-03_avaliacao_final/analise_erros.md`. Resultado: 98 parciais; `if` aparece em 79 arquivos e é a primeira limitação em 75; `while` 14, `switch` 13, `for` 9; destinos com consulta de origem indeterminada em `execute` (19), `prepareStatement` (18), `executeUpdate` (11), `addBatch` (10).
+- **Achado importante:** o scanner não sinalizou nenhum dos 50 casos vulneráveis da amostra (todos parciais). Não há FP/FN porque nenhum caso foi concluído como negativo errado. É resultado do recorte, não bug de medição, e vai para o texto do TCC como limitação principal.
+- Novo `docs/limitacoes.md` (regras, fontes, destinos, construções suportadas, limitações). README atualizado (estado, stack, instruções reais de instalação/execução, como reproduzir a avaliação).
+- Ainda **sem** decisão do orientador sobre o recorte. Corte de escopo previsto no plano ainda não aplicado.

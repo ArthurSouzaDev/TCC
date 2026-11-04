@@ -1,0 +1,24 @@
+# Regras, construções suportadas e limitações (estado em 03/11/2026)
+
+## Regras
+Só **SQLI001** (CWE 89), versão 0.1.0. Especificação em `contrato_SQLI001.md`; implementação em `src/regras/sqli.py`.
+
+## Fontes e destinos
+- Fontes: `getParameter`, `getParameterValues`, `getHeader`, `getCookies`, `getQueryString`.
+- Destinos: `execute`, `executeQuery`, `executeUpdate`, `executeLargeUpdate`, `addBatch`, `prepareStatement` (1º argumento).
+- Não reconhecidos: `JdbcTemplate` (`query`, `queryForObject`, `update`...), `createQuery`/`createNativeQuery` (JPA/Hibernate) e outros frameworks.
+
+## Construções Java suportadas
+Declaração e atribuição de variáveis locais, cópia, concatenação com `+` e `+=`, chamadas de método, `try` sem recursos (corpo linear), parênteses e casts.
+
+## Limitações conhecidas
+1. **Fluxo apenas linear dentro de um método.** `if`, `for`, `while`, `do`, `switch`, `try-with-resources` e `synchronized` não são percorridos: o arquivo vira `parcial` e variáveis escritas lá dentro viram desconhecidas.
+2. **Sem análise entre métodos/arquivos**, campos de classe ou parâmetros: valores de lá são desconhecidos.
+3. **Ternário, chamadas de método de string (`trim`, `format`...), arrays, coleções e `new`** resultam em valor desconhecido.
+4. **Sem análise de tipos:** destinos são reconhecidos só pelo nome do método (possível falso positivo em classes não JDBC com método homônimo).
+5. **Fontes e destinos por lista fixa.**
+6. **`catch`/`finally` não são analisados**, só invalidam variáveis escritas.
+7. **Parcial nunca significa seguro.** Um arquivo `parcial` sem achado não foi concluído como seguro.
+
+## Evidência no Benchmark (OWASP Benchmark 1fa16b8, CWE 89)
+Ver `resultados/2026-11-03_avaliacao_final/analise_erros.md`. Em 100 casos: 2 concluídos (2%), 98 parciais; **em 79 deles há ao menos um `if`**, em 14 `while`, em 13 `switch`, em 9 `for`; em 19 o destino `execute` e em 18 `prepareStatement` receberam consulta de origem indeterminada (ternários e métodos auxiliares). Nenhum FP ou FN, porque nenhum caso vulnerável foi concluído: o scanner **não sinalizou nenhum dos 50 casos vulneráveis** (todos parciais). Esse é um resultado negativo real do recorte do TCC 1, não um erro de medição.

@@ -4,7 +4,7 @@ Scanner estático **próprio**, escrito em Python, que sinaliza possíveis casos
 
 Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 
-> **Estado em 20/10/2026:** fase de planejamento e fundação. Nenhum parser, regra, teste ou integração com IA foi implementado ainda. As seções "Como executar" e "Stack" descrevem o que está **planejado**, não o que já funciona.
+> **Estado em 03/11/2026:** scanner SQLI001 sem IA, relatório JSON/CSV, avaliador, interpretação por IA (Gemini) e interface Streamlit implementados e testados (`pytest`). **Resultado no OWASP Benchmark: cobertura de 2% (2/100 casos concluídos)**, por causa do recorte linear (ver [docs/limitacoes.md](docs/limitacoes.md)). Marcos M1 a M5 em andamento; M6 (documentação) iniciado.
 
 ---
 
@@ -65,11 +65,11 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 | Camada | Tecnologia | Status |
 |---|---|---|
 | Linguagem | Python 3 | Planejado |
-| Parsing de Java | Biblioteca a escolher no piloto do M1 (candidatos a testar: `javalang`, `tree-sitter` com gramática Java) | **Pendente** |
+| Parsing de Java | `tree-sitter` + `tree-sitter-java` (escolhido no piloto; ver `docs/decisoes.md`) | Implementado |
 | Esquemas e validação | Pydantic | Planejado |
 | Interface | Streamlit (local) | Planejado |
 | Formatos de saída | JSON (relatório), CSV (avaliação) | Planejado |
-| IA para interpretação | Gemini via API (candidato; modelo, limites e custos não testados) | **Pendente** |
+| IA para interpretação | Gemini via `google-genai`; modelo em `GEMINI_MODEL` (validado com `gemini-3.5-flash`) | Implementado (validado em 1 caso) |
 | Testes | pytest | Planejado |
 | Versionamento | Git | Planejado |
 | Dados de avaliação | OWASP Benchmark Java, commit fixado, filtro CWE 89 | Planejado |
@@ -206,29 +206,29 @@ Scanner e IA são avaliados **separadamente**.
 - Prompt, modelo, entrada, saída bruta, tempo e consumo registrados.
 - Métricas de detecção pertencem ao scanner, nunca à IA.
 
-## Como executar (planejado)
+## Como executar
 
-Ambiente inicial no Windows (em macOS ou Linux, use `python3` e `.venv/bin/python`):
+Windows (em macOS ou Linux, use `python3` e `.venv/bin/python`):
 
 ```bash
 py -m venv .venv
-.venv\Scripts\python.exe -m pip install --upgrade pip
-.venv\Scripts\python.exe -m pip install pydantic streamlit pytest
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-A biblioteca de parsing será instalada após o piloto de seleção, e o SDK da IA só na etapa de interpretação.
-
-Uso previsto (comandos ainda não implementados):
-
 ```bash
-# Só o scanner, sem IA
-.venv\Scripts\python.exe -m src.scanner exemplos_dev/ --saida resultados/
+# Só o scanner, sem IA e sem internet
+.venv\Scripts\python.exe -m src.scanner exemplos_dev/ --saida resultados/minha_execucao
+
+# Testes
+.venv\Scripts\python.exe -m pytest
 
 # Interface completa
 .venv\Scripts\streamlit.exe run app.py
 ```
 
-A chave de API ficará em `.env` (fora do Git). Sem chave, o scanner e o relatório técnico continuam funcionando.
+**IA (opcional):** copie `.env.example` para `.env` e preencha `GEMINI_API_KEY` e `GEMINI_MODEL`. O `.env` nunca vai para o Git. Sem chave, o scanner e o relatório técnico funcionam normalmente.
+
+**Benchmark (avaliação):** `git clone https://github.com/OWASP-Benchmark/BenchmarkJava dados/benchmark/BenchmarkJava`, depois `git -C dados/benchmark/BenchmarkJava checkout 1fa16b84f77a438a7b7c929f0e67b947b0766861`. Avaliação: `python tools/piloto_benchmark.py --n 50 --semente 2026 --excluir resultados/2026-11-03_piloto/metricas.json --saida resultados/<pasta>` e `python tools/analise_erros.py resultados/<pasta>`.
 
 ## Visão futura
 
