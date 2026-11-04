@@ -38,3 +38,8 @@ Causas (contagem de limitações): `if` (23), `while` (3), `switch` (2), `for` (
 Isto é o risco "poucos casos do Benchmark dentro do suporte" do plano. As respostas previstas são declarar a cobertura com transparência e discutir o recorte com o orientador. **Nenhuma regra foi alterada para cobrir o piloto**, para preservar a separação entre desenvolvimento e avaliação.
 
 Decisão pendente (do autor): (a) manter o recorte e reportar cobertura ~0% no Benchmark, avaliando as métricas em `exemplos_dev/` e em casos próprios; (b) ampliar o suporte (tratar `if`/ternário de forma conservadora, ou fluxo entre ramos) e reamostrar; (c) trocar o corpus de avaliação por um conjunto compatível com fluxo linear. Atenção: ajustar o scanner olhando os casos do piloto contamina a amostra; se (b), sortear uma amostra nova e disjunta para a avaliação final.
+
+## 2026-11-03 · M4: interpretador de IA
+- Implementado com cliente injetável (`src/interpretador_ia.py`); validação de IDs inventados/duplicados, retry limitado, falha da API devolve `status="falha"` e o relatório segue intacto. Testado com cliente falso (5 testes).
+- **Não verificado:** a integração real com o Gemini (`cliente_gemini`). A página de documentação consultada trouxe nomes de modelo e endpoint inconsistentes com o esperado; conferir manualmente SDK, saída estruturada, limites e preços antes de usar. Preços/free tier lidos na página (não confirmados): modelos Flash-Lite com camada gratuita; o free tier pode usar os dados para melhorar produtos do Google.
+- Modelo de IA: pendente (escolher após piloto com chave real).

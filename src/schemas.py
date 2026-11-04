@@ -72,3 +72,29 @@ class RelatorioExecucao(Modelo):
         "Análise estática própria, limitada a fluxo linear dentro de um método.",
         "Estado 'parcial' ou ausência de achados NÃO significa código seguro.",
     ]
+
+
+class Explicacao(Modelo):
+    id_achado: str
+    explicacao: str
+    correcao_sugerida: str | None = None
+
+
+class RespostaIA(Modelo):
+    """Formato exigido da resposta da IA."""
+
+    explicacoes: list[Explicacao]
+
+
+class Interpretacao(Modelo):
+    """Resultado da interpretação; o relatório original nunca é alterado."""
+
+    status: str  # "ok" | "parcial" | "falha"
+    modelo: str
+    explicacoes: list[Explicacao] = []
+    rejeitadas: list[str] = []  # motivos (IDs inventados/duplicados)
+    erro: str | None = None
+    tempo_s: float = 0.0
+    tentativas: int = 0
+    prompt: str = ""
+    saida_bruta: str = ""
