@@ -21,3 +21,10 @@
 - **Pendências ou bloqueios:** billing/chave da API; sem ela não há explicações reais nem revisão humana da IA; cobertura 2% a discutir com o orientador.
 - **Próxima tarefa:** resolver API; M6 (análise de erros, documentação, README).
 - **Mudanças no escopo ou cronograma:** nenhuma além do atraso já registrado.
+
+## 2026-11-03 (validação do modelo)
+
+- **Marco e objetivo da sessão:** M4, validar chamada real com `gemini-3.5-flash`.
+- **Verificações executadas e evidências:** mesma falha 403 (projeto sem free tier). Cronologia completa em `decisoes.md`.
+- **Pendências ou bloqueios:** billing ou chave de outro projeto.
+- **Próxima tarefa:** reteste após a chave; M6 em paralelo.

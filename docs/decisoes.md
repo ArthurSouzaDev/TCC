@@ -49,3 +49,21 @@ Decisão pendente (do autor): (a) manter o recorte e reportar cobertura ~0% no B
 - Integração Gemini: o schema do Pydantic (`additionalProperties`) é recusado pela API; usado schema simples em `SCHEMA_GEMINI`, validação estrita continua local. Com a correção a requisição é aceita, mas a chamada retorna **403: "free tier is not available for this project"** (modelo `gemini-3.8-flash` do `.env`). É preciso ativar billing no projeto da chave, ou usar chave de outro projeto/outro modelo. Plano: "testar outro modelo por API; o scanner segue sem IA".
 - Avaliação final do scanner (amostra fixada: 50 vulneráveis + 50 seguros, semente 2026, disjunta do piloto; `resultados/2026-11-03_avaliacao_final/`): **cobertura 2% (2/100 concluídos, ambos TN); 98 parciais**. TP=FP=FN=0; precisão, recall e F1 indefinidos. Nenhuma regra foi ajustada com base nesses casos.
 - Revisão humana da IA (20 relatórios): **não feita**, bloqueada pela API e porque o Benchmark gerou 0 achados; só `exemplos_dev` tem achado.
+
+## 2026-11-03 · Registro de erros e tentativas (API Gemini)
+Cronologia, para o texto do TCC e para não repetir tentativas:
+
+| # | Tentativa | Resultado | Causa / ação |
+|---|---|---|---|
+| 1 | `gemini-3.8-flash`, `response_schema=RespostaIA` (Pydantic) | 400 INVALID_ARGUMENT: `Unknown name "additional_properties"` | O modelo Pydantic usa `extra="forbid"`, que gera `additionalProperties`; a API recusa. **Correção:** `SCHEMA_GEMINI` simples em `src/interpretador_ia.py`; validação estrita segue local (`RespostaIA`). |
+| 2 | `gemini-3.8-flash`, schema simples | 403 PERMISSION_DENIED: "free tier is not available for this project" | Restrição do **projeto** da chave (exige billing), não do modelo. |
+| 3 | `gemini-3.5-flash` (usuário trocou no `.env`) | Mesmo 403, ~0,5 s | Confirma que a causa é o projeto/billing. Trocar de modelo não resolve. |
+
+Outros erros e ocorrências do dia:
+- Comando de shell com heredocs aninhados falhou com "unexpected EOF" e não gravou nada; refeito com a ferramenta de escrita (sem perda).
+- Consulta à documentação do Gemini (`ai.google.dev`) redirecionou para `aistudio.google.com` e trouxe nomes de modelo e endpoint inconsistentes (`interactions.create`); não foi usada como fonte para fixar o SDK. O SDK efetivamente usado é `google-genai` 2.34.0, validado por execução real (requisição aceita).
+- O snapshot inicial indicava a branch `ArthurSouzaDev/staghorn`, mas a worktree estava em `ArthurSouzaDev/login-flow`; a branch `staghorn` não existia. Confirmado com o usuário e criada a partir de `login-flow` (mesmo commit base `82cf7d5`).
+- Caminhos temporários (`%TEMP%`) apareciam nos relatórios do piloto; corrigido usando `resultados/tmp/amostra_piloto` (fora do Git).
+- `exemplos_dev/01_concatenado.java` tinha o rótulo da fonte na linha errada (6 em vez de 7); corrigido.
+
+**Estado:** chamada real à IA ainda não obteve resposta; explicações reais e revisão humana da IA permanecem pendentes até haver billing ou chave de outro projeto.
