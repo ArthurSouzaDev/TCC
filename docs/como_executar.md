@@ -205,7 +205,7 @@ Resultado em 04/11/2026: `117 passed` (~4 s). Os testes não usam a internet nem
    ```
 3. O `.env` está no `.gitignore`: **nunca** o envie ao Git nem o cole em relatórios.
 
-Modelo: o projeto foi validado com `gemini-3.5-flash` (uma explicação real, 7,1 s). O `gemini-3.8-flash` respondeu 503 nas três tentativas feitas em 03/11/2026. A escolha final do modelo segue pendente (`docs/decisoes.md`).
+Modelo: **use `GEMINI_MODEL=gemini-3.5-flash`** (modelo final do projeto, decidido em 12/11/2026; ver `docs/decisoes.md`). Com ele foram geradas 15 explicações reais na revisão da IA. O `gemini-3.8-flash` respondeu 503 nas três tentativas feitas em 03/11/2026.
 
 A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto "free" sem permissão gerou 403 durante o desenvolvimento.
 
@@ -215,6 +215,7 @@ A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto 
 |---|---|---|
 | `RuntimeError: defina GEMINI_API_KEY e GEMINI_MODEL no .env` (verificado) | Variáveis ausentes ou vazias | Criar/preencher o `.env` na raiz do projeto. A interface mostra isso como aviso; o relatório continua válido. |
 | `403 PERMISSION_DENIED` ("free tier is not available for this project") | A chave pertence a um projeto sem acesso (ex.: conta free incorreta) | Usar chave de outro projeto/conta com acesso. Trocar de modelo **não** resolve. |
+| `429 RESOURCE_EXHAUSTED` (`...PerMinute...FreeTier` ou `...PerDay...FreeTier`) | Chave na camada gratuita: 5 requisições por minuto e 20 por dia | Esperar o tempo indicado em `retryDelay` (por minuto) ou o dia seguinte (por dia). O interpretador não repete chamadas em 429 para não gastar cota. Para mais volume, ativar billing no projeto da chave. |
 | `503 UNAVAILABLE` ("high demand") | Servidor sobrecarregado (transitório) | Esperar e tentar de novo, ou trocar `GEMINI_MODEL` para outro modelo. |
 | `400 INVALID_ARGUMENT` | Requisição recusada pela API (ocorreu quando o schema Pydantic era enviado; já corrigido com `SCHEMA_GEMINI`) | Se reaparecer após mexer em `src/interpretador_ia.py`, verifique o schema enviado. |
 | Status `falha` na interpretação | Timeout, cota, rede ou resposta fora do formato (2 tentativas, 1 s de espera) | O relatório técnico **não é afetado**; tente de novo mais tarde. |
@@ -222,7 +223,7 @@ A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto 
 
 Na interface, quando não há achado, o botão "Pedir explicação" fica desabilitado (a IA não tem o que explicar).
 
-**Não verificado neste guia:** a chamada real à IA (não executada por falta de chave nesta tarefa). O histórico das tentativas reais está em `docs/decisoes.md` e um exemplo de resposta gravada em `resultados/2026-11-03_piloto_ia/interpretacao_gemini-3.5-flash.json`.
+**Verificado em 12/11/2026:** chamadas reais com `gemini-3.5-flash` via `tools/revisao_ia.py` (15 de 20 com sucesso; falhas por 429 e 503, tratadas sem afetar os relatórios). O histórico das tentativas reais está em `docs/decisoes.md` e um exemplo de resposta gravada em `resultados/2026-11-03_piloto_ia/interpretacao_gemini-3.5-flash.json`.
 
 ---
 

@@ -1,9 +1,16 @@
-# Regras, construções suportadas e limitações (estado em 03/11/2026)
+# Regras, construções suportadas e limitações (estado em 12/11/2026)
 
 ## Regras
-Só **SQLI001** (CWE 89), versão 0.1.0. Especificação em `contrato_SQLI001.md`; implementação em `src/regras/sqli.py`.
+11 regras registradas em `src/regras/` (contrato de cada uma em `docs/contrato_<ID>.md`):
 
-## Fontes e destinos
+| Tipo | Regras |
+|---|---|
+| Fluxo (fonte → destino) | SQLI001 (CWE 89), XSS001 (79), CMDI001 (78), PATH001 (22), LDAPI001 (90), XPATH001 (643), TRUST001 (501) |
+| Padrão (uso inseguro) | HASH001 (328), WEAKRAND001 (330), CRYPTO001 (327), COOKIE001 (614, ausência de `setSecure(true)`) |
+
+As seções abaixo descrevem primeiro a SQLI001 (recorte original, base do motor de fluxo); as limitações de fluxo valem para todas as regras de fluxo. As regras acrescentadas têm seções próprias no fim. Resultados consolidados: `relatorio_avaliacao.md`.
+
+## SQLI001: fontes e destinos
 - Fontes: `getParameter`, `getParameterValues`, `getHeader`, `getCookies`, `getQueryString`.
 - Destinos: `execute`, `executeQuery`, `executeUpdate`, `executeLargeUpdate`, `addBatch`, `prepareStatement` (1º argumento).
 - Não reconhecidos: `JdbcTemplate` (`query`, `queryForObject`, `update`...), `createQuery`/`createNativeQuery` (JPA/Hibernate) e outros frameworks.

@@ -1,11 +1,17 @@
 {
-  "status": "falha",
+  "status": "ok",
   "modelo": "gemini-3.5-flash",
-  "explicacoes": [],
+  "explicacoes": [
+    {
+      "id_achado": "F-0001",
+      "explicacao": "No método doPost, na linha 69, foi identificado pela regra CRYPTO001 (CWE-327) o uso de um algoritmo de cifra fraco ou descontinuado (DES) no destino javax.crypto.Cipher.getInstance(\"DES/CBC/PKCS5Padding\").",
+      "correcao_sugerida": null
+    }
+  ],
   "rejeitadas": [],
-  "erro": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://ai.google.dev/gemini-api/docs/rate-limits.\\nPlease retry in 17h11m22.865187414s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://ai.google.dev/gemini-api/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '61882s'}]}}",
-  "tempo_s": 18.284,
-  "tentativas": 3,
+  "erro": null,
+  "tempo_s": 45.059,
+  "tentativas": 2,
   "prompt": "Você explica achados de um scanner estático de SQL Injection para um estudante. Use SOMENTE as informações do relatório JSON abaixo. Não invente achados, linhas ou código. Para cada achado, devolva uma explicação curta e, se couber, uma correção sugerida (consulta parametrizada). Responda em JSON no formato {\"explicacoes\":[{\"id_achado\":\"F-0001\",\"explicacao\":\"...\",\"correcao_sugerida\":\"...\"}]}. Use apenas ids de achado existentes no relatório. Arquivos 'parcial' ou sem achados NÃO significam código seguro.\n\nRELATÓRIO:\n{\n  \"execucao_id\": \"20261103T235102\",\n  \"iniciado_em\": \"2026-11-03T23:51:02-03:00\",\n  \"versao_scanner\": \"0.1.0\",\n  \"versoes_regras\": [\n    \"CRYPTO001@0.1.0\"\n  ],\n  \"entrada\": \"resultados/tmp/amostra_cwe327/BenchmarkTest00124.java\",\n  \"arquivos\": [\n    {\n      \"arquivo\": \"resultados/tmp/amostra_cwe327/BenchmarkTest00124.java\",\n      \"hash_arquivo\": \"sha256:9bfe2ea663b598ae9e6fafb44d871db8dd69478a2647fbdbbdf17e498ae012c2\",\n      \"estado\": \"concluido\",\n      \"regras_executadas\": [\n        \"CRYPTO001@0.1.0\"\n      ],\n      \"achados\": [\n        {\n          \"id\": \"F-0001\",\n          \"regra\": \"CRYPTO001\",\n          \"cwe\": 327,\n          \"metodo\": \"doPost\",\n          \"linhas\": [\n            69\n          ],\n          \"fonte\": \"(regra de padrão: sem fonte externa)\",\n          \"destino\": \"javax.crypto.Cipher.getInstance(\\\"DES/CBC/PKCS5Padding\\\") (linha 69)\",\n          \"percurso\": [],\n          \"evidencia\": \"javax.crypto.Cipher.getInstance(\\\"DES/CBC/PKCS5Padding\\\")\",\n          \"motivo\": \"Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding.\"\n        }\n      ],\n      \"limitacoes\": [],\n      \"erro\": null\n    }\n  ],\n  \"cobertura\": {\n    \"total\": 1,\n    \"concluido\": 1,\n    \"parcial\": 0,\n    \"erro_parsing\": 0,\n    \"nao_suportado\": 0,\n    \"erro_interno\": 0\n  },\n  \"limitacoes_gerais\": [\n    \"Análise estática própria, limitada a fluxo linear dentro de um método.\",\n    \"Estado 'parcial' ou ausência de achados NÃO significa código seguro.\"\n  ]\n}",
-  "saida_bruta": ""
+  "saida_bruta": "{\"explicacoes\":[{\"id_achado\":\"F-0001\",\"explicacao\":\"No método doPost, na linha 69, foi identificado pela regra CRYPTO001 (CWE-327) o uso de um algoritmo de cifra fraco ou descontinuado (DES) no destino javax.crypto.Cipher.getInstance(\\\"DES/CBC/PKCS5Padding\\\").\"}]}"
 }

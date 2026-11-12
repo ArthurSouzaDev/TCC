@@ -21,6 +21,17 @@ Entrega: **15/12/2026**. Restam 6 semanas (~14 h por semana, ~84 h).
 
 O trabalho dos marcos M8 a M10 (Fases A e B) e o XSS foram **executados antes das datas previstas** por agentes em paralelo: 11 regras, 116 testes. O M11 (revisão humana da IA) e a aprovação do orientador seguem pendentes. Resultados e ressalvas no README (seção 'Regras implementadas e resultados'). As datas dos marcos abaixo ficam como referência original.
 
+## Atualização de 12/11/2026
+
+| Marco | Estado |
+|---|---|
+| M7 | Feito (instalação limpa validada duas vezes); falta cronometrar a demonstração com o autor apresentando |
+| M8 a M10 | Feitos (11 regras, 117 testes); **aprovação do orientador não registrada** (prazo do plano: 10/11) |
+| M11 | Explicações da IA: 15 de 20 geradas com `gemini-3.5-flash`; 5 bloqueadas pela cota diária gratuita. **Classificação humana não feita** |
+| M12 | Documentação atualizada (README, limitações, guia, demonstração); `relatorio_avaliacao.md` e `analise_erros.md` por regra gerados. Falta: tag final, após revisão humana e aprovação |
+
+Modelo de IA final decidido: **`gemini-3.5-flash`**.
+
 ## Mudanças em relação ao plano original
 
 1. **Novas vulnerabilidades entram no TCC 1.1**, em fases (A, B e C do roadmap), **condicionadas à aprovação do orientador**. XSS (Fase C): **antecipado em 03/11/2026 por decisão do autor** (ver `decisoes/xss.md`); a regra XSS001 já foi implementada (cobertura 0% no Benchmark). O tratamento de contexto de saída fica para o TCC 2.
@@ -71,14 +82,14 @@ A detecção própria nunca é trocada por detecção via IA. Se a aprovação d
 | Regras de padrão também têm cobertura baixa | Piloto de HASH001 com cobertura < 50% | Documentar; não ampliar escopo; discutir com o orientador |
 | Regra de ausência (COOKIE001) exige rastrear objetos | M9 sem teste passando em 20/11 | Cortar COOKIE001 |
 | Falso positivo por falta de análise de tipos (`Random`, `Cipher`) | FP alto no piloto | Registrar como limitação; avaliar rastrear o tipo declarado |
-| API de IA instável (503 no `gemini-3.8-flash`) | Erro em M11 | Usar `gemini-3.5-flash`; relatório técnico segue sem IA |
+| API de IA instável (503) ou cota gratuita (429: 5/min, 20/dia) | Erro em M11 | `tools/revisao_ia.py` é retomável e refaz só as falhas; relatório técnico segue sem IA |
 | Semana com menos de 10 h | Ponto de controle de domingo | Aplicar o próximo corte da lista acima |
 
 ## Decisões pendentes
 
 - [ ] Orientador aprovar o recorte original (fluxo linear em um método) **e a antecipação do XSS**, já implementado
 - [ ] Orientador aprovar a inclusão das Fases A e B no TCC 1.1
-- [ ] Escolher o modelo de IA final (hoje `gemini-3.5-flash`)
+- [x] Escolher o modelo de IA final: **`gemini-3.5-flash`** (12/11/2026)
 - [ ] Definir o tamanho da amostra final por regra após cada piloto
 
 ## Como usar o diário de progresso

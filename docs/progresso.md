@@ -106,3 +106,14 @@
 - **Informações relatadas ainda não verificadas:** interface em navegador; aprovação do orientador; por que a quota cita `gemini-3.6-flash`.
 - **Pendências ou bloqueios:** chave de API em Free Tier (20 req/dia): 12 das 20 explicações da revisão faltam; revisão humana; demonstração cronometrada; orientador; motor de fluxo (#20); tag final.
 - **Próxima tarefa:** após billing/cota, rodar `tools/revisao_ia.py` de novo (retoma só as falhas); revisor humano preenche a planilha.
+
+## 2026-11-12
+
+- **Marco e objetivo da sessão:** M11/M12: fixar o modelo de IA, retomar a revisão da IA e atualizar a documentação.
+- **Decisões confirmadas:** modelo final `gemini-3.5-flash` (usuário).
+- **Arquivos alterados e commit:** `README.md`, `docs/{limitacoes,como_executar,demonstracao,Plano_de_Marcos_TCC1.1,decisoes,progresso}.md`, `resultados/2026-11-04_revisao_ia/` (interpretações e planilha).
+- **Verificações executadas e evidências:** `pytest` 117 passed; `tools/revisao_ia.py` rodado duas vezes (15 de 20 com explicação); scanner em `exemplos_dev/` (62 arquivos, 26 achados, todas as 11 regras com achado), confirmando o novo passo da demonstração.
+- **Informações relatadas ainda não verificadas:** aprovação do orientador; por que a quota cita `gemini-3.6-flash`.
+- **Pendências ou bloqueios:** 5 explicações (cota diária); classificação humana da planilha; cronometrar a demonstração; aprovação do orientador; tag final.
+- **Próxima tarefa:** rodar `tools/revisao_ia.py` em outro dia; o autor preenche a planilha.
+- **Mudanças no escopo ou cronograma:** nenhuma.

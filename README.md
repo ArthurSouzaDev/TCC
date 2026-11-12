@@ -1,10 +1,10 @@
-# Scanner SQLi Java com interpretação por IA
+# Scanner de vulnerabilidades Java com interpretação por IA
 
-Scanner estático **próprio**, escrito em Python, que sinaliza possíveis casos de **SQL Injection (CWE 89)** em código Java. Ele gera um relatório técnico estruturado, e uma IA lê esse relatório para explicar os achados em linguagem acessível.
+Scanner estático **próprio**, escrito em Python, que sinaliza possíveis vulnerabilidades em código Java: começou por **SQL Injection (CWE 89)** e hoje tem 11 regras (injeções, XSS, criptografia, hash e aleatoriedade fracos, cookie sem `Secure`). Ele gera um relatório técnico estruturado, e uma IA lê esse relatório para explicar os achados em linguagem acessível.
 
 Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 
-> **Estado em 03/11/2026:** scanner próprio com 11 regras (SQLI001, XSS001 e Fases A/B) sem IA, relatório JSON/CSV, avaliador, interpretação por IA (Gemini) e interface Streamlit implementados e testados (`pytest`). **Resultado no OWASP Benchmark: cobertura de 2% (2/100 casos concluídos)**, por causa do recorte linear (ver [docs/limitacoes.md](docs/limitacoes.md)). Marcos M1 a M7 do plano original concluídos; plano ampliado em [docs/Plano_de_Marcos_TCC1.1.md](docs/Plano_de_Marcos_TCC1.1.md). Guia passo a passo: [docs/como_executar.md](docs/como_executar.md).
+> **Estado em 12/11/2026:** scanner próprio com 11 regras (SQLI001, XSS001 e Fases A/B) sem IA, relatório JSON/CSV, avaliador, interpretação por IA (modelo final: `gemini-3.5-flash`) e interface Streamlit implementados e testados (117 testes no `pytest`). **Resultado no OWASP Benchmark:** regras de padrão analisam de 72% a 100% dos casos, sem erros nos casos analisados; regras de fluxo analisam de 0% a 2% (motor linear; ver [docs/limitacoes.md](docs/limitacoes.md)). Plano em vigor: [docs/Plano_de_Marcos_TCC1.1.md](docs/Plano_de_Marcos_TCC1.1.md). **Pendentes (dependem de pessoas):** aprovação do orientador do escopo ampliado, classificação humana das explicações da IA e cronometragem da demonstração. Guia passo a passo: [docs/como_executar.md](docs/como_executar.md).
 
 ---
 
@@ -69,10 +69,10 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 | Esquemas e validação | Pydantic | Implementado |
 | Interface | Streamlit (local) | Implementado |
 | Formatos de saída | JSON (relatório), CSV (avaliação) | Implementado |
-| IA para interpretação | Gemini via `google-genai`; modelo em `GEMINI_MODEL` (validado com `gemini-3.5-flash`) | Implementado (validado em 1 caso) |
+| IA para interpretação | Gemini via `google-genai`; modelo em `GEMINI_MODEL`; **modelo final: `gemini-3.5-flash`** (decisão de 12/11/2026) | Implementado; 15 de 20 explicações da revisão geradas |
 | Testes | pytest | Implementado |
 | Versionamento | Git | Implementado |
-| Dados de avaliação | OWASP Benchmark Java, commit fixado, filtro CWE 89 | Implementado |
+| Dados de avaliação | OWASP Benchmark Java, commit fixado, filtro por CWE de cada regra | Implementado |
 
 O parser fornece apenas a estrutura do código. Fontes, destinos, propagação e critérios de SQL Injection são implementados neste projeto.
 
@@ -90,7 +90,8 @@ scanner-sqli-java/
 │   ├── fluxo.py               # estado das variáveis: externa, conhecida, desconhecida
 │   ├── regras/
 │   │   ├── base.py            # interface Regra + registro REGRAS (regras plugáveis)
-│   │   └── sqli.py            # regra SQLI001: fontes, destinos, critérios
+│   │   ├── sqli.py            # regra SQLI001: fontes, destinos, critérios
+│   │   └── ...                # xss, cmdi, pathtraver, ldapi, xpathi, trustbound, hash, weakrand, crypto, cookie
 │   ├── config.py              # carrega o .env
 │   ├── scanner.py             # coordena arquivos e regras; roda sem IA (CLI: python -m src.scanner)
 │   ├── schemas.py             # modelos Pydantic do relatório e da explicação
@@ -105,14 +106,17 @@ scanner-sqli-java/
 │   └── benchmark/             # cópia do OWASP Benchmark (commit fixado), fora do desenvolvimento
 ├── resultados/                # relatórios gerados, métricas, revisões da IA
 └── docs/
-    ├── contrato_SQLI001.md    # contrato da primeira regra
+    ├── contrato_<ID>.md       # contrato de cada regra
+    ├── Plano_de_Marcos_TCC1.1.md  # plano em vigor
+    ├── relatorio_avaliacao.md # tabela de resultados no Benchmark
+    ├── limitacoes.md          # construções suportadas e limitações
     ├── decisoes.md            # decisões e justificativas (base do artigo do TCC 2)
     └── progresso.md           # registro de progresso por sessão
 ```
 
 `exemplos_dev/` (desenvolvimento) e `dados/benchmark/` (avaliação) ficam separados para que a avaliação não seja contaminada pelos ajustes das regras.
 
-## Primeira regra: SQLI001 (rascunho)
+## Primeira regra: SQLI001
 
 > Sinalizar **possível** SQL Injection quando, dentro de um único método, um valor vindo de uma **fonte externa reconhecida** alcança, por atribuição, cópia ou concatenação, a **string de consulta** passada a um **destino SQL reconhecido**.
 
@@ -139,7 +143,7 @@ PreparedStatement ps = conn.prepareStatement("SELECT * FROM users WHERE id = ?")
 ps.setString(1, id);
 ```
 
-O contrato completo ficará em `docs/contrato_SQLI001.md`.
+Contrato completo: `docs/contrato_SQLI001.md`. As demais regras seguem o mesmo modelo (`docs/contrato_<ID>.md`).
 
 ## Formato do relatório técnico
 
@@ -204,15 +208,16 @@ Estados possíveis por arquivo: `concluido`, `parcial`, `erro_parsing`, `nao_sup
 
 **Dentro do escopo**
 
-- SQL Injection (CWE 89) em um subconjunto documentado de Java.
+- SQL Injection (CWE 89) em um subconjunto documentado de Java (recorte original).
+- As 10 regras adicionais das Fases A, B e C (ver [Regras implementadas](#regras-implementadas-e-resultados-no-benchmark)), **condicionadas à aprovação do orientador**.
 - Fluxo linear dentro de um único método.
 - Registro explícito de construções não suportadas e análise parcial.
 - Interpretação por IA do relatório, preservando o original.
 
 **Fora do escopo (TCC 1)**
 
-- As demais vulnerabilidades do [roadmap](docs/roadmap_vulnerabilidades.md) (Fases A e B) **também foram implementadas em 03/11/2026**, ainda **sem aprovação do orientador** do escopo ampliado.
-- **XSS (CWE 79): decisão alterada em 03/11/2026.** Estava previsto para o TCC 2; o autor decidiu implementá-lo agora (regra XSS001, só saída HTML genérica, sem distinguir contexto). Decisão, riscos e resultados em [docs/decisoes/xss.md](docs/decisoes/xss.md). **Aprovação do orientador ainda pendente.** Cobertura no Benchmark: 0% (0/120 casos concluídos).
+- Contexto de saída no XSS (atributo, JavaScript, URL, CSS): a XSS001 trata só saída HTML genérica ([docs/decisoes/xss.md](docs/decisoes/xss.md)).
+- Junção de ramos (`if/else`, `switch`, ternário) e propagação por coleções no motor de fluxo (issue #20).
 - Fluxos entre métodos ou arquivos, laços e desvios arbitrários.
 - Hotspots, complexidade, duplicação, esforço de correção.
 - Correção automática, treinamento de modelo próprio.
@@ -225,7 +230,7 @@ O código analisado **nunca é executado**.
 
 Scanner e IA são avaliados **separadamente**.
 
-**Scanner**, com o OWASP Benchmark Java (commit fixado, CWE 89):
+**Scanner**, com o OWASP Benchmark Java (commit fixado, filtrado pelo CWE de cada regra):
 
 - Piloto com cerca de 20 casos; a amostra final é definida depois de medir a cobertura.
 - TP, FP, TN, FN, precisão, recall, F1 e taxa de falsos positivos, só nos casos com análise concluída.
@@ -236,11 +241,12 @@ Scanner e IA são avaliados **separadamente**.
 
 - Critérios: fidelidade, correção técnica, informações inventadas e clareza (atende / parcialmente / não atende, com justificativa).
 - Prompt, modelo, entrada, saída bruta, tempo e consumo registrados.
+- **Estado (12/11/2026):** 20 casos sorteados (5 por regra de padrão) em `resultados/2026-11-04_revisao_ia/`; 15 explicações geradas com `gemini-3.5-flash`, 5 bloqueadas pela cota diária gratuita da API (o script `tools/revisao_ia.py` refaz só as que falharam). A classificação humana na `planilha_revisao.csv` **ainda não foi feita**.
 - Métricas de detecção pertencem ao scanner, nunca à IA.
 
 ## Regras implementadas e resultados no Benchmark
 
-Estado em 04/11/2026: 11 regras registradas (`REGRAS`), 116 testes passando. Avaliação por regra, amostra final disjunta do piloto, nenhuma regra ajustada olhando a amostra final.
+Estado em 12/11/2026: 11 regras registradas (`REGRAS`), 117 testes passando. Avaliação por regra, amostra final disjunta do piloto, nenhuma regra ajustada olhando a amostra final.
 
 | Regra | CWE | Tipo | Cobertura final | TP/FP/TN/FN (casos avaliados) | Observação |
 |---|---|---|---|---|---|
@@ -307,38 +313,37 @@ A interface deve permitir escolher o **tipo de revisão**:
 Para isso, o motor de fluxo de dados (`fluxo.py`) é genérico, e cada vulnerabilidade é uma **regra plugável** registrada em `src/regras/`. Uma nova vulnerabilidade (XSS, por exemplo) entra como uma regra nova, com suas fontes, destinos e proteções, sem reescrever o scanner.
 
 ```python
-# src/regras/base.py  (esboço, ainda não implementado)
+# src/regras/base.py  (esboço simplificado; a implementação real está no arquivo)
 class Regra:
     id: str          # "SQLI001"
     cwe: int         # 89
     nome: str        # "SQL Injection"
     def analisar(self, metodo, fluxo) -> list[Achado]: ...
 
-REGRAS = {"SQLI001": RegraSQLi()}   # novas regras entram aqui
+REGRAS = {"SQLI001": RegraSQLi(), "XSS001": RegraXSS(), ...}   # novas regras entram aqui
 
 def escanear(arquivo, regras_escolhidas=None):
     regras = regras_escolhidas or REGRAS.keys()   # None = revisão geral
     ...
 ```
 
-**O que entra no TCC 1**
+**O que entra no TCC 1 (implementado)**
 
-- Estrutura de regras plugáveis desde o M2, com apenas SQLI001 registrada.
-- Seletor de revisão na interface, com só SQL Injection habilitado. A revisão geral informa quais regras estão disponíveis, por exemplo: *"Revisão geral: regras disponíveis SQLI001 (CWE 89)"*.
+- Estrutura de regras plugáveis, com as 11 regras registradas.
+- Seletor de revisão na interface (dedicada ou geral), que lê `REGRAS`. A revisão geral informa quais regras foram executadas.
 - O relatório registra quais regras foram executadas, porque "nenhum achado" só vale para o que foi verificado.
 - Entradas aceitas: código Java e, opcionalmente, um relatório JSON já gerado pelo scanner, para ser reinterpretado pela IA sem reescanear.
 
 **Trabalho futuro (TCC 2 ou depois)**
 
-- Novas vulnerabilidades como regras plugáveis, em fases, com avaliação por regra no OWASP Benchmark. Plano completo em [docs/roadmap_vulnerabilidades.md](docs/roadmap_vulnerabilidades.md):
-  - **Fase A (regras de padrão):** aleatoriedade fraca (CWE 330), hash fraco (CWE 328), criptografia fraca (CWE 327), cookie sem `Secure` (CWE 614).
-  - **Fase B (fluxo, reaproveitando `fluxo.py`):** injeção de comando (CWE 78), path traversal (CWE 22), injeção LDAP (CWE 90), injeção XPath (CWE 643), violação de limite de confiança (CWE 501).
-  - **Fase C:** XSS (CWE 79): **primeira versão (XSS001) já implementada** (ver acima); falta tratar o contexto de saída (HTML, atributo, JavaScript), não só fontes e destinos.
+- As Fases A, B e C do [roadmap](docs/roadmap_vulnerabilidades.md) já foram implementadas no TCC 1.1. Ficam para o TCC 2: melhorar o motor de fluxo (junção de ramos, coleções, análise entre métodos), que é o que limita as regras de fluxo a 0% a 2% no Benchmark, e tratar o contexto de saída no XSS.
 - Análise de logs de acesso ou tráfego de aplicações. É um problema diferente (detecção de ataques em tempo de execução), com técnicas, dados e avaliação próprios, e só entraria como objetivo separado.
 
 ## Plano e marcos
 
-O plano detalhado está no documento **"Plano de Marcos do TCC 1"**. Resumo:
+**Plano em vigor:** [docs/Plano_de_Marcos_TCC1.1.md](docs/Plano_de_Marcos_TCC1.1.md) (M7 a M12, novas vulnerabilidades). Os marcos do plano original abaixo foram todos concluídos antes das datas previstas.
+
+O plano original está no documento **"Plano de Marcos do TCC 1"** (`docs/Plano_de_Marcos_TCC1.pdf`). Resumo:
 
 | Marco | Período (2026) | Entrega | Horas |
 |---|---|---|---|

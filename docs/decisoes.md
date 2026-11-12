@@ -161,3 +161,11 @@ Não encontrado: arquivos faltando no clone, dependências fora do `requirements
 - Verificação automática auxiliar na planilha (`verif_auto_*`: ID válido e linhas citadas pertencem ao achado) **não substitui** a revisão humana. Nas 2 explicações lidas de relance, as linhas citadas existiam no achado.
 
 **Ainda não feito / dependente de pessoa:** revisão humana da IA; cronometrar a demonstração; aprovação do orientador; tag final de versão (adiada: M12 pede congelar após correções, revisão da IA e aprovação).
+
+## 2026-11-12 · Modelo de IA final e retomada da revisão da IA
+- **Decisão do autor:** o modelo final é **`gemini-3.5-flash`**. Motivos: único modelo validado com chamadas reais (piloto de 03/11 e revisão), enquanto o `gemini-3.8-flash` deu 503 em todas as tentativas. Fecha a decisão pendente do plano 1.1 e a issue #17.
+- **Revisão da IA retomada** (`tools/revisao_ia.py`, mesma pasta `resultados/2026-11-04_revisao_ia/`, mesma semente e mesmos 20 casos): de 8 passou para **15 explicações** com status `ok`. Na 1ª execução, 7 falhas: 3 × `503`, 1 × `504 DEADLINE_EXCEEDED`, 3 × `429` de limite **por minuto** (`GenerateRequestsPerMinutePerProjectPerModel-FreeTier`, valor 5). Na 2ª execução, 5 falhas: 4 × `429` de limite **por dia** (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`) e 1 × `429` por minuto. Faltam os casos 02, 09, 12, 18 e 19; rodar o mesmo comando em outro dia.
+- A quota continua citando `gemini-3.6-flash`, embora a requisição use `gemini-3.5-flash` (o registro de cada interpretação grava `gemini-3.5-flash`). Hipótese não verificada: o nome é um alias do lado do Google. Não muda o resultado.
+- A chave continua na camada gratuita (5 req/min, 20 req/dia).
+- A planilha (`planilha_revisao.csv`) foi regenerada; as colunas de avaliação humana seguem **em branco**. Pelo plano 1.1 (ordem de corte, item 3), a revisão pode ser feita com 10 relatórios se faltar tempo; já há 15 explicações disponíveis.
+- Documentação atualizada para o estado atual: README (título, estado, escopo, stack, visão futura, plano), `limitacoes.md` (cabeçalho com as 11 regras), `como_executar.md` (modelo final, erro 429), `demonstracao.md` (passo com regra de padrão e resultados consolidados), `Plano_de_Marcos_TCC1.1.md` (estado por marco).
