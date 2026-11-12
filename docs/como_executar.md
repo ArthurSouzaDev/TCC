@@ -94,7 +94,7 @@ Saída verificada:
 relatórios em resultados\tmp\minha_execucao
 ```
 
-A pasta de saída recebe `relatorio.json` (completo) e `relatorio.csv` (uma linha por arquivo). Sem `--saida`, só o resumo é impresso.
+A pasta de saída recebe `relatorio.json` (registro técnico), `relatorio.csv` (o mesmo relatório completo, em planilha) e `achados.csv` (tabela de triagem, uma linha por achado). Sem `--saida`, só o resumo é impresso.
 
 ### 2.2 Um arquivo só
 
@@ -175,9 +175,44 @@ O bloco `cobertura` conta quantos arquivos terminaram em cada estado (`total`, `
 - Mesmo `concluido` só vale para as regras listadas em `regras_executadas` e para as fontes e destinos conhecidos (lista fixa; frameworks como `JdbcTemplate` e JPA não são reconhecidos). Ver `docs/limitacoes.md`.
 - No OWASP Benchmark (CWE 89), o recorte linear atual produziu **cobertura de 2%**: 98 de 100 casos ficaram `parcial` e nenhum dos 50 casos vulneráveis foi sinalizado. É um resultado negativo real, documentado em `docs/limitacoes.md` e `docs/decisoes.md`.
 
-### 3.5 O CSV
+### 3.5 Os CSVs: planilhas para trabalhar no Excel
 
-`relatorio.csv` tem uma linha por arquivo, com as colunas `arquivo,estado,n_achados,ids_achados,linhas_destino,n_limitacoes,erro`. Abre direto no Excel.
+O `relatorio.json` é o registro técnico completo. Os CSVs servem para **agir** sobre o resultado. Usam separador `;` e UTF-8 com BOM, então o Excel em português abre com dois cliques, já em colunas e com acentos.
+
+**`achados.csv`: planilha de triagem e correção** (uma linha por achado)
+
+| Coluna | Para que serve |
+|---|---|
+| ID, Vulnerabilidade, Regra, CWE, Categoria OWASP Top 10 | Identificar o problema e agrupar/filtrar (ex.: todos os de "A03:2021 Injeção"). |
+| Arquivo, Método, Linha, **Código na linha** | Achar o ponto exato no código sem abrir o arquivo. |
+| Por que foi sinalizado, **Caminho do dado** | Entender a decisão do scanner. Nas regras de fluxo, o caminho mostra de onde veio o valor até onde chegou (ex.: `id recebe request.getParameter("id") (linha 7) → ...`). |
+| **O que significa, Como corrigir, Referência** | Explicação em linguagem simples, correção recomendada e link (OWASP/CWE). Textos fixos por regra, em `src/regras/guia.py`, sem IA. |
+| Explicação da IA | Preenchida só quando a planilha é baixada da interface depois de *Pedir explicação à IA*. |
+| **Situação, Responsável, Observações** | Para acompanhar a correção. Situação começa como `a verificar`; sugestões: `confirmado`, `falso positivo`, `corrigido`. |
+
+Uso típico: filtrar por Situação = `a verificar`, revisar cada linha, marcar `confirmado` ou `falso positivo`, atribuir um responsável e, depois da correção, marcar `corrigido` e rodar o scanner de novo.
+
+**`relatorio.csv`: relatório completo em planilha** (o mesmo conteúdo do `relatorio.json`)
+
+Dividido em seções, cada uma com título em maiúsculas e separada por uma linha em branco:
+
+| Seção | Conteúdo |
+|---|---|
+| RESUMO DA EXECUÇÃO | ID e data da execução, versão do scanner, regras executadas (com versão), entrada, contagem por estado (completo, incompleto, erro de sintaxe, não suportado, erro interno), totais de achados e limitações e os avisos gerais. |
+| ARQUIVOS | Por arquivo: **Resultado** em linguagem simples (ex.: "Análise incompleta (não garante que esteja seguro)"), estado técnico, achados, regras executadas, **o que não foi analisado**, erro e hash SHA-256. |
+| ACHADOS | As mesmas colunas do `achados.csv` (todos os campos do JSON, mais o que significa e como corrigir). |
+| LIMITAÇÕES | Uma linha por trecho não analisado: arquivo, linha, regra, método e motivo. |
+| EXPLICAÇÃO DA IA | Só quando baixado da interface depois de *Pedir explicação à IA*: modelo, status, tempo, tentativas e IDs rejeitados. As explicações ficam na seção ACHADOS. |
+
+Use o `relatorio.csv` para ler o resultado inteiro no Excel, e o `achados.csv` para filtrar e acompanhar as correções.
+
+Os `relatorio.csv` das avaliações já gravadas em `resultados/2026-11-0*` usam o formato antigo e foram mantidos como estavam.
+
+---|---|---|
+| `achados.csv` | achado | `id, regra, nome_regra, cwe, arquivo, estado_arquivo, metodo, linhas, fonte, destino, percurso, evidencia, motivo` |
+| `relatorio.csv` | arquivo | `arquivo, estado, regras_executadas, n_achados, achados` (ex.: `F-0001 SQLI001 (linha 9)`), `n_limitacoes, limitacoes` (linha, regra e motivo), `erro` |
+
+Use o `achados.csv` para ler os problemas encontrados e o `relatorio.csv` para ver o que foi ou não analisado em cada arquivo. Os `relatorio.csv` das avaliações em `resultados/2026-11-0*` foram gerados com o formato antigo e foram mantidos como estavam.
 
 ---
 
@@ -205,7 +240,7 @@ Resultado em 04/11/2026: `117 passed` (~4 s). Os testes não usam a internet nem
    ```
 3. O `.env` está no `.gitignore`: **nunca** o envie ao Git nem o cole em relatórios.
 
-Modelo: o projeto foi validado com `gemini-3.5-flash` (uma explicação real, 7,1 s). O `gemini-3.8-flash` respondeu 503 nas três tentativas feitas em 03/11/2026. A escolha final do modelo segue pendente (`docs/decisoes.md`).
+Modelo: **use `GEMINI_MODEL=gemini-3.5-flash`** (modelo final do projeto, decidido em 12/11/2026; ver `docs/decisoes.md`). Com ele foram geradas 15 explicações reais na revisão da IA. O `gemini-3.8-flash` respondeu 503 nas três tentativas feitas em 03/11/2026.
 
 A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto "free" sem permissão gerou 403 durante o desenvolvimento.
 
@@ -215,6 +250,7 @@ A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto 
 |---|---|---|
 | `RuntimeError: defina GEMINI_API_KEY e GEMINI_MODEL no .env` (verificado) | Variáveis ausentes ou vazias | Criar/preencher o `.env` na raiz do projeto. A interface mostra isso como aviso; o relatório continua válido. |
 | `403 PERMISSION_DENIED` ("free tier is not available for this project") | A chave pertence a um projeto sem acesso (ex.: conta free incorreta) | Usar chave de outro projeto/conta com acesso. Trocar de modelo **não** resolve. |
+| `429 RESOURCE_EXHAUSTED` (`...PerMinute...FreeTier` ou `...PerDay...FreeTier`) | Chave na camada gratuita: 5 requisições por minuto e 20 por dia | Esperar o tempo indicado em `retryDelay` (por minuto) ou o dia seguinte (por dia). O interpretador não repete chamadas em 429 para não gastar cota. Para mais volume, ativar billing no projeto da chave. |
 | `503 UNAVAILABLE` ("high demand") | Servidor sobrecarregado (transitório) | Esperar e tentar de novo, ou trocar `GEMINI_MODEL` para outro modelo. |
 | `400 INVALID_ARGUMENT` | Requisição recusada pela API (ocorreu quando o schema Pydantic era enviado; já corrigido com `SCHEMA_GEMINI`) | Se reaparecer após mexer em `src/interpretador_ia.py`, verifique o schema enviado. |
 | Status `falha` na interpretação | Timeout, cota, rede ou resposta fora do formato (2 tentativas, 1 s de espera) | O relatório técnico **não é afetado**; tente de novo mais tarde. |
@@ -222,7 +258,7 @@ A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto 
 
 Na interface, quando não há achado, o botão "Pedir explicação" fica desabilitado (a IA não tem o que explicar).
 
-**Não verificado neste guia:** a chamada real à IA (não executada por falta de chave nesta tarefa). O histórico das tentativas reais está em `docs/decisoes.md` e um exemplo de resposta gravada em `resultados/2026-11-03_piloto_ia/interpretacao_gemini-3.5-flash.json`.
+**Verificado em 12/11/2026:** chamadas reais com `gemini-3.5-flash` via `tools/revisao_ia.py` (15 de 20 com sucesso; falhas por 429 e 503, tratadas sem afetar os relatórios). O histórico das tentativas reais está em `docs/decisoes.md` e um exemplo de resposta gravada em `resultados/2026-11-03_piloto_ia/interpretacao_gemini-3.5-flash.json`.
 
 ---
 
@@ -240,18 +276,43 @@ O navegador abre em `http://localhost:8501`. Para encerrar, `Ctrl+C` no terminal
 
 | Controle | O que faz |
 |---|---|
-| **Código: Exemplo / Colar código / Enviar arquivo** | Escolhe a origem. *Exemplo* lista os arquivos de `exemplos_dev/`; *Colar* abre uma caixa de texto; *Enviar* aceita um `.java`. O código escolhido é mostrado na tela. |
-| **Tipo de revisão: Geral / Dedicada** | *Geral* roda todas as regras registradas e mostra quais são. *Dedicada* mostra uma lista para escolher uma ou mais regras. |
-| **Executar scanner** | Roda a análise (desabilitado sem código). Mostra regras executadas, contagem por estado, limitações, e cada achado com fonte, destino e percurso. Se não houver achado e a análise for parcial, aparece o aviso de que isso **não** indica código seguro. |
-| **Pedir explicação** | Envia o relatório à IA e mostra a explicação por ID de achado e a correção sugerida. Desabilitado sem achados. Sem chave, mostra um aviso e o relatório segue válido. |
-| **Relatório JSON / Relatório CSV** | Baixam o relatório técnico original. |
+| **1. Código: Exemplo / Colar código / Enviar arquivo** | Escolhe a origem. *Exemplo* lista os arquivos de `exemplos_dev/`, inclusive as subpastas de cada regra; *Colar* abre uma caixa de texto; *Enviar* aceita um `.java`. *Ver código* mostra o arquivo com números de linha. |
+| **2. Regras** | Dois quadros: *regras de fluxo* e *regras de padrão*, uma caixa de seleção por regra (nome, ID e CWE; passe o mouse no `?` para a descrição). Atalhos: *Todas*, *Só fluxo*, *Só padrão*, *Nenhuma*. Abaixo aparece se é **revisão geral** (todas) ou **dedicada** (quais). |
+| **Executar scanner** | Roda a análise (desabilitado sem código ou sem regra). Mostra estado da análise, número de achados, limitações e regras executadas. Se não houver achado e a análise for parcial, aparece o aviso de que isso **não** indica código seguro. |
+| **Pedir explicação à IA** | Envia o relatório à IA; a explicação aparece em azul dentro de cada achado. Sem chave, mostra um aviso e o relatório segue válido. |
+| **Aba Achados** | Um cartão por achado: regra, linhas, motivo, fonte/destino e percurso (regras de fluxo) ou local (regras de padrão), e o trecho do código com `►` nas linhas do achado. |
+| **Aba Tabela** | Prévia da tabela de achados (código, como corrigir, situação) e dos arquivos analisados. |
+| **Aba Limitações** | Trechos que o scanner não conseguiu analisar (linha, regra, motivo). |
+| **Aba JSON** | O relatório técnico completo, navegável (setas abrem e fecham cada parte). |
+| **Relatório completo (CSV) / Relatório técnico (JSON) / Só achados, para triagem (CSV)** | O CSV completo tem tudo o que está no JSON, em seções; o de triagem é uma tabela simples de achados (ver 3.5). Ambos incluem a explicação da IA, se ela foi pedida. |
 | **Explicação JSON** | Aparece depois de uma explicação; baixa a explicação, separada do relatório. |
 
 ### 6.2 Roteiro rápido para testar
 
 1. Escolha *Exemplo* → `01_concatenado.java` → *Executar scanner*: deve mostrar `F-0001`.
+   Clique em *Só padrão* e execute de novo: nenhum achado (o exemplo é de SQL Injection).
 2. Troque para `05_metodo_auxiliar.java`: aparece o aviso de parcial.
 3. Com `.env` configurado, volte ao `01` e clique em *Pedir explicação*.
+
+### 6.3 Página "Revisão da IA" (menu lateral)
+
+Para fazer a revisão humana das explicações (M11) sem alternar entre Excel, JSON e código.
+
+| Elemento | O que faz |
+|---|---|
+| **Contadores e barra** | Achados na planilha, quantos têm explicação da IA e quantos já foram avaliados nos 4 critérios. |
+| **Mostrar só os que faltam avaliar** | Esconde os achados já avaliados. |
+| **◀ Anterior / lista / Próximo ▶** | Navega pelos achados. ✅ = avaliado, ⬜ = falta, ⚠️ sem IA = a explicação falhou (não há o que avaliar). |
+| **Código analisado** | Trecho do arquivo do Benchmark em volta do achado; `►` marca as linhas do achado. *Arquivo completo* mostra o arquivo inteiro. Exige o Benchmark em `dados/benchmark/BenchmarkJava` (seção 7.1). |
+| **Achado do scanner / Explicação da IA** | Evidência e motivo do scanner, ao lado da explicação e da correção sugerida pela IA, mais a verificação automática (que não substitui a revisão). |
+| **Sua avaliação** | Fidelidade, correção técnica, sem informações inventadas e clareza (atende / parcialmente / não atende), justificativa e revisor. *Salvar avaliação* grava em `resultados/2026-11-04_revisao_ia/avaliacao_humana.csv`. |
+| **Resumo das avaliações** | Contagem por critério e nível, só dos achados com os 4 critérios preenchidos. |
+
+O `avaliacao_humana.csv` **não é apagado** quando `tools/revisao_ia.py` roda de novo (a `planilha_revisao.csv`, sim). Se você já tinha preenchido a planilha no Excel, a página aproveita esses valores; o que for salvo pela página tem prioridade.
+
+### 6.4 Página "Resultados no Benchmark" (menu lateral)
+
+Lê os `metricas.json` e `analise_erros.md` de `resultados/` (não roda nada). Mostra a faixa de cobertura das regras de padrão e de fluxo, um gráfico de cobertura na avaliação final por regra, a tabela completa com filtros (regras, fase, versões descartadas) e o `analise_erros.md` da execução escolhida.
 
 ---
 

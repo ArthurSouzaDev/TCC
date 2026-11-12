@@ -45,4 +45,7 @@ def test_cli_exporta_json_e_csv(EX, tmp_path):
     tmp_path = saida
     dados = json.loads((tmp_path / "relatorio.json").read_text(encoding="utf-8"))
     assert dados["versoes_regras"] == ["SQLI001@0.1.0"]
-    assert (tmp_path / "relatorio.csv").read_text(encoding="utf-8").count("\n") == 7
+    texto = (tmp_path / "relatorio.csv").read_text(encoding="utf-8-sig")
+    for secao in ("RESUMO DA EXECUÇÃO", "ARQUIVOS", "ACHADOS", "LIMITAÇÕES"):
+        assert secao in texto
+    assert (tmp_path / "achados.csv").exists()
