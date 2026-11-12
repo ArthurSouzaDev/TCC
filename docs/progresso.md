@@ -117,3 +117,32 @@
 - **Pendências ou bloqueios:** 5 explicações (cota diária); classificação humana da planilha; cronometrar a demonstração; aprovação do orientador; tag final.
 - **Próxima tarefa:** rodar `tools/revisao_ia.py` em outro dia; o autor preenche a planilha.
 - **Mudanças no escopo ou cronograma:** nenhuma.
+
+## 2026-11-12 (interface: revisão da IA e resultados)
+
+- **Marco e objetivo da sessão:** M11/M12: páginas na interface para a revisão humana da IA e para os resultados no Benchmark (pedido do usuário).
+- **Arquivos alterados e commit:** `pages/1_Revisão_da_IA.py`, `pages/2_Resultados_no_Benchmark.py`, `src/visualizacao.py`, `tests/test_visualizacao.py`, `app.py` (título), `README.md`, `docs/{como_executar,progresso,decisoes}.md`.
+- **Verificações executadas e evidências:** `pytest` 121 passed (4 testes novos). Com `AppTest` e dados reais: página de revisão mostra 21/15/0 de 15, marca a linha 61 do BenchmarkTest00634, navega e salva (arquivo de teste apagado em seguida); página de resultados mostra 11 regras, 72% a 100% (padrão) e 0% a 2% (fluxo).
+- **Informações relatadas ainda não verificadas:** interface aberta em navegador real.
+- **Pendências ou bloqueios:** as mesmas da entrada anterior.
+- **Próxima tarefa:** o autor faz a revisão humana pela nova página.
+
+## 2026-11-12 (interface do scanner e CSV)
+
+- **Marco e objetivo da sessão:** melhorar a seleção de regras, a visualização do relatório e o conteúdo do CSV (pedido do usuário).
+- **Arquivos alterados e commit:** `app.py`, `src/{relatorio,scanner,visualizacao}.py`, `tests/{test_app,test_relatorio}.py`, `README.md`, `docs/{como_executar,decisoes,progresso}.md`.
+- **Verificações executadas e evidências:** `pytest` 123 passed (testes de atalhos de regras, revisão dedicada, aba JSON e conteúdo/BOM dos CSVs). `AppTest` com `hash001/01_md5.java`: cartão `F-0001 · Hash fraco` com a linha 6 marcada.
+- **Informações relatadas ainda não verificadas:** aparência em navegador real.
+
+## 2026-11-12 (CSV de triagem)
+
+- **Marco e objetivo da sessão:** dar utilidade própria ao CSV (pedido do usuário).
+- **Arquivos alterados e commit:** `src/regras/guia.py` (novo), `src/relatorio.py`, `src/visualizacao.py` (usa o guia), `app.py`, `tests/test_relatorio.py`, `README.md`, `docs/{como_executar,decisoes,progresso}.md`.
+- **Verificações executadas e evidências:** `pytest` 126 passed; scanner em `exemplos_dev/` gerou `achados.csv` com 26 linhas, todas com código da linha preenchido.
+- **Informações relatadas ainda não verificadas:** abertura no Excel do usuário; mapeamento OWASP Top 10 conferido na fonte.
+
+## 2026-11-12 (relatório completo em CSV)
+
+- **Objetivo:** CSV da interface com o mesmo detalhe do JSON (pedido do usuário).
+- **Arquivos alterados:** `src/relatorio.py`, `src/scanner.py`, `app.py`, `tests/{test_relatorio,test_scanner}.py`, `README.md`, `docs/{como_executar,decisoes,progresso}.md`.
+- **Verificações:** `pytest` 127 passed; interface roda o exemplo sem erro; CSV de `01_concatenado` conferido seção por seção.

@@ -169,3 +169,26 @@ Não encontrado: arquivos faltando no clone, dependências fora do `requirements
 - A chave continua na camada gratuita (5 req/min, 20 req/dia).
 - A planilha (`planilha_revisao.csv`) foi regenerada; as colunas de avaliação humana seguem **em branco**. Pelo plano 1.1 (ordem de corte, item 3), a revisão pode ser feita com 10 relatórios se faltar tempo; já há 15 explicações disponíveis.
 - Documentação atualizada para o estado atual: README (título, estado, escopo, stack, visão futura, plano), `limitacoes.md` (cabeçalho com as 11 regras), `como_executar.md` (modelo final, erro 429), `demonstracao.md` (passo com regra de padrão e resultados consolidados), `Plano_de_Marcos_TCC1.1.md` (estado por marco).
+
+## 2026-11-12 · Páginas de revisão da IA e de resultados na interface
+- Pedido do usuário: facilitar a leitura dos relatórios e a revisão humana. Duas páginas Streamlit em `pages/` (multipágina nativo; `app.py` continua sendo o scanner e `tests/test_app.py` não mudou).
+- **A avaliação humana vai para `avaliacao_humana.csv`, separado da `planilha_revisao.csv`**, porque `tools/revisao_ia.py` regenera a planilha do zero e apagaria o que foi preenchido. Valores já preenchidos na planilha são aproveitados; os da página têm prioridade.
+- A lógica fica em `src/visualizacao.py` (sem Streamlit, testada); as páginas só apresentam. Nenhuma página executa o scanner sobre o Benchmark nem chama a IA.
+
+## 2026-11-12 · Interface do scanner e CSV reformulados (pedido do usuário)
+- **Seleção de regras:** o rádio Geral/Dedicada com lista de IDs virou dois quadros (fluxo e padrão) com caixas de seleção (nome, ID, CWE e descrição curta) e atalhos *Todas / Só fluxo / Só padrão / Nenhuma*. "Revisão geral" e "dedicada" continuam existindo e são deduzidas da seleção.
+- **Resultado em abas:** Achados (cartões com trecho de código e a explicação da IA dentro do achado), Tabela, Limitações e JSON navegável (`st.json`).
+- **CSV:** o antigo `relatorio.csv` não dizia a regra, o método, o motivo nem o porquê das limitações, e abria sem acentos no Excel. Agora: `achados.csv` (novo, um achado por linha, com regra, nome, CWE, método, linhas, fonte, destino, percurso, evidência e motivo) e `relatorio.csv` (um arquivo por linha, com regras executadas, resumo dos achados e motivos das limitações), ambos UTF-8 com BOM. Nenhuma ferramenta lia o CSV antigo (o avaliador usa o objeto do relatório), então a mudança não afeta métricas. Os CSVs já gravados em `resultados/` ficaram como estavam; `tools/piloto_benchmark.py` não mudou.
+
+## 2026-11-12 · CSV como planilha de triagem e correção (pedido do usuário)
+- Avaliação do usuário: o CSV "aparenta ser inútil", porque só repetia o relatório. Decisão: o JSON continua sendo o registro técnico; o CSV passa a ter **outro uso**, o de planilha de trabalho.
+- `achados.csv` acrescenta o **código da linha**, o **caminho do dado** legível ("id recebe ... → ..."), **o que significa**, **como corrigir**, referência, categoria **OWASP Top 10 (2021)**, explicação da IA (quando pedida na interface) e colunas para acompanhar a correção (**Situação** = `a verificar`, Responsável, Observações).
+- Os textos de significado e correção ficam em `src/regras/guia.py`: fixos por regra, escritos a partir dos OWASP Cheat Sheets e páginas CWE, **sem IA** e sem participar da detecção. A categoria OWASP segue a lista de CWEs de cada categoria do Top 10 2021 (89, 78, 90, 643, 79 → A03; 22 → A01; 327, 328, 330 → A02; 501 → A04; 614 → A05); conferir na fonte antes de citar no texto do TCC.
+- `relatorio.csv` vira "cobertura por arquivo", com resultado em linguagem simples e o que não foi analisado.
+- **Separador `;`** (antes `,`): o Excel em português usa `;` como separador de lista e abria o arquivo antigo numa única coluna. Quem ler por programa deve usar `delimiter=";"`.
+- Não há gravidade/severidade: seria um julgamento sem base no projeto; a categoria OWASP e o CWE servem para agrupar.
+
+## 2026-11-12 · Relatório completo em CSV (pedido do usuário)
+- O usuário quer que o CSV baixado na interface tenha tantas informações quanto o JSON. O `relatorio.csv` passa a ser o **relatório completo em seções** (resumo da execução, arquivos, achados, limitações e explicação da IA), com todos os campos do JSON (inclusive hash, versões, entrada, avisos gerais, fonte, destino, evidência e todas as linhas). Um teste confere que cada campo do JSON aparece no CSV.
+- O `achados.csv` continua como tabela única de triagem (sem seções), para filtrar no Excel ou ler por programa.
+- Consequência: o `relatorio.csv` não é mais uma tabela única; para ler por programa, use o `relatorio.json` ou o `achados.csv`.

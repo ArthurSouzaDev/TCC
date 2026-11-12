@@ -98,11 +98,11 @@ def analisar_pasta(entrada: Path, regras: list[str] | None = None) -> RelatorioE
 
 
 def main(argv: list[str] | None = None) -> int:
-    from .relatorio import exportar_csv, exportar_json
+    from .relatorio import exportar_csv, exportar_csv_achados, exportar_json
 
-    p = argparse.ArgumentParser(prog="python -m src.scanner", description="Scanner SQLi para Java (sem IA).")
+    p = argparse.ArgumentParser(prog="python -m src.scanner", description="Scanner de vulnerabilidades em Java (sem IA).")
     p.add_argument("entrada", type=Path, help="arquivo .java ou pasta")
-    p.add_argument("--saida", type=Path, help="pasta para relatorio.json e relatorio.csv")
+    p.add_argument("--saida", type=Path, help="pasta para relatorio.json, relatorio.csv (relatório completo em seções) e achados.csv (tabela de triagem)")
     p.add_argument("--regras", nargs="+", help="ids das regras (padrão: todas)")
     args = p.parse_args(argv)
 
@@ -123,6 +123,7 @@ def main(argv: list[str] | None = None) -> int:
         args.saida.mkdir(parents=True, exist_ok=True)
         exportar_json(rel, args.saida / "relatorio.json")
         exportar_csv(rel, args.saida / "relatorio.csv")
+        exportar_csv_achados(rel, args.saida / "achados.csv")
         print(f"relatórios em {args.saida}")
     return 0
 
