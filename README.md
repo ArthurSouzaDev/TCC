@@ -11,6 +11,7 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 ## Sumário
 
 - [Visão geral da arquitetura](#visão-geral-da-arquitetura)
+  - [Caminho de um arquivo Java pelo projeto](#caminho-de-um-arquivo-java-pelo-projeto)
 - [O que são "os logs" neste projeto](#o-que-são-os-logs-neste-projeto)
 - [O que o projeto não é](#o-que-o-projeto-não-é)
 - [Stack](#stack)
@@ -39,12 +40,61 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 |---|---|
 | **Parser** | Ler o código Java e obter a árvore sintática (AST), com linhas e erros de sintaxe. Usa uma biblioteca auxiliar. |
 | **Fluxo de dados** | Acompanhar, dentro de um método, de onde vem o valor de cada variável. |
-| **Regras** | Decidir se há possível SQL Injection. Lógica escrita neste projeto. |
+| **Regras** | Decidir se há possível vulnerabilidade (11 regras, de fluxo e de padrão). Lógica escrita neste projeto. |
 | **Relatório técnico** | Registrar achados, evidências, versões e cobertura. Funciona sem IA. |
 | **Interpretador de IA** | Explicar achados já existentes. Não cria, remove nem altera achados. |
 | **Interface** | Mostrar o relatório original e a explicação separadamente; exportar. |
 
 **A IA não é o motor de detecção.** Ferramentas como Semgrep, SonarQube e ModSecurity servem apenas como inspiração de design (formato de relatório, organização por CWE, apresentação de evidências). Elas não são instaladas nem chamadas pelo projeto.
+
+### Caminho de um arquivo Java pelo projeto
+
+```
+ 1. ENTRADA (código Java; nunca é executado)
+ ┌──────────────────────────────┬──────────────────────────────────┬──────────────────────────────┐
+ │ Linha de comando             │ Interface: app.py                │ Avaliação no Benchmark       │
+ │ python -m src.scanner <pasta>│ exemplos, código colado, vários  │ tools/piloto_benchmark.py    │
+ │ (ex.: exemplos_dev/, demo/)  │ .java ou .zip → src/entrada.py   │ (amostra de dados/benchmark/)│
+ └──────────────┬───────────────┴────────────────┬─────────────────┴───────────────┬──────────────┘
+                └────────────────────────────────┼─────────────────────────────────┘
+                                                 ▼
+ 2. ANÁLISE (sem IA)               src/scanner.py  (coordena; arquivo por arquivo; IDs F-0001...)
+                                                 │ para cada arquivo
+                                                 ▼
+          src/parser_java.py  ──────▶  src/fluxo.py  ──────▶  src/regras/ (11 regras)
+          tree-sitter → métodos,       estado de cada          decide: achado, limitação
+          instruções e linhas          variável (externa,      ou nada; um fluxo por regra
+                                       conhecida, desconhecida)
+                                                 │
+                                                 ▼
+                                   src/schemas.py: relatório técnico
+                                   (achados, limitações, cobertura, versões)
+                                                 │
+ 3. SAÍDAS                                       ▼
+                         src/relatorio.py  (+ textos de src/regras/guia.py)
+                         relatorio.json · relatorio.csv (completo) · achados.csv (triagem)
+                                                 │
+                ┌────────────────────────────────┼────────────────────────────────┐
+                ▼                                ▼                                ▼
+ 4. USO   src/interpretador_ia.py       src/avaliador.py                 app.py (interface)
+          Gemini explica os achados     TP/FP/TN/FN contra o             relatório em abas,
+          (valida IDs; nunca detecta)   gabarito do Benchmark            explicação da IA e
+                │                                │                       downloads
+                ▼                                ▼
+          tools/revisao_ia.py           resultados/<data>_<regra>_*/
+          → resultados/                 metricas.json → tools/analise_erros.py
+            2026-11-04_revisao_ia/                    → tools/relatorio_avaliacao.py
+                │                                       → docs/relatorio_avaliacao.md
+                └────────────────┬───────────────┘
+                                 ▼
+          pages/ (lidas por src/visualizacao.py; não executam nada)
+          Benchmark - Revisão da IA · Benchmark - Resultados
+```
+
+- A **detecção** (etapa 2) é toda feita por código do projeto, sem IA. O parser só fornece a estrutura do código; fontes, destinos e critérios ficam em `src/regras/`.
+- As três entradas usam o **mesmo** `src/scanner.py`; a interface só prepara os arquivos (`src/entrada.py`) e a avaliação só sorteia a amostra.
+- A IA (etapa 4) recebe o relatório pronto e explica achados que já existem; se ela falhar, o relatório continua válido.
+- As páginas do Benchmark só leem o que está em `resultados/`.
 
 ## O que são "os logs" neste projeto
 
