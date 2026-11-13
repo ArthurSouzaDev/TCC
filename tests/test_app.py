@@ -1,17 +1,21 @@
 from streamlit.testing.v1 import AppTest
 
 
-def _botao(at, rotulo):
-    return next(b for b in at.button if b.label == rotulo)
+def _botao(at, inicio):
+    return next(b for b in at.button if b.label.startswith(inicio))
+
+
+def _metrica(at, rotulo):
+    return next(m.value for m in at.metric if m.label == rotulo)
 
 
 def test_app_roda_scanner_sem_ia():
     at = AppTest.from_file("../app.py", default_timeout=30).run()
     assert not at.exception
-    _botao(at, "Executar scanner").click().run()  # primeiro exemplo: 01_concatenado
+    _botao(at, "Executar scanner").click().run()  # exemplo padrão: 01_concatenado
     assert not at.exception
     assert any("F-0001" in m.value for m in at.markdown)
-    assert at.metric[1].value == "1"  # achados
+    assert _metrica(at, "Achados") == "1" and _metrica(at, "Arquivos") == "1"
     assert at.json  # aba JSON
 
 
@@ -20,6 +24,23 @@ def test_atalhos_de_regras_e_revisao_dedicada():
     _botao(at, "Só padrão").click().run()
     assert any("Revisão dedicada:** 4 de 11" in c.value for c in at.caption)
     _botao(at, "Executar scanner").click().run()  # 01_concatenado é SQLi: regras de padrão não acham nada
-    assert at.metric[1].value == "0"
+    assert _metrica(at, "Achados") == "0"
     _botao(at, "Nenhuma").click().run()
     assert _botao(at, "Executar scanner").disabled
+
+
+def test_varios_exemplos_numa_execucao_com_filtro_por_arquivo():
+    at = AppTest.from_file("../app.py", default_timeout=30).run()
+    ms = at.multiselect[0]
+    alvo = [o for o in ms.options if o.startswith(("01_concatenado", "hash001/01_md5", "cmdi001/01"))]
+    assert len(alvo) == 3
+    for o in alvo[1:]:
+        ms.select(o)
+    at.run()
+    _botao(at, "Executar scanner em 3 arquivos").click().run()
+    assert not at.exception
+    assert _metrica(at, "Arquivos") == "3" and _metrica(at, "Achados") == "3"
+    sel = next(s for s in at.selectbox if s.label == "Mostrar")
+    sel.select_index(1).run()  # um arquivo só
+    assert not at.exception
+    assert any(t.label.startswith("Achados (1)") for t in at.tabs)
