@@ -20,10 +20,18 @@ DESCRICAO = {rid: g["resumo"] for rid, g in GUIA.items()}  # uma linha por regra
 
 # --- resultados no Benchmark ---
 
+# Medições substituídas por uma reexecução na MESMA amostra depois de uma correção do scanner que não foi
+# motivada pelo Benchmark (ver docs/decisoes.md, 12/11/2026). Ficam visíveis, mas fora dos totais.
+SUBSTITUIDAS = {"2026-11-03_weakrand001_avaliacao_final": "2026-11-12_weakrand001_avaliacao_final_parser_v2"}
+
+
+def _descartada(nome: str) -> bool:
+    return "_v1" in nome or nome in SUBSTITUIDAS
+
 def carregar_metricas(res: Path = RES) -> list[dict]:
     """Uma linha por execução (piloto/final) a partir dos metricas.json das pastas de avaliação."""
     linhas = []
-    for pasta in sorted(res.glob("2026-11-03_*")):
+    for pasta in sorted(res.glob("2026-11-*_*")):
         f = pasta / "metricas.json"
         if not f.exists():
             continue
@@ -35,7 +43,7 @@ def carregar_metricas(res: Path = RES) -> list[dict]:
             regra, cwe = ", ".join(m.get("regras", ["?"])), m.get("cwe", "?")
         linhas.append({
             "regra": regra, "cwe": cwe, "tipo": TIPO.get(regra, "?"),
-            "fase": "final" if "avaliacao_final" in nome else "piloto", "descartada": "_v1" in nome,
+            "fase": "final" if "avaliacao_final" in nome else "piloto", "descartada": _descartada(nome),
             "semente": m["semente"], "casos": len(m["amostra"]),
             "TP": m["TP"], "FP": m["FP"], "TN": m["TN"], "FN": m["FN"], "avaliados": m["avaliados"],
             "cobertura": m["cobertura"], "precisao": m["precisao"], "recall": m["recall"], "f1": m["f1"],

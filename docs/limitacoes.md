@@ -18,6 +18,8 @@ As seções abaixo descrevem primeiro a SQLI001 (recorte original, base do motor
 ## Construções Java suportadas
 Declaração e atribuição de variáveis locais, cópia, concatenação com `+` e `+=`, chamadas de método, `try` sem recursos (corpo linear), parênteses e casts.
 
+**Desde 12/11/2026:** chamadas dentro de `return`, `throw` e de atribuição a campo ou posição de array (`this.x = ...`, `a[0] = ...`) também são analisadas; o valor guardado em campo/array não é acompanhado depois. Lambdas e classes anônimas **não** são analisadas (o corpo roda depois, fora do fluxo linear): se tiverem chamadas, o arquivo vira `parcial` com a limitação "construção 'lambda' não analisada". Antes dessa data, essas construções eram ignoradas **sem aviso**: um destino dentro delas não gerava achado e o arquivo podia sair como `concluido`.
+
 ## Limitações conhecidas
 1. **Fluxo apenas linear dentro de um método.** `if`, `for`, `while`, `do`, `switch`, `try-with-resources` e `synchronized` não são percorridos: o arquivo vira `parcial` e variáveis escritas lá dentro viram desconhecidas.
 2. **Sem análise entre métodos/arquivos**, campos de classe ou parâmetros: valores de lá são desconhecidos.

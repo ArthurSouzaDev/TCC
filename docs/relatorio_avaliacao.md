@@ -24,11 +24,12 @@ Precisão, recall e F1 são calculados **só sobre os casos avaliados** (achado,
 | SQLI001 | 89 | piloto | 42 | 20 | 0 | 0 | 0 | 0 | 0 | 0.00 | n/d | n/d | n/d | n/d | `2026-11-03_piloto` |
 | TRUST001 | 501 | final | 2026 | 60 | 0 | 0 | 0 | 0 | 0 | 0.00 | n/d | n/d | n/d | n/d | `2026-11-03_trust001_avaliacao_final` |
 | TRUST001 | 501 | piloto | 42 | 20 | 0 | 0 | 0 | 0 | 0 | 0.00 | n/d | n/d | n/d | n/d | `2026-11-03_trust001_piloto` |
-| WEAKRAND001 | 330 | final | 2026 | 100 | 50 | 0 | 44 | 0 | 94 | 0.94 | 1.00 | 1.00 | 1.00 | 0.00 | `2026-11-03_weakrand001_avaliacao_final` |
+| WEAKRAND001 | 330 | final (substituída por `2026-11-12_weakrand001_avaliacao_final_parser_v2`) | 2026 | 100 | 50 | 0 | 44 | 0 | 94 | 0.94 | 1.00 | 1.00 | 1.00 | 0.00 | `2026-11-03_weakrand001_avaliacao_final` |
 | WEAKRAND001 | 330 | piloto | 42 | 20 | 10 | 0 | 9 | 0 | 19 | 0.95 | 1.00 | 1.00 | 1.00 | 0.00 | `2026-11-03_weakrand001_piloto` |
 | XPATH001 | 643 | final | 2026 | 20 | 0 | 0 | 0 | 0 | 0 | 0.00 | n/d | n/d | n/d | n/d | `2026-11-03_xpath001_avaliacao_final` |
 | XPATH001 | 643 | piloto | 42 | 10 | 0 | 0 | 0 | 0 | 0 | 0.00 | n/d | n/d | n/d | n/d | `2026-11-03_xpath001_piloto` |
 | XSS001 | 79 | final | 2026 | 100 | 0 | 0 | 0 | 0 | 0 | 0.00 | n/d | n/d | n/d | n/d | `2026-11-03_xss_avaliacao_final` |
 | XSS001 | 79 | piloto | 42 | 20 | 0 | 0 | 0 | 0 | 0 | 0.00 | n/d | n/d | n/d | n/d | `2026-11-03_xss_piloto` |
+| WEAKRAND001 | 330 | final (parser v2, 12/11) | 2026 | 100 | 50 | 0 | 41 | 0 | 91 | 0.91 | 1.00 | 1.00 | 1.00 | 0.00 | `2026-11-12_weakrand001_avaliacao_final_parser_v2` |
 
-**Ressalvas:** ver `docs/limitacoes.md` e `docs/decisoes/fases_a_b.md` (HASH001 e CMDI001 foram ajustadas após o piloto; critérios de limitação diferem entre regras).
+**Ressalvas:** ver `docs/limitacoes.md` e `docs/decisoes/fases_a_b.md` (HASH001 e CMDI001 foram ajustadas após o piloto; critérios de limitação diferem entre regras). Em 12/11/2026 o parser passou a analisar `return`, `throw`, atribuição a campo/array e a sinalizar lambdas; a reexecução de todas as amostras só mudou a avaliação final da WEAKRAND001 (3 casos seguros passaram de concluído a parcial), refeita na mesma amostra (`docs/decisoes.md`).

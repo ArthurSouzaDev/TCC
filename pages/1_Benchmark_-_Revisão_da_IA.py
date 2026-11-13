@@ -1,4 +1,6 @@
-"""Página de revisão humana das explicações da IA (M11). Só apresenta e grava a avaliação; não chama a IA."""
+"""Benchmark: revisão humana das explicações da IA sobre achados do OWASP Benchmark (M11).
+
+Só apresenta e grava a avaliação; não chama a IA nem o scanner."""
 
 from pathlib import Path
 
@@ -7,8 +9,9 @@ import streamlit as st
 from src.visualizacao import (CRITERIOS, NIVEIS, PASTA_REVISAO, carregar_casos, completa, resumo_avaliacoes,
                               salvar_avaliacao, trecho_codigo)
 
-st.set_page_config(page_title="Revisão da IA", layout="wide")
-st.title("Revisão humana das explicações da IA")
+st.set_page_config(page_title="Benchmark: revisão da IA", layout="wide")
+st.title("Benchmark: revisão humana das explicações da IA")
+st.info("**Esta página é sobre o OWASP Benchmark**, o conjunto público de casos de teste em Java usado para avaliar o scanner no TCC. Os 20 casos abaixo são achados do scanner em arquivos do Benchmark (avaliação final das regras de padrão), explicados pela IA. Aqui você avalia **a qualidade dessas explicações**. Ela **não** mostra o código que você analisa na página principal do scanner.", icon="🧪")
 st.caption(f"Casos de `{PASTA_REVISAO.as_posix()}/planilha_revisao.csv`. As respostas são salvas em "
            "`avaliacao_humana.csv`, que não é apagado quando `tools/revisao_ia.py` roda de novo.")
 

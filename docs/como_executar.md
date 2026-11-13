@@ -294,7 +294,11 @@ O navegador abre em `http://localhost:8501`. Para encerrar, `Ctrl+C` no terminal
 2. Troque para `05_metodo_auxiliar.java`: aparece o aviso de parcial.
 3. Com `.env` configurado, volte ao `01` e clique em *Pedir explicação*.
 
-### 6.3 Página "Revisão da IA" (menu lateral)
+### 6.3 Página "Benchmark - Revisão da IA" (menu lateral)
+
+> As duas páginas **Benchmark** do menu lateral tratam da **avaliação do scanner no OWASP Benchmark** (o conjunto público de casos de teste em Java usado no TCC). Elas **não** mostram o código analisado na página principal. Cada uma traz esse aviso no topo.
+
+Os casos são achados do scanner em arquivos do Benchmark, explicados pela IA; aqui se avalia a qualidade das explicações.
 
 Para fazer a revisão humana das explicações (M11) sem alternar entre Excel, JSON e código.
 
@@ -310,7 +314,7 @@ Para fazer a revisão humana das explicações (M11) sem alternar entre Excel, J
 
 O `avaliacao_humana.csv` **não é apagado** quando `tools/revisao_ia.py` roda de novo (a `planilha_revisao.csv`, sim). Se você já tinha preenchido a planilha no Excel, a página aproveita esses valores; o que for salvo pela página tem prioridade.
 
-### 6.4 Página "Resultados no Benchmark" (menu lateral)
+### 6.4 Página "Benchmark - Resultados" (menu lateral)
 
 Lê os `metricas.json` e `analise_erros.md` de `resultados/` (não roda nada). Mostra a faixa de cobertura das regras de padrão e de fluxo, um gráfico de cobertura na avaliação final por regra, a tabela completa com filtros (regras, fase, versões descartadas) e o `analise_erros.md` da execução escolhida.
 

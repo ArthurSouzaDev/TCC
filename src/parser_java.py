@@ -167,15 +167,19 @@ def _converter_comando(no: Node, saida: list[Instrucao]) -> None:
                               alvo=_texto(decl.child_by_field_name("name")),
                               expr=_converter_expr(valor))
                 )
+                _codigo_adiado(valor, saida)
     elif tipo == "expression_statement":
         expr = no.named_children[0]
         if expr.type == "assignment_expression":
             esquerda = expr.child_by_field_name("left")
             if esquerda.type == "identifier":
                 saida.append(_converter_atribuicao(expr, esquerda))
-            # atribuição a campo/array: ignorada
+            else:  # atribuição a campo/array: o valor não é acompanhado, mas a chamada à direita é analisada
+                _expressao_solta(expr.child_by_field_name("right"), linha, "atribuição a campo/array", saida)
+            _codigo_adiado(expr, saida)
         elif expr.type in ("method_invocation", "object_creation_expression"):
             saida.append(Instrucao("chamada", linha, expr=_converter_expr(expr)))
+            _codigo_adiado(expr, saida)
         # demais expressões (i++ etc.): ignoradas
     elif tipo == "block":
         _converter_bloco(no, saida)
@@ -197,7 +201,43 @@ def _converter_comando(no: Node, saida: list[Instrucao]) -> None:
             Instrucao("controle", linha, construcao=_CONTROLE[tipo], escreve=_escritas(no),
                       texto=_texto(no), chamadas=_chamadas_dentro(no))
         )
-    # return, throw, break, declarações locais de classe etc.: ignorados
+    elif tipo in ("return_statement", "throw_statement") and no.named_children:
+        # `return chamada(...)` / `throw new X(chamada(...))`: a chamada é analisada como uma chamada comum.
+        # Antes eram ignorados e um destino dentro deles passava despercebido, sem aviso.
+        _expressao_solta(no.named_children[0], linha, tipo.split("_")[0], saida)
+        _codigo_adiado(no, saida)
+    # break, continue, declarações locais de classe etc.: ignorados
+
+
+def _expressao_solta(no: Node | None, linha: int, construcao: str, saida: list[Instrucao]) -> None:
+    """Expressão cujo valor não é guardado em variável local (return, throw, atribuição a campo).
+
+    Se for uma chamada, vira instrução de chamada (o destino é analisado). Se for outra expressão que
+    contém chamadas (ternário etc.), vira construção não analisada: um destino escondido ali torna a
+    análise parcial em vez de passar em silêncio."""
+    if no is None:
+        return
+    expr = _converter_expr(no)
+    if expr.tipo == "chamada":
+        saida.append(Instrucao("chamada", linha, expr=expr))
+    elif chamadas := _chamadas_dentro(no):
+        saida.append(Instrucao("controle", linha, construcao=construcao, texto=_texto(no), chamadas=chamadas))
+
+
+_ADIADO = {"lambda_expression": "lambda", "class_body": "classe anônima"}
+
+
+def _codigo_adiado(no: Node, saida: list[Instrucao]) -> None:
+    """Lambda ou classe anônima dentro de `no`: o corpo roda depois, fora do fluxo linear. Não é analisado,
+    mas suas chamadas ficam visíveis, para que um destino lá dentro vire limitação e não silêncio."""
+    def visitar(n: Node) -> None:
+        if n.type in _ADIADO:
+            saida.append(Instrucao("controle", n.start_point[0] + 1, construcao=_ADIADO[n.type],
+                                   escreve=_escritas(n), texto=_texto(n), chamadas=_chamadas_dentro(n)))
+            return
+        for filho in n.children:
+            visitar(filho)
+    visitar(no)
 
 
 def _converter_atribuicao(no: Node, esquerda: Node) -> Instrucao:

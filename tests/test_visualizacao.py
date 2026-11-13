@@ -60,6 +60,6 @@ def test_carregar_metricas(tmp_path):
 
 
 def test_paginas_abrem_sem_erro():
-    for pagina in ["../pages/1_Revisão_da_IA.py", "../pages/2_Resultados_no_Benchmark.py"]:
+    for pagina in ["../pages/1_Benchmark_-_Revisão_da_IA.py", "../pages/2_Benchmark_-_Resultados.py"]:
         at = AppTest.from_file(pagina, default_timeout=30).run()
         assert not at.exception, pagina

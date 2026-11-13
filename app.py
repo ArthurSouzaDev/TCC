@@ -17,7 +17,8 @@ st.set_page_config(page_title="Scanner Java", layout="wide")
 st.title("Scanner de vulnerabilidades em Java")
 st.caption("Scanner próprio (sem IA). A IA só explica achados já existentes. "
            "Estado 'parcial' ou ausência de achados NÃO significa código seguro. "
-           "Use o menu lateral para a revisão da IA e os resultados no Benchmark.")
+           "As páginas **Benchmark** do menu lateral tratam da avaliação do scanner no OWASP Benchmark, "
+           "não do código analisado aqui.")
 
 ESTADOS = {"concluido": "concluído", "parcial": "parcial", "erro_parsing": "erro de parsing",
            "nao_suportado": "não suportado", "erro_interno": "erro interno"}

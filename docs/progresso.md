@@ -146,3 +146,16 @@
 - **Objetivo:** CSV da interface com o mesmo detalhe do JSON (pedido do usuário).
 - **Arquivos alterados:** `src/relatorio.py`, `src/scanner.py`, `app.py`, `tests/{test_relatorio,test_scanner}.py`, `README.md`, `docs/{como_executar,decisoes,progresso}.md`.
 - **Verificações:** `pytest` 127 passed; interface roda o exemplo sem erro; CSV de `01_concatenado` conferido seção por seção.
+
+## 2026-11-12 (páginas identificadas como Benchmark)
+
+- **Objetivo:** deixar claro que as páginas de revisão da IA e de resultados tratam do OWASP Benchmark, e não do código analisado na página do scanner (pedido do usuário).
+- **Alterações:** páginas renomeadas para `pages/1_Benchmark_-_Revisão_da_IA.py` e `pages/2_Benchmark_-_Resultados.py` (menu lateral: "Benchmark - ..."); títulos com o prefixo "Benchmark:"; aviso no topo de cada página; legenda da página do scanner; README e `como_executar.md` (6.3, 6.4).
+- **Verificações:** `pytest` 127 passed; as duas páginas abrem sem erro, com título e aviso.
+
+## 2026-11-12 (destinos dentro de return)
+
+- **Objetivo:** investigar SQL Injection e outras 3 vulnerabilidades não detectadas nos arquivos de teste do usuário.
+- **Causa e correção:** parser ignorava `return` (e `throw`, campo/array, lambda) sem aviso; corrigido em `src/parser_java.py`.
+- **Verificações:** `pytest` 139 passed (12 testes novos em `tests/test_construcoes_ocultas.py`); arquivos do usuário 7/7 e 5/5; regressão sobre todas as amostras do Benchmark: só WEAKRAND001 final mudou (94% → 91%), refeita em `resultados/2026-11-12_weakrand001_avaliacao_final_parser_v2`; `docs/relatorio_avaliacao.md` regenerado.
+- **Pendente:** orientador validar a reexecução na mesma amostra.
