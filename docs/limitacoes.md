@@ -1,57 +1,178 @@
-# Regras, construções suportadas e limitações (estado em 12/11/2026)
+# Limitações do projeto
 
-## Regras
-11 regras registradas em `src/regras/` (contrato de cada uma em `docs/contrato_<ID>.md`):
+Estado em 12/11/2026. Este documento reúne **tudo o que o projeto não faz ou faz com restrições**: o scanner, cada regra, a IA, a avaliação no OWASP Benchmark e a interface. O histórico de como cada limitação foi encontrada fica em [`decisoes.md`](decisoes.md); os números completos, em [`relatorio_avaliacao.md`](relatorio_avaliacao.md).
 
-| Tipo | Regras |
+> **Regra de leitura mais importante:** ausência de achado **não** significa código seguro. Um arquivo `parcial` não foi analisado por inteiro, e algumas situações (seção 2.3) passam sem nenhum aviso.
+
+## Sumário
+
+1. [Resumo em uma página](#1-resumo-em-uma-página)
+2. [Scanner (motor de análise)](#2-scanner-motor-de-análise)
+3. [Limitações por regra](#3-limitações-por-regra)
+4. [IA (interpretação dos achados)](#4-ia-interpretação-dos-achados)
+5. [Avaliação no OWASP Benchmark](#5-avaliação-no-owasp-benchmark)
+6. [Interface](#6-interface)
+
+---
+
+## 1. Resumo em uma página
+
+| Área | Limitação principal | Consequência |
+|---|---|---|
+| Scanner | Fluxo **linear dentro de um método**: `if`, laços, `switch`, ternário e métodos auxiliares não são percorridos | Regras de fluxo analisam só 0% a 2% dos casos do Benchmark |
+| Scanner | Fontes e destinos por **lista fixa de nomes**, sem análise de tipos | API fora da lista (ex.: `JdbcTemplate`) passa **sem aviso**; método homônimo pode gerar falso positivo |
+| Regras | XSS001 não distingue contexto de saída; WEAKRAND001 sinaliza qualquer `Random`; TRUST001 não reconhece sessão vinda de parâmetro | Falsos positivos e negativos assumidos, documentados nos contratos |
+| IA | Chave na **camada gratuita**: 5 requisições por minuto e 20 por dia | Explicações falham com erro 429 quando a cota acaba |
+| IA | Prompt ainda escrito para SQL Injection; só os IDs são validados automaticamente | Qualidade das explicações depende da **revisão humana, ainda não feita** |
+| IA | O relatório (nomes, trechos de código) é enviado a um serviço externo | Não usar com código confidencial |
+| Avaliação | Benchmark sintético, amostras de 20 a 100 casos por regra, métricas só sobre os casos concluídos | Precisão e recall de 1,00 **não** indicam qualidade geral |
+| Interface | Uso local, um usuário, resultado só na memória da sessão | Fechar a aba perde o resultado (exporte antes) |
+
+---
+
+## 2. Scanner (motor de análise)
+
+### 2.1 O que é analisado
+
+- Linguagem: **somente Java** (`.java`). JSP, XML de configuração, Kotlin e bytecode não são lidos.
+- Unidade de análise: **um método por vez**, de cima para baixo, sem desvios.
+- Construções suportadas: declaração e atribuição de variáveis locais, cópia, concatenação com `+` e `+=`, chamadas de método, `new X(...)`, `try` sem recursos (só o corpo), parênteses e casts.
+- Desde 12/11/2026, também: chamadas dentro de `return`, `throw` e de atribuição a campo ou posição de array (`this.x = ...`, `a[0] = ...`). O valor guardado em campo/array não é acompanhado depois.
+- O código **nunca é executado**.
+
+### 2.2 O que vira `parcial` (o scanner avisa)
+
+Nestes casos o arquivo sai `parcial`, com uma limitação que diz a linha e o motivo. Nenhum deles é tratado como seguro.
+
+| Situação | Exemplo | Motivo registrado |
+|---|---|---|
+| Desvios e laços | `if`, `for`, `while`, `do`, `switch`, `try-with-resources`, `synchronized` | "construção 'if' não analisada" |
+| Lambda e classe anônima | `() -> stmt.executeQuery(q)` | "construção 'lambda' não analisada" |
+| Valor de origem desconhecida chegando a um destino | parâmetro do método (inclusive `@RequestParam` do Spring), campo da classe, retorno de método auxiliar, ternário, `String.format`, `StringBuilder`, coleções, `new` | "origem da consulta em ... não pôde ser determinada" |
+| `catch` e `finally` | variáveis escritas lá dentro | viram desconhecidas |
+| Erro de sintaxe ou construção não suportada | arquivo incompleto, interface sem métodos | estado `erro_parsing` ou `nao_suportado` |
+
+As regras de fluxo novas (CMDI001, PATH001, LDAPI001, XPATH001, TRUST001) usam um critério **restrito**: uma construção não analisada só vira limitação se esconder um destino daquela regra. SQLI001 e XSS001 usam o critério **amplo**: qualquer construção não analisada torna o arquivo parcial. Por isso os números das duas famílias não são diretamente comparáveis (issue #21).
+
+### 2.3 O que passa sem aviso (falso negativo silencioso)
+
+Nestes casos o arquivo pode sair `concluido` sem achado, mesmo havendo um problema real. São os pontos mais perigosos.
+
+| Situação | Exemplo | Por quê |
+|---|---|---|
+| Destino fora da lista | `jdbcTemplate.query(...)`, `entityManager.createQuery(...)`, `createNativeQuery(...)`, frameworks em geral | Destinos são reconhecidos por nome; um nome desconhecido é uma chamada comum |
+| Fonte fora da lista | entrada que não vem de `getParameter`, `getParameterValues`, `getHeader`, `getCookies` ou `getQueryString` (XSS001 tem lista maior) | Fontes por lista fixa |
+| Fluxo entre métodos ou arquivos | valor externo lido num método e usado em outro | Análise só dentro de um método |
+| Sessão HTTP vinda de parâmetro ou campo (TRUST001) | `void salvar(HttpSession s, ...)` | Sem tipos, não dá para saber que é uma sessão |
+
+**Corrigido em 12/11/2026:** antes dessa data, `return`, `throw`, atribuição a campo/array e lambda também passavam em silêncio (ex.: `return stmt.executeQuery(sql)` não gerava achado). Ver `decisoes.md` e a issue #34.
+
+### 2.4 Falsos positivos possíveis
+
+- **Sem análise de tipos:** um método chamado `execute`, `exec` ou `search` numa classe que não é JDBC, `Runtime` ou LDAP também é tratado como destino.
+- **Sem sanitização modelada** (exceto XSS001): validar a entrada antes de usá-la (lista de valores permitidos, `Integer.parseInt`...) não é reconhecido como proteção. O valor passa a desconhecido, o que gera limitação e não achado, mas o scanner também nunca conclui que ficou seguro.
+
+### 2.5 O que o motor precisaria para cobrir mais
+
+Junção de ramos (`if/else`, `switch`, ternário), propagação por coleções (`list.add`), constantes estáticas qualificadas e análise entre métodos (issue #20). Sem isso, as regras de fluxo continuam perto de 0% no Benchmark.
+
+---
+
+## 3. Limitações por regra
+
+Cobertura = fração dos casos da amostra final do Benchmark com análise concluída. Contrato de cada regra em `contrato_<ID>.md`.
+
+| Regra | Tipo | Cobertura no Benchmark | Limitações específicas |
+|---|---|---|---|
+| SQLI001 (CWE 89) | fluxo | 2% (2/100) | Não reconhece `JdbcTemplate`, JPA/Hibernate nem outros frameworks; `prepareStatement` só é destino pelo 1º argumento. Nenhum dos 50 casos vulneráveis da amostra foi detectado (todos parciais). |
+| XSS001 (CWE 79) | fluxo | 0% (0/100) | Só saída HTML genérica: **não distingue contexto** (atributo, JavaScript, URL, CSS); um valor escapado para HTML é tratado como seguro mesmo onde isso não basta. Sanitizadores por lista fixa. Detalhes: `decisoes/xss.md`. |
+| CMDI001 (CWE 78) | fluxo | 0% (0/100) | Regra ajustada após o piloto; amostra final refeita com semente nova. |
+| PATH001 (CWE 22) | fluxo | 0% (0/100) | Sinaliza `new File(x)` mesmo quando usado só para `getName()` (falso positivo). |
+| LDAPI001 (CWE 90) | fluxo | 0% (0/40) | Amostra pequena (o Benchmark tem 59 casos). |
+| XPATH001 (CWE 643) | fluxo | 0% (0/20) | Sinaliza `Pattern.compile(entrada)` (falso positivo); amostra pequena (35 casos no Benchmark). |
+| TRUST001 (CWE 501) | fluxo | 0% (0/60) | Sessão vinda de parâmetro ou campo não é reconhecida (falso negativo silencioso); `request.setAttribute` e `ServletContext` não são cobertos. |
+| HASH001 (CWE 328) | padrão | 72% | Algoritmo não literal (variável, propriedade) vira limitação. Regra ajustada após o piloto. |
+| WEAKRAND001 (CWE 330) | padrão | 91% | Sinaliza **qualquer** `java.util.Random`, sem saber se o valor é usado para segurança (falso positivo em usos inofensivos). |
+| CRYPTO001 (CWE 327) | padrão | 75% | Algoritmo/modo não literal vira limitação. |
+| COOKIE001 (CWE 614) | padrão (ausência) | 100% (40/40) | `setSecure` dentro de `if`, cookie passado a outro método ou `setSecure` depois de `addCookie` viram limitação. Não cobre `Set-Cookie` via `setHeader`, nem `Secure` imposto pelo `web.xml` ou pelo servidor (possível falso positivo). Só 40 dos 67 casos medidos. |
+
+---
+
+## 4. IA (interpretação dos achados)
+
+A IA **só explica** achados que o scanner já encontrou. Ela não detecta, não cria, não remove e não altera achados, e o relatório técnico continua válido mesmo quando ela falha.
+
+### 4.1 Limites de uso da API (cota)
+
+| Item | Valor atual | Observação |
+|---|---|---|
+| Modelo | `gemini-3.5-flash` | Modelo final (12/11/2026). O `gemini-3.8-flash` respondeu 503 em todas as tentativas. |
+| Plano da chave | **Camada gratuita (Free Tier)** | Confirmado pelas mensagens de erro da API (issue #25). |
+| Limite por minuto | **5 requisições** | Erro `429` com `GenerateRequestsPerMinutePerProjectPerModel-FreeTier`. Esperar o tempo indicado em `retryDelay` (cerca de 40 s). |
+| Limite por dia | **20 requisições** | Erro `429` com `GenerateRequestsPerDayPerProjectPerModel-FreeTier`. Só volta no dia seguinte. |
+| Tempo máximo por chamada | 30 s | Acima disso, `ReadTimeout` ou `504 DEADLINE_EXCEEDED`. |
+| Servidor sobrecarregado | `503 UNAVAILABLE` | Transitório; ocorreu várias vezes em 03 e 12/11. |
+
+- Cada clique em **"Pedir explicação à IA"** gasta 1 requisição (ou mais, se houver nova tentativa). A revisão completa (`tools/revisao_ia.py`) precisa de 20, ou seja, a cota de um dia inteiro.
+- Novas tentativas: a interface tenta 2 vezes, com 1 s de espera; o `tools/revisao_ia.py` tenta 3 vezes, com 5 s. **Em 429 não há nova tentativa**, para não gastar cota à toa.
+- A mensagem de cota cita o modelo `gemini-3.6-flash`, embora a requisição use `gemini-3.5-flash`. O motivo não foi apurado (provável nome interno do Google); não muda o resultado.
+- Para ter mais volume, é preciso ativar o faturamento (billing) no projeto da chave, no Google Cloud. Uma assinatura de consumidor (ex.: Google AI Pro) não é a mesma coisa.
+- **Não rode `tools/revisao_ia.py` no dia de uma apresentação:** ele pode consumir a cota do dia.
+
+### 4.2 Tamanho do relatório
+
+- O relatório inteiro vai **numa única chamada**. Com muitos arquivos ou achados (ex.: um `.zip` grande), o prompt cresce, a resposta demora mais e aumenta a chance de estourar os 30 s ou de a IA deixar achados sem explicação (status `parcial`, com "sem explicação para: F-00xx").
+- Não há divisão automática do relatório em partes, e o limite prático não foi medido. Para projetos grandes, filtre as regras (revisão dedicada) ou analise menos arquivos por vez antes de pedir a explicação.
+
+### 4.3 O que a IA recebe e o que não recebe
+
+- Recebe **só o relatório técnico**: arquivo, método, linhas, fonte, destino, percurso, trecho de evidência e motivo. **Não recebe o arquivo completo**, então não conhece o restante do código e pode explicar sem contexto.
+- Arquivos sem achado não são explicados, e um arquivo `parcial` não ganha explicação sobre o que deixou de ser analisado.
+
+### 4.4 O prompt ainda é o da SQL Injection
+
+O texto de instrução (`INSTRUCAO` em `src/interpretador_ia.py`) diz "achados de um scanner estático de SQL Injection" e sugere "consulta parametrizada" como correção. Ele **não foi atualizado** para as 11 regras de propósito: as 15 explicações da revisão foram geradas com ele, e mudar o prompt agora invalidaria essa amostra. Consequências:
+- a correção sugerida pela IA pode ser inadequada para regras que não são de SQL (nas explicações de HASH, WEAKRAND, CRYPTO e COOKIE já geradas a IA se adaptou ao achado, mas isso **não foi medido**);
+- a planilha de triagem traz uma correção fixa e confiável por regra (coluna "Como corrigir", de `src/regras/guia.py`), independente da IA.
+
+Atualizar o prompt é uma decisão pendente e exigiria refazer a revisão da IA.
+
+### 4.5 O que é verificado automaticamente e o que não é
+
+| Verificação | Automática? |
 |---|---|
-| Fluxo (fonte → destino) | SQLI001 (CWE 89), XSS001 (79), CMDI001 (78), PATH001 (22), LDAPI001 (90), XPATH001 (643), TRUST001 (501) |
-| Padrão (uso inseguro) | HASH001 (328), WEAKRAND001 (330), CRYPTO001 (327), COOKIE001 (614, ausência de `setSecure(true)`) |
+| A resposta está no formato JSON esperado | Sim (senão, status `falha`) |
+| A IA citou um ID de achado que não existe ou repetiu um ID | Sim: a explicação é **rejeitada** |
+| Algum achado ficou sem explicação | Sim: status `parcial` |
+| As linhas citadas no texto existem no achado | Só na revisão (`tools/revisao_ia.py`, coluna `verif_auto_*`) |
+| O conteúdo está tecnicamente correto, sem informação inventada e claro | **Não.** Só por revisão humana, que **ainda não foi feita** (0 de 15 explicações avaliadas; página "Benchmark - Revisão da IA", issue #15) |
 
-As seções abaixo descrevem primeiro a SQLI001 (recorte original, base do motor de fluxo); as limitações de fluxo valem para todas as regras de fluxo. As regras acrescentadas têm seções próprias no fim. Resultados consolidados: `relatorio_avaliacao.md`.
+### 4.6 Outras limitações da IA
 
-## SQLI001: fontes e destinos
-- Fontes: `getParameter`, `getParameterValues`, `getHeader`, `getCookies`, `getQueryString`.
-- Destinos: `execute`, `executeQuery`, `executeUpdate`, `executeLargeUpdate`, `addBatch`, `prepareStatement` (1º argumento).
-- Não reconhecidos: `JdbcTemplate` (`query`, `queryForObject`, `update`...), `createQuery`/`createNativeQuery` (JPA/Hibernate) e outros frameworks.
+- **Respostas variam:** o mesmo relatório pode gerar explicações diferentes a cada chamada. Prompt, resposta bruta, modelo e tempo ficam registrados em cada interpretação gravada.
+- **Privacidade:** o relatório, com nomes de arquivos, nomes de métodos e trechos de código, é enviado ao Google. Pelos termos da Gemini API, o conteúdo enviado em serviços não pagos pode ser usado pelo Google para melhorar produtos (conferir os termos vigentes). **Não use a explicação por IA com código confidencial.** O scanner e os relatórios funcionam sem IA e sem internet.
+- **Avaliação da IA restrita:** a revisão usa só achados das 4 regras de padrão, porque as regras de fluxo não tiveram achados no Benchmark. A qualidade das explicações para regras de fluxo não será medida nesta amostra.
 
-## Construções Java suportadas
-Declaração e atribuição de variáveis locais, cópia, concatenação com `+` e `+=`, chamadas de método, `try` sem recursos (corpo linear), parênteses e casts.
+---
 
-**Desde 12/11/2026:** chamadas dentro de `return`, `throw` e de atribuição a campo ou posição de array (`this.x = ...`, `a[0] = ...`) também são analisadas; o valor guardado em campo/array não é acompanhado depois. Lambdas e classes anônimas **não** são analisadas (o corpo roda depois, fora do fluxo linear): se tiverem chamadas, o arquivo vira `parcial` com a limitação "construção 'lambda' não analisada". Antes dessa data, essas construções eram ignoradas **sem aviso**: um destino dentro delas não gerava achado e o arquivo podia sair como `concluido`.
+## 5. Avaliação no OWASP Benchmark
 
-## Limitações conhecidas
-1. **Fluxo apenas linear dentro de um método.** `if`, `for`, `while`, `do`, `switch`, `try-with-resources` e `synchronized` não são percorridos: o arquivo vira `parcial` e variáveis escritas lá dentro viram desconhecidas.
-2. **Sem análise entre métodos/arquivos**, campos de classe ou parâmetros: valores de lá são desconhecidos.
-3. **Ternário, chamadas de método de string (`trim`, `format`...), arrays, coleções e `new`** resultam em valor desconhecido.
-4. **Sem análise de tipos:** destinos são reconhecidos só pelo nome do método (possível falso positivo em classes não JDBC com método homônimo).
-5. **Fontes e destinos por lista fixa.**
-6. **`catch`/`finally` não são analisados**, só invalidam variáveis escritas.
-7. **Parcial nunca significa seguro.** Um arquivo `parcial` sem achado não foi concluído como seguro.
+- **Benchmark sintético:** os casos são gerados por modelos e seguem padrões repetitivos (muitos `if`, métodos auxiliares, ternários). Bons ou maus resultados ali não se transferem automaticamente para código real.
+- **Commit fixado** (`1fa16b8`) e **amostras** de 20 a 100 casos por regra (piloto e avaliação final disjuntos, semente fixa). LDAPI001, XPATH001 e COOKIE001 têm amostras menores porque o Benchmark tem poucos casos dessas categorias.
+- **Métricas só sobre os casos concluídos:** precisão, recall e F1 ignoram os casos `parcial`. Precisão e recall de 1,00 nas regras de padrão valem para 72% a 100% dos casos, não para todos. Nas regras de fluxo quase nenhum caso foi concluído, então as métricas ficam indefinidas.
+- **Ajustes após o piloto:** HASH001 e CMDI001 foram alteradas depois de ver o resultado do piloto (não da avaliação final), o que reduz a independência dessas duas medições (issue #22).
+- **Reexecução da WEAKRAND001 na mesma amostra:** após a correção do parser de 12/11, a avaliação final foi refeita na mesma amostra (94% → 91%), porque a correção não veio do Benchmark. O orientador ainda precisa confirmar que aceita isso (issue #11).
+- **Critérios de limitação diferentes** entre SQLI001/XSS001 (amplo) e as demais regras de fluxo (restrito): números não comparáveis diretamente (issue #21).
+- **Independência:** as regras foram escritas a partir de documentação OWASP, CWE e Java, sem ler o código do Benchmark. As correções de 12/11 vieram de arquivos de teste do autor, não do Benchmark. Já a afirmação dos agentes que implementaram as Fases A, B e C, de que não leram os arquivos do Benchmark, não pode ser verificada.
+- **Detalhamento dos erros:** cada pasta de avaliação em `resultados/` tem um `analise_erros.md` com a contagem das construções que tornaram os casos parciais (ex.: na SQLI001, `if` em 79 dos 100 casos, `while` em 14, `switch` em 13). Também dá para ler pela página "Benchmark - Resultados".
 
-## Evidência no Benchmark (OWASP Benchmark 1fa16b8, CWE 89)
-Ver `resultados/2026-11-03_avaliacao_final/analise_erros.md`. Em 100 casos: 2 concluídos (2%), 98 parciais; **em 79 deles há ao menos um `if`**, em 14 `while`, em 13 `switch`, em 9 `for`; em 19 o destino `execute` e em 18 `prepareStatement` receberam consulta de origem indeterminada (ternários e métodos auxiliares). Nenhum FP ou FN, porque nenhum caso vulnerável foi concluído: o scanner **não sinalizou nenhum dos 50 casos vulneráveis** (todos parciais). Esse é um resultado negativo real do recorte do TCC 1, não um erro de medição.
+---
 
-## XSS001 (CWE 79) — acrescentado em 03/11/2026
-Contrato em `docs/contrato_XSS001.md`; diário e limitações detalhadas em `docs/decisoes/xss.md`.
-- Só saída HTML genérica: **não distingue contexto** (atributo, JavaScript, URL, CSS). Um valor escapado para HTML é tratado como seguro mesmo em contexto onde isso não basta.
-- Mesmas limitações de fluxo da SQLI001 (linear, um método; `if`/laços/`switch` tornam o arquivo `parcial`).
-- Sanitizadores reconhecidos por lista fixa; codificador não reconhecido resulta em valor desconhecido (limitação), não em achado.
-- **Evidência no Benchmark (CWE 79, commit 1fa16b8): piloto 0/20 e avaliação final 0/100 concluídos; todos `parcial`.** Na amostra final, `if` em 85 arquivos, `while` em 14, `switch` em 4; escrita na resposta (`getWriter`) de origem indeterminada em 83. TP/FP/TN/FN = 0, métricas indefinidas. A regra só foi verificada nos exemplos rotulados à mão e nos testes.
-- Em revisão geral cada regra usa o seu próprio fluxo (fontes e sanitizadores próprios), para que um sanitizador de uma regra não torne seguro um valor perigoso para outra.
+## 6. Interface
 
-## Fases A e B (04/11/2026)
-Contratos: `docs/contrato_<ID>.md`; diário, tabelas e decisões: `docs/decisoes/fases_a_b.md`. Resultados na tabela do README.
-
-**Falsos positivos e falsos negativos assumidos (documentados nos contratos e testados):**
-- WEAKRAND001 sinaliza qualquer `java.util.Random`, sem distinguir o contexto de uso.
-- XPATH001 sinaliza `Pattern.compile(entrada)`; PATH001 sinaliza `new File(x)` mesmo usado só para `getName()`.
-- TRUST001 não reconhece sessão HTTP vinda de parâmetro ou campo: falso negativo silencioso.
-- HASH001 e CRYPTO001: argumento não literal vira limitação (parcial).
-- COOKIE001: `setSecure` dentro de `if`, cookie passado a método auxiliar ou `setSecure` depois de `addCookie` viram limitação, nunca 'seguro'.
-- Sem análise de tipos nem de sanitização (exceto XSS001).
-- **Regras de fluxo (CMDI, PATH, LDAPI, XPATH, TRUST): cobertura 0% no Benchmark.**
-
-**Necessidades do motor (`src/fluxo.py`), não implementadas:** junção de ramos (`if/else`, `switch`, ternário), propagação por coleções (`list.add`), campo estático qualificado como constante.
-
-**Mudanças no parser (aditivas):** `new X(...)` vira chamada `"new X"`; `Instrucao` ganhou `texto` e `chamadas` (chamadas dentro de `if/for/catch`, sem fluxo); arrays viram concatenação dos elementos.
+- **Uso local e individual:** o Streamlit roda na máquina de quem o abre, sem login nem controle de acesso. Não é feito para ser publicado na internet.
+- **Resultado só na memória:** ao fechar ou recarregar a aba, o resultado da análise se perde. Exporte o JSON ou os CSVs antes.
+- **Entrada:** só arquivos `.java` ou um `.zip` (do zip, só os `.java`; limite de 500 arquivos e 20 MB descompactados). O Streamlit limita cada envio a 200 MB por padrão. Arquivos são lidos como UTF-8, e caracteres inválidos são substituídos.
+- **Revisão da IA:** as avaliações são gravadas em `resultados/2026-11-04_revisao_ia/avaliacao_humana.csv`, sem controle de edição simultânea: dois revisores ao mesmo tempo podem sobrescrever um ao outro. Não edite a `planilha_revisao.csv` no Excel; ao salvar, ele mudou o formato do arquivo (cada linha virou uma célula).
+- **Páginas do Benchmark:** a página de revisão só mostra o código se o Benchmark estiver em `dados/benchmark/BenchmarkJava` (ver `como_executar.md`, seção 7.1). A página de resultados só lê resultados já gravados; não executa nada.
+- **CSV:** usa `;` como separador (pensado para o Excel em português). Em Excel configurado em inglês, use Dados → De Texto/CSV. O `relatorio.csv` é dividido em seções e não é uma tabela única; para ler por programa, use o `relatorio.json` ou o `achados.csv`.

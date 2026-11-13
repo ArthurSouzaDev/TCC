@@ -165,3 +165,9 @@
 - **Objetivo:** permitir analisar vários arquivos de uma vez (pedido do usuário).
 - **Arquivos:** `src/entrada.py` (novo), `app.py`, `tests/{test_entrada,test_app}.py`, `README.md`, `docs/{como_executar,decisoes,progresso}.md`.
 - **Verificações:** `pytest` 146 passed (zip, caminho malicioso, nomes repetidos, nomes originais, filtro por arquivo na interface); os dois arquivos de teste do autor juntos: 12 achados, IDs F-0001 a F-0012, nomes originais no CSV.
+
+## 2026-11-12 (limitações reescritas)
+
+- **Objetivo:** documento único de limitações, incluindo os limites da IA (pedido do usuário).
+- **Arquivo:** `docs/limitacoes.md` reescrito em 6 seções: resumo, scanner (o que é analisado, o que vira parcial, o que passa em silêncio, falsos positivos), regras, IA (cota 5/min e 20/dia, tamanho do relatório, prompt ainda de SQLi, o que é validado, privacidade), avaliação no Benchmark e interface. O conteúdo anterior foi incorporado; o histórico continua em `decisoes.md`.
+- **Verificações:** fatos conferidos no código (`src/interpretador_ia.py`, `src/regras/*`, `tools/revisao_ia.py`) e por sondagem: `jdbcTemplate.query` passa sem aviso (destino fora da lista); `@RequestParam`, `String.format`, `StringBuilder` e método auxiliar viram parcial.

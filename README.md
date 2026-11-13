@@ -112,7 +112,7 @@ scanner-sqli-java/
     ├── contrato_<ID>.md       # contrato de cada regra
     ├── Plano_de_Marcos_TCC1.1.md  # plano em vigor
     ├── relatorio_avaliacao.md # tabela de resultados no Benchmark
-    ├── limitacoes.md          # construções suportadas e limitações
+    ├── limitacoes.md          # limitações: scanner, regras, IA (cota e prompt), avaliação e interface
     ├── decisoes.md            # decisões e justificativas (base do artigo do TCC 2)
     └── progresso.md           # registro de progresso por sessão
 ```
