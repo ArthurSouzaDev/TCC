@@ -206,3 +206,8 @@ Não encontrado: arquivos faltando no clone, dependências fora do `requirements
 - A interface aceita **vários `.java` ou um `.zip`** (e vários exemplos) numa execução só. A lógica fica em `src/entrada.py` (testável, sem Streamlit): grava os arquivos numa pasta temporária, chama o mesmo `analisar_pasta` da linha de comando e troca o caminho temporário pelo **nome original** no relatório. Antes, até com um arquivo, o relatório mostrava `C:/Users/.../Temp/tmpXXXX/arquivo.java`.
 - Zip: só `.java`; caminhos com `..`, raiz ou letra de unidade são neutralizados (nada é gravado fora da pasta temporária); limite de 500 arquivos e 20 MB descompactados. Nomes repetidos ganham sufixo ` (2)`.
 - Nenhuma mudança no scanner nem nas regras; as métricas não mudam.
+
+## 2026-11-12 · `limitacoes.md` reescrito como documento único
+- O arquivo crescia por blocos datados (SQLI001, XSS001, Fases A e B) e já dizia coisas desatualizadas. Foi reescrito por área, com uma seção própria para os limites da IA (pedido do usuário) e a distinção entre o que **gera aviso** (`parcial`) e o que **passa em silêncio**.
+- Sondagem nova: destino fora da lista (ex.: `jdbcTemplate.query`) deixa o arquivo `concluido` sem achado, ou seja, falso negativo silencioso. Isso é inerente às listas fixas e foi apenas documentado, sem mudança no código.
+- Registrado como limitação, não corrigido: o prompt da IA ainda fala em "scanner de SQL Injection" e sugere "consulta parametrizada". Mudá-lo agora invalidaria as 15 explicações da revisão; fica como decisão pendente.
