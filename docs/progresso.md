@@ -176,3 +176,8 @@
 
 - **Objetivo:** atualizar a seção "Estrutura do repositório" do README para a estrutura atual (pedido do usuário).
 - **Feito:** árvore refeita a partir de `git ls-files`: `pages/`, as 11 regras com tipo e CWE, `guia.py`, `comum.py`, `entrada.py`, `visualizacao.py`, `tools/` arquivo por arquivo, `resultados/` por tipo de pasta, `docs/` completo e o que nunca vai para o Git. `docs/estrutura.md` foi mantido como histórico do plano de 20/10.
+
+## 2026-11-12 (caminho de um arquivo Java no README)
+
+- **Objetivo:** atualizar o diagrama "caminho de um arquivo Java pelo projeto" e colocá-lo no README (pedido do usuário).
+- **Feito:** diagrama refeito com o fluxo real: três entradas (linha de comando, interface com `src/entrada.py`, `tools/piloto_benchmark.py`) → `src/scanner.py` coordenando parser → fluxo → 11 regras → `schemas.py` → `relatorio.py` (JSON e dois CSVs, com `guia.py`) → IA, avaliador e interface → `tools/` e `pages/` (via `visualizacao.py`). Nova seção no README, com link no sumário; `docs/estrutura.md` atualizado com o mesmo diagrama; linha "Regras" da tabela de componentes corrigida (não é só SQL Injection).

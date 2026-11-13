@@ -39,26 +39,48 @@ scanner-sqli-java/
     └── progresso.md
 ```
 
-O caminho de um arquivo Java pelo projeto é este:
+O caminho de um arquivo Java pelo projeto é este (**atualizado em 12/11/2026**; versão mantida também no README):
 
 ```
-exemplos_dev/ ou dados/benchmark/
-        │
-        ▼
-src/parser_java.py  →  src/fluxo.py  →  src/regras/  →  src/scanner.py
-        (AST)           (estado das       (decide se há      (coordena tudo,
-                         variáveis)        achado)            roda sem IA)
-                                                                  │
-                                                                  ▼
-                                               src/relatorio.py → resultados/
-                                                                  │
-                                    ┌─────────────────────────────┴───────────┐
-                                    ▼                                         ▼
-                        src/interpretador_ia.py                     src/avaliador.py
-                        (explica achados)                           (métricas vs gabarito)
-                                    │
-                                    ▼
-                                 app.py (interface)
+ 1. ENTRADA (código Java; nunca é executado)
+ ┌──────────────────────────────┬──────────────────────────────────┬──────────────────────────────┐
+ │ Linha de comando             │ Interface: app.py                │ Avaliação no Benchmark       │
+ │ python -m src.scanner <pasta>│ exemplos, código colado, vários  │ tools/piloto_benchmark.py    │
+ │ (ex.: exemplos_dev/, demo/)  │ .java ou .zip → src/entrada.py   │ (amostra de dados/benchmark/)│
+ └──────────────┬───────────────┴────────────────┬─────────────────┴───────────────┬──────────────┘
+                └────────────────────────────────┼─────────────────────────────────┘
+                                                 ▼
+ 2. ANÁLISE (sem IA)               src/scanner.py  (coordena; arquivo por arquivo; IDs F-0001...)
+                                                 │ para cada arquivo
+                                                 ▼
+          src/parser_java.py  ──────▶  src/fluxo.py  ──────▶  src/regras/ (11 regras)
+          tree-sitter → métodos,       estado de cada          decide: achado, limitação
+          instruções e linhas          variável (externa,      ou nada; um fluxo por regra
+                                       conhecida, desconhecida)
+                                                 │
+                                                 ▼
+                                   src/schemas.py: relatório técnico
+                                   (achados, limitações, cobertura, versões)
+                                                 │
+ 3. SAÍDAS                                       ▼
+                         src/relatorio.py  (+ textos de src/regras/guia.py)
+                         relatorio.json · relatorio.csv (completo) · achados.csv (triagem)
+                                                 │
+                ┌────────────────────────────────┼────────────────────────────────┐
+                ▼                                ▼                                ▼
+ 4. USO   src/interpretador_ia.py       src/avaliador.py                 app.py (interface)
+          Gemini explica os achados     TP/FP/TN/FN contra o             relatório em abas,
+          (valida IDs; nunca detecta)   gabarito do Benchmark            explicação da IA e
+                │                                │                       downloads
+                ▼                                ▼
+          tools/revisao_ia.py           resultados/<data>_<regra>_*/
+          → resultados/                 metricas.json → tools/analise_erros.py
+            2026-11-04_revisao_ia/                    → tools/relatorio_avaliacao.py
+                │                                       → docs/relatorio_avaliacao.md
+                └────────────────┬───────────────┘
+                                 ▼
+          pages/ (lidas por src/visualizacao.py; não executam nada)
+          Benchmark - Revisão da IA · Benchmark - Resultados
 ```
 
 ---
