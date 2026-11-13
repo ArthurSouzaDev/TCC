@@ -4,7 +4,7 @@ Scanner estático **próprio**, escrito em Python, que sinaliza possíveis vulne
 
 Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 
-> **Estado em 12/11/2026:** scanner próprio com 11 regras (SQLI001, XSS001 e Fases A/B) sem IA, relatório JSON/CSV, avaliador, interpretação por IA (modelo final: `gemini-3.5-flash`) e interface Streamlit implementados e testados (127 testes no `pytest`). **Resultado no OWASP Benchmark:** regras de padrão analisam de 72% a 100% dos casos, sem erros nos casos analisados; regras de fluxo analisam de 0% a 2% (motor linear; ver [docs/limitacoes.md](docs/limitacoes.md)). Plano em vigor: [docs/Plano_de_Marcos_TCC1.1.md](docs/Plano_de_Marcos_TCC1.1.md). **Pendentes (dependem de pessoas):** aprovação do orientador do escopo ampliado, classificação humana das explicações da IA e cronometragem da demonstração. Guia passo a passo: [docs/como_executar.md](docs/como_executar.md).
+> **Estado em 12/11/2026:** scanner próprio com 11 regras (SQLI001, XSS001 e Fases A/B) sem IA, relatório JSON/CSV, avaliador, interpretação por IA (modelo final: `gemini-3.5-flash`) e interface Streamlit implementados e testados (139 testes no `pytest`). **Resultado no OWASP Benchmark:** regras de padrão analisam de 72% a 100% dos casos, sem erros nos casos analisados; regras de fluxo analisam de 0% a 2% (motor linear; ver [docs/limitacoes.md](docs/limitacoes.md)). Plano em vigor: [docs/Plano_de_Marcos_TCC1.1.md](docs/Plano_de_Marcos_TCC1.1.md). **Pendentes (dependem de pessoas):** aprovação do orientador do escopo ampliado, classificação humana das explicações da IA e cronometragem da demonstração. Guia passo a passo: [docs/como_executar.md](docs/como_executar.md).
 
 ---
 
@@ -85,7 +85,7 @@ scanner-sqli-java/
 ├── .gitignore                 # inclui .venv/, .env, resultados/brutos
 ├── .env.example               # modelo de variáveis (sem segredos)
 ├── app.py                     # interface Streamlit (página do scanner)
-├── pages/                     # páginas extras: revisão humana da IA e resultados no Benchmark
+├── pages/                     # páginas sobre o OWASP Benchmark: revisão humana da IA e resultados
 ├── src/
 │   ├── parser_java.py         # adapta a biblioteca de parsing; preserva linhas e erros
 │   ├── fluxo.py               # estado das variáveis: externa, conhecida, desconhecida
@@ -248,7 +248,7 @@ Scanner e IA são avaliados **separadamente**.
 
 ## Regras implementadas e resultados no Benchmark
 
-Estado em 12/11/2026: 11 regras registradas (`REGRAS`), 127 testes passando. Avaliação por regra, amostra final disjunta do piloto, nenhuma regra ajustada olhando a amostra final.
+Estado em 12/11/2026: 11 regras registradas (`REGRAS`), 139 testes passando. Avaliação por regra, amostra final disjunta do piloto, nenhuma regra ajustada olhando a amostra final.
 
 | Regra | CWE | Tipo | Cobertura final | TP/FP/TN/FN (casos avaliados) | Observação |
 |---|---|---|---|---|---|
@@ -260,7 +260,7 @@ Estado em 12/11/2026: 11 regras registradas (`REGRAS`), 127 testes passando. Ava
 | XPATH001 | 643 | fluxo | 0% (n=10 por classe) | 0/0/0/0 | |
 | TRUST001 | 501 | fluxo | 0% (n=30 por classe) | 0/0/0/0 | |
 | HASH001 | 328 | padrão | 72% | 36/0/36/0 | regra ajustada após o piloto (ver diário) |
-| WEAKRAND001 | 330 | padrão | 94% | 50/0/44/0 | sinaliza qualquer `Random` |
+| WEAKRAND001 | 330 | padrão | 91% (era 94%, ver ressalvas) | 50/0/41/0 | sinaliza qualquer `Random` |
 | CRYPTO001 | 327 | padrão | 75% | 36/0/39/0 | |
 | COOKIE001 | 614 | padrão (ausência) | 100% (40/40) | 20/0/20/0 | só 40 dos 67 casos medidos (pool seguro pequeno) |
 
@@ -269,6 +269,7 @@ Estado em 12/11/2026: 11 regras registradas (`REGRAS`), 127 testes passando. Ava
 - O 0% das regras de fluxo vem do motor linear (valor externo nunca é reconhecido por causa de `if`, métodos auxiliares, ternários...), não da especificação dos destinos. A causa exata no Benchmark **não foi confirmada**, porque as regras não podem ser ajustadas olhando o código dele.
 - Hipótese do roadmap ("regras de padrão cobrem mais que as de fluxo"): **sustentada nesta amostra e neste benchmark**.
 - Critérios diferentes: CMDI001, PATH001, LDAPI001, XPATH001 e TRUST001 usam o critério restrito (construção não analisada só é limitação se esconde um destino da regra); SQLI001 e XSS001 usam o amplo. Os números **não são diretamente comparáveis** (issue aberta).
+- **Correção do parser em 12/11/2026:** `return`, `throw` e atribuição a campo/array eram ignorados sem aviso (um destino como `return stmt.executeQuery(sql)` não gerava achado). A correção foi motivada por arquivos de teste do autor, não pelo Benchmark. A reexecução de todas as amostras já medidas só mudou a avaliação final da WEAKRAND001: 3 casos seguros passaram de concluído a parcial, e a cobertura caiu de 94% para 91%, na mesma amostra (`resultados/2026-11-12_weakrand001_avaliacao_final_parser_v2`). O resultado de 94% foi preservado como substituído.
 - HASH001 e CMDI001 foram alteradas depois do piloto; o processo (e a nova amostra de CMDI001) está em `docs/decisoes/fases_a_b.md`.
 - Resultados reproduzidos de forma independente pelo orquestrador (mesma amostra e mesmas contagens) para WEAKRAND001, HASH001, CRYPTO001, COOKIE001, SQLI001 e XSS001. As demais não foram reexecutadas.
 
@@ -297,7 +298,7 @@ py -m venv .venv
 # Testes
 .venv\Scripts\python.exe -m pytest
 
-# Interface completa (scanner; no menu lateral: Revisão da IA e Resultados no Benchmark)
+# Interface completa (scanner; no menu lateral, as páginas do OWASP Benchmark: revisão da IA e resultados)
 .venv\Scripts\streamlit.exe run app.py
 ```
 

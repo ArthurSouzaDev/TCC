@@ -4,7 +4,10 @@ Uso: python tools/relatorio_avaliacao.py
 Só lê resultados já gerados; não executa o scanner.
 """
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 RES = Path("resultados")
 
@@ -18,7 +21,9 @@ linhas = ["# Relatório de avaliação no OWASP Benchmark (gerado por `tools/rel
           "Precisão, recall e F1 são calculados **só sobre os casos avaliados** (achado, ou arquivo concluído sem achado); parciais e falhas ficam fora e entram apenas na cobertura. `n/d` = indefinido (nenhum caso avaliado).\n",
           "| Regra | CWE | Fase | Semente | Casos | TP | FP | TN | FN | Avaliados | Cobertura | Precisão | Recall | F1 | Taxa FP | Pasta |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
-for pasta in sorted(RES.glob("2026-11-03_*")):
+from src.visualizacao import SUBSTITUIDAS  # noqa: E402
+
+for pasta in sorted(RES.glob("2026-11-*_*")):
     f = pasta / "metricas.json"
     if not f.exists():
         continue
@@ -32,9 +37,13 @@ for pasta in sorted(RES.glob("2026-11-03_*")):
         cwe = m.get("cwe", "?")
     if "_v1" in nome:
         fase += " (v1, descartada)"
+    elif nome in SUBSTITUIDAS:
+        fase += f" (substituída por `{SUBSTITUIDAS[nome]}`)"
+    elif "_parser_v2" in nome:
+        fase += " (parser v2, 12/11)"
     linhas.append(
         f"| {regra} | {cwe} | {fase} | {m['semente']} | {len(m['amostra'])} | {m['TP']} | {m['FP']} | {m['TN']} | {m['FN']} | "
         f"{m['avaliados']} | {fmt(m['cobertura'])} | {fmt(m['precisao'])} | {fmt(m['recall'])} | {fmt(m['f1'])} | {fmt(m['taxa_fp'])} | `{nome}` |")
-linhas.append("\n**Ressalvas:** ver `docs/limitacoes.md` e `docs/decisoes/fases_a_b.md` (HASH001 e CMDI001 foram ajustadas após o piloto; critérios de limitação diferem entre regras).")
+linhas.append("\n**Ressalvas:** ver `docs/limitacoes.md` e `docs/decisoes/fases_a_b.md` (HASH001 e CMDI001 foram ajustadas após o piloto; critérios de limitação diferem entre regras). Em 12/11/2026 o parser passou a analisar `return`, `throw`, atribuição a campo/array e a sinalizar lambdas; a reexecução de todas as amostras só mudou a avaliação final da WEAKRAND001 (3 casos seguros passaram de concluído a parcial), refeita na mesma amostra (`docs/decisoes.md`).")
 Path("docs/relatorio_avaliacao.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
 print("\n".join(linhas))

@@ -1,11 +1,12 @@
-"""Página de resultados no OWASP Benchmark. Só lê os metricas.json e analise_erros.md já gerados."""
+"""Benchmark: resultados do scanner no OWASP Benchmark. Só lê os metricas.json e analise_erros.md já gerados."""
 
 import streamlit as st
 
 from src.visualizacao import RES, carregar_metricas
 
-st.set_page_config(page_title="Resultados no Benchmark", layout="wide")
-st.title("Resultados no OWASP Benchmark")
+st.set_page_config(page_title="Benchmark: resultados", layout="wide")
+st.title("Benchmark: resultados do scanner no OWASP Benchmark")
+st.info("**Esta página é sobre o OWASP Benchmark**, o conjunto público de casos de teste em Java usado para avaliar o scanner no TCC. Os números abaixo medem o desempenho de cada regra em amostras do Benchmark (piloto e avaliação final), comparando os achados com o gabarito oficial. Ela **não** mostra o código que você analisa na página principal do scanner.", icon="🧪")
 st.caption("Benchmark Java, commit `1fa16b8`. Precisão, recall e F1 valem **só para os casos avaliados** "
            "(concluídos); parciais e falhas entram apenas na cobertura. Benchmark sintético: os números não "
            "indicam qualidade geral do scanner.")
@@ -40,14 +41,15 @@ f1, f2, f3 = st.columns([3, 2, 2])
 regras = sorted({l["regra"] for l in linhas})
 escolha = f1.multiselect("Regras", regras, default=regras)
 fase = f2.radio("Fase", ["final", "piloto", "todas"], horizontal=True)
-descartadas = f3.toggle("Incluir versões descartadas (v1)", value=False)
+descartadas = f3.toggle("Incluir versões descartadas ou substituídas", value=False,
+                         help="v1 de regras alteradas após o piloto e medições refeitas após correção do scanner")
 filtradas = [l for l in linhas if l["regra"] in escolha and (fase == "todas" or l["fase"] == fase)
              and (descartadas or not l["descartada"])]
 pct = st.column_config.NumberColumn(format="percent")
 num = st.column_config.NumberColumn(format="%.2f")
 st.dataframe(filtradas, hide_index=True, use_container_width=True,
              column_config={"cobertura": pct, "taxa_fp": pct, "precisao": num, "recall": num, "f1": num,
-                            "descartada": st.column_config.CheckboxColumn("descartada")})
+                            "descartada": st.column_config.CheckboxColumn("descartada/substituída")})
 st.caption("Métricas vazias = indefinidas (nenhum caso avaliado). Ressalvas: HASH001 e CMDI001 foram ajustadas "
            "após o piloto; critérios de limitação diferem entre regras (ver `docs/limitacoes.md` e "
            "`docs/decisoes/fases_a_b.md`).")

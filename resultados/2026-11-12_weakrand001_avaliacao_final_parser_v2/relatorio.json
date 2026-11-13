@@ -1,0 +1,1936 @@
+{
+  "execucao_id": "20261112T211659",
+  "iniciado_em": "2026-11-12T21:16:59-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "WEAKRAND001@0.1.0"
+  ],
+  "entrada": "resultados/tmp/amostra_cwe330",
+  "arquivos": [
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00023.java",
+      "hash_arquivo": "sha256:4a1e99b60cfc26ba6fc2ee11d6e3aec95cbfb936800e7555fd9db065c673a595",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0001",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            47
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 47)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00067.java",
+      "hash_arquivo": "sha256:e8fdf5df00803a9ed4b6b52bf865d64bc074ac1493ae45b6dde266afc1f1e00e",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0002",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            89
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.lang.Math.random() (linha 89)",
+          "percurso": [],
+          "evidencia": "java.lang.Math.random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00166.java",
+      "hash_arquivo": "sha256:fd484ff171d26335b515624beaaed0358db55b4a643498b1dcbea1e3c9cb654d",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0003",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            53
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 53)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00167.java",
+      "hash_arquivo": "sha256:6a0e7a6a96213c53a74300c8eecec2b117dabd3e821f6a2b25aed5a8cf72c50a",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0004",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            60
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 60)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00179.java",
+      "hash_arquivo": "sha256:cb01fdfbe86704f2c68368ae06d35f8817b8842f4dfb885bab1f61ecf9abad9d",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00185.java",
+      "hash_arquivo": "sha256:6b303036fead67dd398137a27a931ad134ea62d196d13e733b8e1eae6b8773d4",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00230.java",
+      "hash_arquivo": "sha256:c5c6841213e460c11df9c4a185d00aaab27631bb1a501c8d009801670739eef5",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0005",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            67
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 67)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00234.java",
+      "hash_arquivo": "sha256:1db69e12b28b5e54e597bbebb137ff27858414ef08925c74ed30dbf86931cb7d",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0006",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            69
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 69)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00236.java",
+      "hash_arquivo": "sha256:dff1ec9f26656847f5d9e3ae1603ae95fe4da13c450b727f30f6bf3e15a2a0f9",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0007",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            68
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 68)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00238.java",
+      "hash_arquivo": "sha256:6684c2ecb394d92deae80233fcd699afbb56d579f65744287fd8ccebb9de18b5",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0008",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            70
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 70)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00240.java",
+      "hash_arquivo": "sha256:c9cc80a861465dd87df468d500d8b81f70dbca287d619d427108378a4bacd93b",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0009",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            65
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 65)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00318.java",
+      "hash_arquivo": "sha256:9d59bc625b66d70cb6866b19fa59b75c06124e7d735851b81c06fd941fc3c7e0",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00369.java",
+      "hash_arquivo": "sha256:6ff89f65aec599d283e9050b4fef5549fae8eff422e56521b97b47ecbcf79b1e",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0010",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            51
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.lang.Math.random() (linha 51)",
+          "percurso": [],
+          "evidencia": "java.lang.Math.random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00414.java",
+      "hash_arquivo": "sha256:eed27bffcb1838d3fc4e5065850b1068cda1f838326e062cc76ba1df44d0495b",
+      "estado": "parcial",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "WEAKRAND001",
+          "metodo": "getNextNumber",
+          "linha": 131,
+          "motivo": "origem do gerador em generator.nextBytes(barray) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00416.java",
+      "hash_arquivo": "sha256:f66febe783f41572532f01fd908b7edf37d7a89df2fe358d198063b4854f7c94",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00419.java",
+      "hash_arquivo": "sha256:0dc137ecfa262c2d18bb06504b9595216bcdde03677b1e2bb61902df0f8470e4",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00561.java",
+      "hash_arquivo": "sha256:30f6504d7a4825bb3bb000608b445e5a38b33eff4e69738ccfc8c85327d89210",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0011",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            72
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 72)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00577.java",
+      "hash_arquivo": "sha256:073c713eddc533a174926049c2648f30aba06f415b2f6e0ad773fc1b6aba133c",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00653.java",
+      "hash_arquivo": "sha256:984b5755574a3d0d35afc1499cd5d24a934d19ad6d2232c8f33b8e25131c5494",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0012",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            55
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 55)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00662.java",
+      "hash_arquivo": "sha256:5857c65f305035bfc906b0e0a59784362e8af46726075a875da74b9732f167e1",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00663.java",
+      "hash_arquivo": "sha256:6b422e867fab6a108378523b303a08c2b72096f8a5249c6adb5154deaa6d40cb",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00664.java",
+      "hash_arquivo": "sha256:0add26daa2291f04532b5f30a89e8a0c3c491ad9451c444313a35f884178a0c0",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00734.java",
+      "hash_arquivo": "sha256:93995254141ec26a95214d28f1af29ba5d49663e6cd8e1a7640b336c84e69cbb",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0013",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            69
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 69)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00747.java",
+      "hash_arquivo": "sha256:83bef056c0ccdb8ac34e85e06b75816850d295958ea7bad6bcbfd1f9bb4db461",
+      "estado": "parcial",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "WEAKRAND001",
+          "metodo": "getNextNumber",
+          "linha": 114,
+          "motivo": "origem do gerador em generator.nextBytes(barray) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00819.java",
+      "hash_arquivo": "sha256:3107800e4470fe7fb862730e3059956184ac83becf33e7780e33cb1ab32dd91a",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0014",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            77
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 77)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00973.java",
+      "hash_arquivo": "sha256:25d4bb8445c88b59b6abf3ffe4254882bd3bcdd0242e89b86df409891fb3a664",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0015",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            68
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 68)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest00974.java",
+      "hash_arquivo": "sha256:0df7988d2cbe927378165f41e297cda22ef0007da07ba28c2afb7060305c86c5",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0016",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            68
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 68)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01060.java",
+      "hash_arquivo": "sha256:cd20f1ab472b956fb8a84a606093ed4a5f32a6fcb1a658c40e8f0dca0d24cfee",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0017",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            53
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 53)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01075.java",
+      "hash_arquivo": "sha256:61d5bb2777b8a710fdb68f4f5b8264cea548f646189ebee556a7f502537e6cc1",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01119.java",
+      "hash_arquivo": "sha256:9bc74c08e421e020cc7e34dfd3fa11d94ad9aa5f079c9d5161c75c36f6797778",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0018",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            63
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.lang.Math.random() (linha 63)",
+          "percurso": [],
+          "evidencia": "java.lang.Math.random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01127.java",
+      "hash_arquivo": "sha256:14a17064ab1bf15b0d37b330c04fad51e106e181c8946ba41796906f8c879bf7",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0019",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            63
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 63)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01133.java",
+      "hash_arquivo": "sha256:90c26a64825452be43b499519066904678d99fd50a30c488818f956314c1ba09",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0020",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            63
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 63)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01137.java",
+      "hash_arquivo": "sha256:31cb93bc8813969092f660a56e14f75c1068a89c1a14f499c0b9b2deee0ae0aa",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01139.java",
+      "hash_arquivo": "sha256:78f06d799bd09be7f216297daca7d40f2f13410e244661cd5c66d251bce6e9da",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01163.java",
+      "hash_arquivo": "sha256:6b130b170676124fdb667c43ba5489d0542bef32cc92c47617c51673a7311144",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0021",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            55
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.lang.Math.random() (linha 55)",
+          "percurso": [],
+          "evidencia": "java.lang.Math.random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01184.java",
+      "hash_arquivo": "sha256:3a77be08f5a1c3b805b55d822d9495f5ea70ee4a876c5c924f561fb6b7b81aba",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0022",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            55
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 55)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01275.java",
+      "hash_arquivo": "sha256:4d7578bc552b4b65a6756c963236c4b2c780bab7eeb6630ccddbda742090aca9",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0023",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            48
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 48)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01292.java",
+      "hash_arquivo": "sha256:d58c93241341bebbe581d18425be4ca13f02ee28037c1740d7cc190592a315e6",
+      "estado": "parcial",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "WEAKRAND001",
+          "metodo": "getNextNumber",
+          "linha": 112,
+          "motivo": "origem do gerador em generator.nextBytes(barray) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01294.java",
+      "hash_arquivo": "sha256:a47a935e3fc2e77cea78a6e9ba58f2dc9e763edd2c43558da2558e63a4198136",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01295.java",
+      "hash_arquivo": "sha256:92ebd8c99afaa597af6675ed55107d201ef49f4e21815de227b9b5d36f148f75",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01297.java",
+      "hash_arquivo": "sha256:3897d481bf8afbede40b8431a9b902911867c0c86464c67ececaa05bc92d2799",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01354.java",
+      "hash_arquivo": "sha256:ee97d14bb8e22d39b2221e0d75aee88d76a180dd91897710d2df7a20d41fbc4f",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0024",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            52
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 52)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01368.java",
+      "hash_arquivo": "sha256:ddc0ebf082c5e07d67412dac0057e395ca6707d36c26d009fb225141adbbebad",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01370.java",
+      "hash_arquivo": "sha256:642b3324697f4e1a345125d92ac4378b27722b29c6742c14913c151026355fd7",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01371.java",
+      "hash_arquivo": "sha256:c8ddebef95fb2e84847ce1b5399510af825a0387e3722b205af9e118c41c8e59",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01372.java",
+      "hash_arquivo": "sha256:952452da02a190840527e80fd22fc3344d1a687c018a77d0d1afecfcab229730",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01373.java",
+      "hash_arquivo": "sha256:ec69bac7eb2bcdbab04479117a9a92947534ad873c8f330e1b0f579906e405c1",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01432.java",
+      "hash_arquivo": "sha256:06617fbaa4e06698fa8b2dd340b6a871e0d87a0117d88a67aefc5fb078e2cfe3",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0025",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            62
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 62)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01518.java",
+      "hash_arquivo": "sha256:2309e96470470624df513924ba04c318b2341640bdc8e5490a7822d8ff082719",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0026",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            50
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 50)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01536.java",
+      "hash_arquivo": "sha256:22d5543116066eece926a3d5e46c58ad00fe81c2e4d1172fab4bff12aff26ff6",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01539.java",
+      "hash_arquivo": "sha256:fda5905f4027cedba18f8d84e1c79c0f33a7676122c2f5c0a5831e152ed3d7bb",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01545.java",
+      "hash_arquivo": "sha256:09f53f9c12c868bada23ec691904f422d90b3bd1825f1e25786c72b93d347061",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01575.java",
+      "hash_arquivo": "sha256:570f72656241729ae352e4e817fdd53c89a00e7c601bc9c17302ccde3e2c7794",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0027",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            50
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.lang.Math.random() (linha 50)",
+          "percurso": [],
+          "evidencia": "java.lang.Math.random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01603.java",
+      "hash_arquivo": "sha256:c659c1d840d8daf606dc2ced2108b89921081818815df5c241340dd02bfd7fdf",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0028",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            50
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 50)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01681.java",
+      "hash_arquivo": "sha256:4e8cd582a9f8a3a8cf41392d4ff37760f706a7b106cd84d44774061e42841dec",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0029",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            72
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 72)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01695.java",
+      "hash_arquivo": "sha256:5f94a98975d5f791c829b8624b1499eaea88bdc44c078a7b15c9c51a919307f0",
+      "estado": "parcial",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "WEAKRAND001",
+          "metodo": "getNextNumber",
+          "linha": 136,
+          "motivo": "origem do gerador em generator.nextBytes(barray) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01696.java",
+      "hash_arquivo": "sha256:db777f850d6bac514ec21a8f34843c448855ea2119e977a31f2bd1540d537698",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01707.java",
+      "hash_arquivo": "sha256:22d81943c73c62770eb76033e9336b99b0837cd7d64125fca77f90c5a9b15548",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01783.java",
+      "hash_arquivo": "sha256:1423c836e2b4c3cd72c9c5ad7587f71d7dc5646d9eb8dfbc409435e276891a46",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0030",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            49
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 49)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01786.java",
+      "hash_arquivo": "sha256:b9e473fac13d1bba3232b99619555e4496947f3f72469339a998f974eebefaee",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0031",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            49
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 49)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01854.java",
+      "hash_arquivo": "sha256:4f58ec3d3c4cbb890cc7ac99859d9bd7b7b9fcec779165847913c32dd2b278b5",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0032",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            68
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 68)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01857.java",
+      "hash_arquivo": "sha256:e230d71989451235c2478d873c430c1801fbf0b897df688cc746eb58e195b689",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0033",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            68
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 68)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01859.java",
+      "hash_arquivo": "sha256:8de8c8832bb25837eb746247c14770a77a4e744485f57d418b8bc4f086483c14",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0034",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            68
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 68)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01869.java",
+      "hash_arquivo": "sha256:7fb8a55ed5c864f21a2d7ae96410b368b97cc614ec7fc62b4885f326c2480d00",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01931.java",
+      "hash_arquivo": "sha256:57eb0e0b5c7550442490c55fbf1bd10e2d7cf7b66bf5440afe0b54a5e785e61d",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0035",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            53
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 53)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01932.java",
+      "hash_arquivo": "sha256:2ad8d72fd9a6b140c822d8a9e0fca157b46950b64c2aa8b689a1b0c7b9fbdd06",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0036",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            53
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 53)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01945.java",
+      "hash_arquivo": "sha256:9bdce85288fda2bcab0a1df9f8103e014d841bfb4f7423271eda689e96e263d8",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01948.java",
+      "hash_arquivo": "sha256:0fc38321bd836c4f3980914018e7e75b9efaf57071243d4e5134cd6c5289c9cf",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01950.java",
+      "hash_arquivo": "sha256:982a9865ec054f6c863acbbc08a8e47d14a669f9ca9ef2d0277eebb5e4c66212",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01954.java",
+      "hash_arquivo": "sha256:035a68e387f2999284f1d514426bbaa0c130854eb940fb2413dd93f9ea78ef0d",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest01992.java",
+      "hash_arquivo": "sha256:f94d36b259dd760242198844e65abe37a36483fc8e12521f0f11c6780b291325",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0037",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            63
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.lang.Math.random() (linha 63)",
+          "percurso": [],
+          "evidencia": "java.lang.Math.random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02001.java",
+      "hash_arquivo": "sha256:c025ab33ccb82e44d6e29e43b5d8dad4e614633e5717faf5f1b0ac5ed966cf4d",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0038",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            63
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 63)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02010.java",
+      "hash_arquivo": "sha256:484a8dcde5ea74e8334c1744e4062e0b53c01cfc8a6a44c221520c174feb7474",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02039.java",
+      "hash_arquivo": "sha256:eeeb0ec28c1f158b6d1fdddf3820d2fb5fcbe37e3c0c7b89948d81d8501f026c",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0039",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            55
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.lang.Math.random() (linha 55)",
+          "percurso": [],
+          "evidencia": "java.lang.Math.random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02060.java",
+      "hash_arquivo": "sha256:a9cf4c9e436181365f92e57392a0938901cebe7c55242ef76a5828a849e2d42f",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0040",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            55
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 55)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02074.java",
+      "hash_arquivo": "sha256:32e57336d1e16b340908d40492f499ce6e620dddfb894b895012d8fe100724d6",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02075.java",
+      "hash_arquivo": "sha256:4e4a5b71a4cfdfee1af8b586ae8e2e6940ed90c77f0c4cedc8fbb4df904ff046",
+      "estado": "parcial",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "WEAKRAND001",
+          "metodo": "getNextNumber",
+          "linha": 115,
+          "motivo": "origem do gerador em generator.nextDouble() não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02076.java",
+      "hash_arquivo": "sha256:e399cb3bc39a60b1c2c54597bf50b918913cd0a0827377de1be295f06193b840",
+      "estado": "parcial",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "WEAKRAND001",
+          "metodo": "getNextNumber",
+          "linha": 115,
+          "motivo": "origem do gerador em generator.nextDouble() não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02080.java",
+      "hash_arquivo": "sha256:7d5377517177e0d781282b11b5462bab3f034398c31e51d9dd5b0bb4d9803064",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02117.java",
+      "hash_arquivo": "sha256:6df2f95086b19e110a2ae88522e99de70023113aea9b0ba316372a32e9d87116",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0041",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            48
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "java.lang.Math.random() (linha 48)",
+          "percurso": [],
+          "evidencia": "java.lang.Math.random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02139.java",
+      "hash_arquivo": "sha256:5a368524d15caef87eb98e4144a5c6929ad3c6fc03043a79434bdcd55130dbd1",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0042",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            48
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 48)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02160.java",
+      "hash_arquivo": "sha256:0a3faff6de3bde889a88318551e96fcf28c542da9aa54449c3781d9e70a980cb",
+      "estado": "parcial",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "WEAKRAND001",
+          "metodo": "getNextNumber",
+          "linha": 108,
+          "motivo": "origem do gerador em generator.nextDouble() não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02161.java",
+      "hash_arquivo": "sha256:892c12194c06a4e912e62c8556289903fe4e2f3039a817d8f88375e6068053c1",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02254.java",
+      "hash_arquivo": "sha256:b3a1ccddcb3bc605c53c75956671f6d40bc972aa049a8aeeac69c67ceba34a5e",
+      "estado": "parcial",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "WEAKRAND001",
+          "metodo": "getNextNumber",
+          "linha": 116,
+          "motivo": "origem do gerador em generator.nextBytes(barray) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02257.java",
+      "hash_arquivo": "sha256:dd6cf1468969bfd4d181a8f5cf0ebccbe056a69746b3e49fbaa6246c480a58a2",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02351.java",
+      "hash_arquivo": "sha256:af4f33be713cf577969a6db39c18a99cba1b6da54dd28b721ecf9eca8a3dec33",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02415.java",
+      "hash_arquivo": "sha256:b3f46624946add1ae7a546b4a3eb78c25787820297ab427dacc65f03a70729fc",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0043",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            51
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 51)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02417.java",
+      "hash_arquivo": "sha256:442198387014c13cc0d5830446e2e72d0968ee27c67acb0519f42446d270223b",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0044",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            50
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 50)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02435.java",
+      "hash_arquivo": "sha256:66021729941ca0e34bbc29d4303a369c93f5c753505f55bfb6b927751665159f",
+      "estado": "parcial",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "WEAKRAND001",
+          "metodo": "getNextNumber",
+          "linha": 114,
+          "motivo": "origem do gerador em generator.nextBytes(barray) não pôde ser determinada"
+        }
+      ],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02436.java",
+      "hash_arquivo": "sha256:e598d5dbf09f69580baa4750645c6d2698e09f62ee2f27a404277d374b3724fa",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02497.java",
+      "hash_arquivo": "sha256:7788e2606fbd79918ad895a7322399e4c984f909227e91f43538bb0c74d601a4",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0045",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            50
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 50)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02500.java",
+      "hash_arquivo": "sha256:c0a973691b381d89092f6ee310bb65ad6644a4a6630a7fbd5e6c43eae9a28e00",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0046",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            50
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 50)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02505.java",
+      "hash_arquivo": "sha256:226c6766ee8a17c896ee3686dceca64dc00a30a50c0e53d685ffbd6c0d3cd5b1",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0047",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            50
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 50)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02506.java",
+      "hash_arquivo": "sha256:4c53005af055446a5a4198e45c78d6d7c80dcc7afdc7929af1db9997c975bc71",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0048",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            50
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 50)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02606.java",
+      "hash_arquivo": "sha256:66d4472dbef4a3d1fd9bd6ca26f5ef70f9744a130ca4debc72615b96d9e72ade",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0049",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            72
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 72)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02619.java",
+      "hash_arquivo": "sha256:be8a3430469bf29105f4d22c5f4f486c3e37ea0495c9b26c3651dd3e5f8a075e",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02621.java",
+      "hash_arquivo": "sha256:2446e2681921e30820d997ace582eee3bf3709f4b3c1e67f750123ee7246270a",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02705.java",
+      "hash_arquivo": "sha256:c3811fe8d71539d477f7d9f77de02fe5ab5e2a0859a0870d5fe0204d4e86d3b6",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0050",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "doPost",
+          "linhas": [
+            49
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new java.util.Random() (linha 49)",
+          "percurso": [],
+          "evidencia": "new java.util.Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02717.java",
+      "hash_arquivo": "sha256:50493b996e1994e24b9a48290244c75a26ed2a0294f105264561d93bf3fcdf9f",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "resultados/tmp/amostra_cwe330/BenchmarkTest02721.java",
+      "hash_arquivo": "sha256:eddf1069da360f0a612164bed500520b271944188c0471792d784017263058ec",
+      "estado": "concluido",
+      "regras_executadas": [
+        "WEAKRAND001@0.1.0"
+      ],
+      "achados": [],
+      "limitacoes": [],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 100,
+    "concluido": 91,
+    "parcial": 9,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}
