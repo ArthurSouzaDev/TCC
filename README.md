@@ -4,7 +4,7 @@ Scanner estático **próprio**, escrito em Python, que sinaliza possíveis vulne
 
 Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 
-> **Estado em 12/11/2026:** scanner próprio com 11 regras (SQLI001, XSS001 e Fases A/B) sem IA, relatório JSON/CSV, avaliador, interpretação por IA (modelo final: `gemini-3.5-flash`) e interface Streamlit implementados e testados (139 testes no `pytest`). **Resultado no OWASP Benchmark:** regras de padrão analisam de 72% a 100% dos casos, sem erros nos casos analisados; regras de fluxo analisam de 0% a 2% (motor linear; ver [docs/limitacoes.md](docs/limitacoes.md)). Plano em vigor: [docs/Plano_de_Marcos_TCC1.1.md](docs/Plano_de_Marcos_TCC1.1.md). **Pendentes (dependem de pessoas):** aprovação do orientador do escopo ampliado, classificação humana das explicações da IA e cronometragem da demonstração. Guia passo a passo: [docs/como_executar.md](docs/como_executar.md).
+> **Estado em 12/11/2026:** scanner próprio com 11 regras (SQLI001, XSS001 e Fases A/B) sem IA, relatório JSON/CSV, avaliador, interpretação por IA (modelo final: `gemini-3.5-flash`) e interface Streamlit implementados e testados (146 testes no `pytest`). **Resultado no OWASP Benchmark:** regras de padrão analisam de 72% a 100% dos casos, sem erros nos casos analisados; regras de fluxo analisam de 0% a 2% (motor linear; ver [docs/limitacoes.md](docs/limitacoes.md)). Plano em vigor: [docs/Plano_de_Marcos_TCC1.1.md](docs/Plano_de_Marcos_TCC1.1.md). **Pendentes (dependem de pessoas):** aprovação do orientador do escopo ampliado, classificação humana das explicações da IA e cronometragem da demonstração. Guia passo a passo: [docs/como_executar.md](docs/como_executar.md).
 
 ---
 
@@ -99,6 +99,7 @@ scanner-sqli-java/
 │   ├── relatorio.py           # exportação JSON/CSV
 │   ├── interpretador_ia.py    # envia relatório à API; valida IDs da resposta
 │   ├── visualizacao.py        # leitura de resultados e avaliação humana para as páginas da interface
+│   ├── entrada.py             # entrada da interface: vários .java ou .zip numa execução, com nomes originais
 │   └── avaliador.py           # TP/FP/TN/FN, métricas e cobertura
 ├── tests/                     # testes automatizados (pytest)
 ├── exemplos_dev/              # exemplos Java próprios, rotulados à mão
@@ -248,7 +249,7 @@ Scanner e IA são avaliados **separadamente**.
 
 ## Regras implementadas e resultados no Benchmark
 
-Estado em 12/11/2026: 11 regras registradas (`REGRAS`), 139 testes passando. Avaliação por regra, amostra final disjunta do piloto, nenhuma regra ajustada olhando a amostra final.
+Estado em 12/11/2026: 11 regras registradas (`REGRAS`), 146 testes passando. Avaliação por regra, amostra final disjunta do piloto, nenhuma regra ajustada olhando a amostra final.
 
 | Regra | CWE | Tipo | Cobertura final | TP/FP/TN/FN (casos avaliados) | Observação |
 |---|---|---|---|---|---|
@@ -298,7 +299,7 @@ py -m venv .venv
 # Testes
 .venv\Scripts\python.exe -m pytest
 
-# Interface completa (scanner; no menu lateral, as páginas do OWASP Benchmark: revisão da IA e resultados)
+# Interface completa (scanner de um ou vários arquivos/.zip; no menu lateral, as páginas do OWASP Benchmark)
 .venv\Scripts\streamlit.exe run app.py
 ```
 

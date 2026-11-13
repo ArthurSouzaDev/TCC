@@ -1,15 +1,16 @@
 """Interface Streamlit. Só apresenta: chama scanner e interpretador; sem lógica de detecção."""
 
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 import streamlit as st
 
 from src.config import carregar_env
+from src.entrada import EntradaInvalida, adicionar, analisar_textos, ler_zip
 from src.interpretador_ia import cliente_gemini, interpretar
 from src.regras import REGRAS
 from src.relatorio import exportar_csv, exportar_csv_achados, linhas_achados, linhas_arquivos
-from src.scanner import analisar_pasta
 from src.visualizacao import DESCRICAO, TIPO, trecho_texto
 
 carregar_env()
@@ -26,21 +27,42 @@ ESTADOS = {"concluido": "concluído", "parcial": "parcial", "erro_parsing": "err
 # --- 1. código ---
 st.subheader("1. Código")
 exemplos = sorted(Path("exemplos_dev").rglob("*.java"))
-origem = st.radio("Origem", ["Exemplo", "Colar código", "Enviar arquivo"], horizontal=True,
+origem = st.radio("Origem", ["Exemplos", "Colar código", "Enviar arquivos"], horizontal=True,
                   label_visibility="collapsed")
-codigo, nome = "", "entrada.java"
-if origem == "Exemplo" and exemplos:
-    ex = st.selectbox("Exemplo", exemplos, format_func=lambda p: p.relative_to("exemplos_dev").as_posix())
-    codigo, nome = ex.read_text(encoding="utf-8"), ex.name
+arquivos: dict[str, str] = {}  # nome relativo -> código
+
+
+def nome_ex(p):
+    return p.relative_to("exemplos_dev").as_posix()
+
+
+if origem == "Exemplos" and exemplos:
+    for ex in st.multiselect("Exemplos (escolha um ou vários)", exemplos, default=exemplos[:1], format_func=nome_ex):
+        adicionar(arquivos, nome_ex(ex), ex.read_text(encoding="utf-8"))
 elif origem == "Colar código":
     codigo = st.text_area("Código Java", height=250)
+    if codigo:
+        arquivos["entrada.java"] = codigo
 else:
-    up = st.file_uploader("Arquivo .java", type=["java"])
-    if up:
-        codigo, nome = up.getvalue().decode("utf-8", "replace"), up.name
-if codigo:
-    with st.expander(f"Ver código ({len(codigo.splitlines())} linhas)"):
-        st.code(codigo, language="java", line_numbers=True)
+    enviados = st.file_uploader("Arquivos .java (um ou vários) ou um .zip com o projeto", type=["java", "zip"],
+                                accept_multiple_files=True,
+                                help="Do .zip só os arquivos .java são lidos, mantendo as pastas. "
+                                     "Todos os arquivos são analisados numa execução só.")
+    for up in enviados or []:
+        if up.name.lower().endswith(".zip"):
+            try:
+                for nome, texto in ler_zip(up.getvalue()).items():
+                    adicionar(arquivos, f"{Path(up.name).stem}/{nome}", texto)
+            except EntradaInvalida as e:
+                st.error(f"{up.name}: {e}")
+        else:
+            adicionar(arquivos, up.name, up.getvalue().decode("utf-8", "replace"))
+if arquivos:
+    linhas_total = sum(len(c.splitlines()) for c in arquivos.values())
+    st.caption(f"**{len(arquivos)} arquivo(s)** · {linhas_total} linhas no total")
+    with st.expander("Ver código"):
+        ver = st.selectbox("Arquivo", list(arquivos)) if len(arquivos) > 1 else next(iter(arquivos))
+        st.code(arquivos[ver], language="java", line_numbers=True)
 
 # --- 2. regras ---
 st.subheader("2. Regras")
@@ -82,12 +104,11 @@ else:
     st.warning("Selecione ao menos uma regra.")
     regras = []
 
-if st.button("Executar scanner", type="primary", disabled=not codigo or not selecionadas):
-    with tempfile.TemporaryDirectory() as tmp:
-        arq = Path(tmp) / Path(nome).name
-        arq.write_text(codigo, encoding="utf-8")
-        st.session_state["rel"] = analisar_pasta(arq, regras)
-    st.session_state["rel_codigo"] = codigo
+rotulo = "Executar scanner" if len(arquivos) <= 1 else f"Executar scanner em {len(arquivos)} arquivos"
+if st.button(rotulo, type="primary", disabled=not arquivos or not selecionadas):
+    with st.spinner(f"Analisando {len(arquivos)} arquivo(s)..."):
+        st.session_state["rel"] = analisar_textos(arquivos, regras)
+    st.session_state["rel_codigos"] = dict(arquivos)
     st.session_state.pop("interp", None)
 
 # --- 3. resultado ---
@@ -95,17 +116,23 @@ rel = st.session_state.get("rel")
 if rel:
     st.subheader("3. Resultado")
     c = rel.cobertura
-    achados = [x for arq in rel.arquivos for x in arq.achados]
-    limitacoes = [l for arq in rel.arquivos for l in arq.limitacoes]
-    estado = rel.arquivos[0].estado if len(rel.arquivos) == 1 else f"{c.concluido}/{c.total} concluídos"
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Estado da análise", ESTADOS.get(estado, estado))
-    m2.metric("Achados", len(achados))
-    m3.metric("Limitações", len(limitacoes))
-    m4.metric("Regras executadas", len(rel.versoes_regras))
+    varios = len(rel.arquivos) > 1
+    codigos = st.session_state.get("rel_codigos", {})
+    todos_achados = [(arq.arquivo, x) for arq in rel.arquivos for x in arq.achados]
+    todas_lim = [(arq.arquivo, l) for arq in rel.arquivos for l in arq.limitacoes]
+    achados = [x for _, x in todos_achados]
+    m1, m2, m3, m4, m5 = st.columns(5)
+    m1.metric("Arquivos", c.total)
+    if varios:
+        m2.metric("Analisados por completo", f"{c.concluido} de {c.total}")
+    else:
+        m2.metric("Estado da análise", ESTADOS.get(rel.arquivos[0].estado, rel.arquivos[0].estado))
+    m3.metric("Achados", len(todos_achados))
+    m4.metric("Limitações", len(todas_lim))
+    m5.metric("Regras executadas", len(rel.versoes_regras))
     for a in rel.arquivos:
         if a.erro:
-            st.warning(f"{ESTADOS.get(a.estado, a.estado)}: {a.erro}")
+            st.warning(f"{a.arquivo} · {ESTADOS.get(a.estado, a.estado)}: {a.erro}")
     if not achados:
         if c.concluido == c.total:
             st.success("Nenhum achado nas regras executadas.")
@@ -129,25 +156,36 @@ if rel:
             ia2.caption(f"Explicações de `{interp.modelo}` em cada achado, em azul. A IA não cria nem altera achados.")
     explic = {e.id_achado: e for e in interp.explicacoes} if interp else {}
 
+    filtro = None
+    if varios:
+        por_arq = Counter(arq for arq, _ in todos_achados)
+        estado_de = {a.arquivo: ESTADOS.get(a.estado, a.estado) for a in rel.arquivos}
+        opcoes = ["Todos os arquivos"] + [a.arquivo for a in rel.arquivos]
+        escolha = st.selectbox("Mostrar", opcoes, format_func=lambda o: o if o == opcoes[0] else
+                               f"{o} · {por_arq.get(o, 0)} achado(s) · {estado_de[o]}")
+        filtro = None if escolha == opcoes[0] else escolha
+    vis_achados = [(a, x) for a, x in todos_achados if filtro in (None, a)]
+    vis_lim = [(a, l) for a, l in todas_lim if filtro in (None, a)]
+
     aba_ach, aba_tab, aba_lim, aba_json = st.tabs(
-        [f"Achados ({len(achados)})", "Tabela", f"Limitações ({len(limitacoes)})", "JSON"])
-    codigo_rel = st.session_state.get("rel_codigo", "")
+        [f"Achados ({len(vis_achados)})", "Tabela", f"Limitações ({len(vis_lim)})", "JSON"])
     with aba_ach:
-        if not achados:
+        if not vis_achados:
             st.caption("Sem achados.")
-        for x in achados:
+        for arq_x, x in vis_achados:
             with st.container(border=True):
                 nome_regra = REGRAS[x.regra].nome if x.regra in REGRAS else x.regra
                 st.markdown(f"#### {x.id} · {nome_regra}")
-                st.caption(f"{x.regra} · CWE {x.cwe} · método `{x.metodo}` · linha(s) {', '.join(map(str, x.linhas))}")
+                st.caption((f"📄 `{arq_x}` · " if varios else "") +
+                           f"{x.regra} · CWE {x.cwe} · método `{x.metodo}` · linha(s) {', '.join(map(str, x.linhas))}")
                 st.markdown(f"**Por quê:** {x.motivo}")
                 if x.percurso:  # regra de fluxo: mostra o caminho do dado
                     st.markdown(f"**Fonte:** `{x.fonte}`  \n**Destino:** `{x.destino}`")
                     st.markdown("**Percurso do dado:**\n" + "\n".join(f"{i}. `{p}`" for i, p in enumerate(x.percurso, 1)))
                 else:
                     st.markdown(f"**Onde:** `{x.destino}`")
-                if codigo_rel:
-                    st.code(trecho_texto(codigo_rel, x.linhas, margem=3), language="java")
+                if arq_x in codigos:
+                    st.code(trecho_texto(codigos[arq_x], x.linhas, margem=3), language="java")
                 if x.id in explic:
                     e = explic[x.id]
                     st.info(f"**Explicação da IA:** {e.explicacao}" +
@@ -155,27 +193,31 @@ if rel:
         if interp:
             for m in interp.rejeitadas:
                 st.caption(f"Rejeitado/pendente na resposta da IA: {m}")
-    codigos = {a.arquivo: codigo_rel for a in rel.arquivos} if codigo_rel else None
     with aba_tab:
         st.markdown("**Planilha de triagem** (prévia do `achados.csv`): o que corrigir, onde e como")
-        st.dataframe(linhas_achados(rel, codigos, interp), hide_index=True, use_container_width=True,
-                     column_order=["ID", "Vulnerabilidade", "Categoria OWASP Top 10", "Linha", "Código na linha",
+        st.dataframe([l for l in linhas_achados(rel, codigos, interp) if filtro in (None, l["Arquivo"])],
+                     hide_index=True, use_container_width=True,
+                     column_order=(["ID", "Arquivo"] if varios else ["ID"]) +
+                                  ["Vulnerabilidade", "Categoria OWASP Top 10", "Linha", "Código na linha",
                                    "Como corrigir", "Situação"],
                      column_config={"Código na linha": st.column_config.TextColumn(width="large"),
                                     "Como corrigir": st.column_config.TextColumn(width="large")})
         st.caption("No arquivo baixado vêm todas as colunas: arquivo, método, linhas, evidência, fonte, destino, "
                    "caminho do dado, o que significa, referência, explicação da IA (se pedida), Responsável e Observações.")
         st.markdown("**Arquivos**: o que foi e o que não foi analisado")
-        st.dataframe(linhas_arquivos(rel), hide_index=True, use_container_width=True)
+        st.dataframe([l for l in linhas_arquivos(rel) if filtro in (None, l["Arquivo"])],
+                     hide_index=True, use_container_width=True)
     with aba_lim:
-        if not limitacoes:
+        if not vis_lim:
             st.caption("Nenhuma limitação: tudo o que as regras precisavam foi analisado.")
         else:
             st.caption("Trechos que o scanner não conseguiu analisar. Eles podem esconder achados.")
-            st.dataframe([{"linha": l.linha, "regra": l.regra or "todas", "método": l.metodo, "motivo": l.motivo}
-                          for l in limitacoes], hide_index=True, use_container_width=True)
+            st.dataframe([({"arquivo": a} if varios else {}) |
+                          {"linha": l.linha, "regra": l.regra or "todas", "método": l.metodo, "motivo": l.motivo}
+                          for a, l in vis_lim], hide_index=True, use_container_width=True)
     with aba_json:
-        st.caption("Relatório técnico completo, o mesmo enviado à IA. Clique nas setas para abrir ou fechar.")
+        st.caption("Relatório técnico completo (todos os arquivos), o mesmo enviado à IA. "
+                   "Clique nas setas para abrir ou fechar.")
         st.json(rel.model_dump(), expanded=3)
 
     # --- exportar ---

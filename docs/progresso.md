@@ -159,3 +159,9 @@
 - **Causa e correção:** parser ignorava `return` (e `throw`, campo/array, lambda) sem aviso; corrigido em `src/parser_java.py`.
 - **Verificações:** `pytest` 139 passed (12 testes novos em `tests/test_construcoes_ocultas.py`); arquivos do usuário 7/7 e 5/5; regressão sobre todas as amostras do Benchmark: só WEAKRAND001 final mudou (94% → 91%), refeita em `resultados/2026-11-12_weakrand001_avaliacao_final_parser_v2`; `docs/relatorio_avaliacao.md` regenerado.
 - **Pendente:** orientador validar a reexecução na mesma amostra.
+
+## 2026-11-12 (vários arquivos na interface)
+
+- **Objetivo:** permitir analisar vários arquivos de uma vez (pedido do usuário).
+- **Arquivos:** `src/entrada.py` (novo), `app.py`, `tests/{test_entrada,test_app}.py`, `README.md`, `docs/{como_executar,decisoes,progresso}.md`.
+- **Verificações:** `pytest` 146 passed (zip, caminho malicioso, nomes repetidos, nomes originais, filtro por arquivo na interface); os dois arquivos de teste do autor juntos: 12 achados, IDs F-0001 a F-0012, nomes originais no CSV.
