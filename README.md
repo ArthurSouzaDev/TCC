@@ -78,46 +78,90 @@ O parser fornece apenas a estrutura do código. Fontes, destinos, propagação e
 
 ## Estrutura do repositório
 
+Estado em 12/11/2026 (arquivos versionados no Git).
+
 ```
-scanner-sqli-java/
+TCC/
 ├── README.md
-├── requirements.txt           # dependências com versões fixadas
-├── .gitignore                 # inclui .venv/, .env, resultados/brutos
-├── .env.example               # modelo de variáveis (sem segredos)
-├── app.py                     # interface Streamlit (página do scanner)
-├── pages/                     # páginas sobre o OWASP Benchmark: revisão humana da IA e resultados
-├── src/
-│   ├── parser_java.py         # adapta a biblioteca de parsing; preserva linhas e erros
-│   ├── fluxo.py               # estado das variáveis: externa, conhecida, desconhecida
-│   ├── regras/
-│   │   ├── base.py            # interface Regra + registro REGRAS (regras plugáveis)
-│   │   ├── sqli.py            # regra SQLI001: fontes, destinos, critérios
-│   │   └── ...                # xss, cmdi, pathtraver, ldapi, xpathi, trustbound, hash, weakrand, crypto, cookie
-│   ├── config.py              # carrega o .env
-│   ├── scanner.py             # coordena arquivos e regras; roda sem IA (CLI: python -m src.scanner)
-│   ├── schemas.py             # modelos Pydantic do relatório e da explicação
-│   ├── relatorio.py           # exportação JSON/CSV
-│   ├── interpretador_ia.py    # envia relatório à API; valida IDs da resposta
-│   ├── visualizacao.py        # leitura de resultados e avaliação humana para as páginas da interface
-│   ├── entrada.py             # entrada da interface: vários .java ou .zip numa execução, com nomes originais
-│   └── avaliador.py           # TP/FP/TN/FN, métricas e cobertura
-├── tests/                     # testes automatizados (pytest)
-├── exemplos_dev/              # exemplos Java próprios, rotulados à mão
-├── demo/                      # casos da demonstração (fora dos testes e da avaliação)
-├── tools/                     # piloto/avaliação no Benchmark e análise de erros
+├── LICENSE
+├── requirements.txt                 # dependências com versões fixadas
+├── .gitignore                       # ignora .venv/, .env, resultados/tmp/, dados/benchmark/BenchmarkJava/
+├── .env.example                     # modelo do .env (GEMINI_API_KEY, GEMINI_MODEL), sem segredos
+│
+├── app.py                           # interface Streamlit: página do scanner (um ou vários .java/.zip)
+├── pages/                           # páginas extras da interface, sobre o OWASP Benchmark
+│   ├── 1_Benchmark_-_Revisão_da_IA.py   # revisão humana das explicações da IA
+│   └── 2_Benchmark_-_Resultados.py      # cobertura e métricas de cada regra no Benchmark
+│
+├── src/                             # código do projeto
+│   ├── parser_java.py               # adapta o tree-sitter: métodos, instruções e expressões, com linhas
+│   ├── fluxo.py                     # motor de fluxo: estado das variáveis (externa, conhecida, desconhecida)
+│   ├── regras/                      # uma regra plugável por vulnerabilidade
+│   │   ├── base.py                  # interface Regra e registro REGRAS
+│   │   ├── comum.py                 # partes compartilhadas pelas regras das Fases A e B
+│   │   ├── guia.py                  # textos por regra: o que significa, como corrigir, OWASP, referência
+│   │   ├── sqli.py                  # SQLI001 · SQL Injection (CWE 89) · fluxo
+│   │   ├── xss.py                   # XSS001 · Cross-Site Scripting (CWE 79) · fluxo
+│   │   ├── cmdi.py                  # CMDI001 · Injeção de comando (CWE 78) · fluxo
+│   │   ├── pathtraver.py            # PATH001 · Path traversal (CWE 22) · fluxo
+│   │   ├── ldapi.py                 # LDAPI001 · Injeção LDAP (CWE 90) · fluxo
+│   │   ├── xpathi.py                # XPATH001 · Injeção XPath (CWE 643) · fluxo
+│   │   ├── trustbound.py            # TRUST001 · Limite de confiança (CWE 501) · fluxo
+│   │   ├── hash.py                  # HASH001 · Hash fraco (CWE 328) · padrão
+│   │   ├── weakrand.py              # WEAKRAND001 · Aleatoriedade fraca (CWE 330) · padrão
+│   │   ├── crypto.py                # CRYPTO001 · Criptografia fraca (CWE 327) · padrão
+│   │   └── cookie.py                # COOKIE001 · Cookie sem Secure (CWE 614) · padrão
+│   ├── scanner.py                   # coordena arquivos e regras, sem IA (CLI: python -m src.scanner)
+│   ├── schemas.py                   # modelos Pydantic do relatório e da explicação
+│   ├── relatorio.py                 # exportação: relatorio.json, relatorio.csv (completo) e achados.csv (triagem)
+│   ├── entrada.py                   # entrada da interface: vários .java ou .zip, com nomes originais
+│   ├── interpretador_ia.py          # envia o relatório ao Gemini e valida os IDs da resposta
+│   ├── avaliador.py                 # TP/FP/TN/FN, métricas e cobertura contra o gabarito
+│   ├── visualizacao.py              # leitura de resultados e avaliação humana para as páginas
+│   └── config.py                    # carrega o .env
+│
+├── tests/                           # testes automatizados (pytest): um arquivo por regra, mais
+│                                    #   scanner, parser (construções ocultas), relatório, entrada,
+│                                    #   interpretador, avaliador, visualização e interface
+├── exemplos_dev/                    # exemplos Java próprios, rotulados à mão (desenvolvimento)
+│   ├── 01_concatenado.java ... 06_malformado.java   # SQLI001
+│   └── cmdi001/ cookie001/ crypto001/ hash001/ ldapi001/ path001/ trust001/ weakrand001/ xpath001/ xss/
+├── demo/                            # casos da demonstração (fora dos testes e da avaliação)
+│
+├── tools/                           # scripts de avaliação e apoio
+│   ├── piloto_benchmark.py          # sorteia amostra do Benchmark por CWE, roda o scanner e calcula métricas
+│   ├── analise_erros.py             # por que cada caso ficou parcial (construções, origens indeterminadas)
+│   ├── relatorio_avaliacao.py       # gera docs/relatorio_avaliacao.md a partir dos metricas.json
+│   ├── revisao_ia.py                # sorteia achados, pede explicações à IA e monta a planilha de revisão
+│   └── _issues3.py                  # script auxiliar usado para criar issues no GitHub
+│
 ├── dados/
-│   └── benchmark/             # cópia do OWASP Benchmark (commit fixado), fora do desenvolvimento
-├── resultados/                # relatórios gerados, métricas, revisões da IA
+│   └── benchmark/                   # OWASP Benchmark Java (commit 1fa16b8), clonado à parte; fora do Git
+│
+├── resultados/                      # saídas registradas (nunca editadas à mão)
+│   ├── 2026-11-03_<regra>_piloto/              # piloto de cada regra
+│   ├── 2026-11-03_<regra>_avaliacao_final/     # avaliação final (relatorio.json/.csv, metricas.json, analise_erros.md)
+│   ├── 2026-11-03_piloto_ia/                   # validação inicial da IA
+│   ├── 2026-11-04_revisao_ia/                  # revisão da IA: interpretações, planilha e avaliacao_humana.csv
+│   ├── 2026-11-12_weakrand001_avaliacao_final_parser_v2/  # WEAKRAND001 remedida após a correção do parser
+│   └── tmp/                                    # saídas de teste (fora do Git)
+│
 └── docs/
-    ├── contrato_<ID>.md       # contrato de cada regra
-    ├── Plano_de_Marcos_TCC1.1.md  # plano em vigor
-    ├── relatorio_avaliacao.md # tabela de resultados no Benchmark
-    ├── limitacoes.md          # limitações: scanner, regras, IA (cota e prompt), avaliação e interface
-    ├── decisoes.md            # decisões e justificativas (base do artigo do TCC 2)
-    └── progresso.md           # registro de progresso por sessão
+    ├── como_executar.md             # guia passo a passo (instalação, CLI, interface, IA, Benchmark)
+    ├── limitacoes.md                # limitações: scanner, regras, IA (cota e prompt), avaliação e interface
+    ├── relatorio_avaliacao.md       # tabela de piloto e avaliação final de todas as regras
+    ├── contrato_<ID>.md             # contrato de cada uma das 11 regras, escrito antes do código
+    ├── roadmap_vulnerabilidades.md  # planejamento das Fases A, B e C
+    ├── decisoes.md                  # decisões e justificativas, por data (base do artigo do TCC 2)
+    ├── decisoes/                    # diários longos: fases_a_b.md, xss.md, docker.md
+    ├── progresso.md                 # registro de cada sessão de trabalho
+    ├── demonstracao.md              # roteiro da apresentação
+    ├── estrutura.md                 # plano original de pastas (20/10/2026; histórico)
+    ├── Plano_de_Marcos_TCC1.pdf     # plano original
+    └── Plano_de_Marcos_TCC1.1.md    # plano em vigor
 ```
 
-`exemplos_dev/` (desenvolvimento) e `dados/benchmark/` (avaliação) ficam separados para que a avaliação não seja contaminada pelos ajustes das regras.
+`exemplos_dev/` (desenvolvimento) e `dados/benchmark/` (avaliação) ficam separados para que a avaliação não seja contaminada pelos ajustes das regras. Arquivos que nunca vão para o Git: `.env` (chave da API), `.venv/`, `dados/benchmark/BenchmarkJava/` e `resultados/tmp/`.
 
 ## Primeira regra: SQLI001
 
