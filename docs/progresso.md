@@ -171,3 +171,8 @@
 - **Objetivo:** documento único de limitações, incluindo os limites da IA (pedido do usuário).
 - **Arquivo:** `docs/limitacoes.md` reescrito em 6 seções: resumo, scanner (o que é analisado, o que vira parcial, o que passa em silêncio, falsos positivos), regras, IA (cota 5/min e 20/dia, tamanho do relatório, prompt ainda de SQLi, o que é validado, privacidade), avaliação no Benchmark e interface. O conteúdo anterior foi incorporado; o histórico continua em `decisoes.md`.
 - **Verificações:** fatos conferidos no código (`src/interpretador_ia.py`, `src/regras/*`, `tools/revisao_ia.py`) e por sondagem: `jdbcTemplate.query` passa sem aviso (destino fora da lista); `@RequestParam`, `String.format`, `StringBuilder` e método auxiliar viram parcial.
+
+## 2026-11-12 (estrutura no README)
+
+- **Objetivo:** atualizar a seção "Estrutura do repositório" do README para a estrutura atual (pedido do usuário).
+- **Feito:** árvore refeita a partir de `git ls-files`: `pages/`, as 11 regras com tipo e CWE, `guia.py`, `comum.py`, `entrada.py`, `visualizacao.py`, `tools/` arquivo por arquivo, `resultados/` por tipo de pasta, `docs/` completo e o que nunca vai para o Git. `docs/estrutura.md` foi mantido como histórico do plano de 20/10.
