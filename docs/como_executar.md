@@ -224,6 +224,14 @@ Use o `achados.csv` para ler os problemas encontrados e o `relatorio.csv` para v
 
 Resultado em 04/11/2026: `117 passed` (~4 s). Os testes não usam a internet nem chave de API (a IA é testada com um cliente falso). Os arquivos estão em `tests/` (`test_scanner.py`, `test_sqli.py`, `test_avaliador.py`, `test_interpretador.py`, `test_app.py`). Se novas regras forem adicionadas, o número de testes aumentará; os testes não dependem da quantidade de regras.
 
+**Teste de contrato do JSON (desde 16/11/2026, issue #44):** `tests/test_contrato_json.py` impede que um campo existente do relatório seja removido ou renomeado (campos novos são permitidos, desde que opcionais), confere se todos os relatórios e interpretações gravados em `resultados/` continuam sendo lidos e compara o resultado do scanner em `exemplos_dev/` com a referência `tests/referencia/exemplos_dev.json`. Se uma mudança de regra alterar esse resultado **de propósito**, regenere a referência, confira o diff e explique o motivo no commit:
+
+```powershell
+$env:ATUALIZAR_REFERENCIA = "1"; .venv\Scripts\python.exe -m pytest tests/test_contrato_json.py; Remove-Item Env:ATUALIZAR_REFERENCIA
+```
+
+Em 16/11/2026, numa máquina com o Controle de Aplicativos do Windows ativo, 3 testes de interface falharam porque a política bloqueia uma DLL do pandas (`_ujson`) usada pelo Streamlit. É uma restrição do ambiente, não do código (o mesmo acontece na `main`).
+
 ---
 
 ## 5. Configurar a IA (opcional)

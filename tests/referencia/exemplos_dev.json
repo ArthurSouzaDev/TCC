@@ -1,0 +1,1049 @@
+{
+  "versoes_regras": [
+    "SQLI001@0.1.0",
+    "XSS001@0.1.0",
+    "HASH001@0.1.0",
+    "WEAKRAND001@0.1.0",
+    "CRYPTO001@0.1.0",
+    "COOKIE001@0.1.0",
+    "CMDI001@0.1.0",
+    "PATH001@0.1.0",
+    "LDAPI001@0.1.0",
+    "XPATH001@0.1.0",
+    "TRUST001@0.1.0"
+  ],
+  "cobertura": {
+    "total": 62,
+    "concluido": 41,
+    "parcial": 20,
+    "erro_parsing": 1,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "arquivos": {
+    "01_concatenado.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0001",
+          "regra": "SQLI001",
+          "cwe": 89,
+          "metodo": "buscar",
+          "linhas": [
+            7,
+            8,
+            9
+          ],
+          "fonte": "request.getParameter(\"id\") (linha 7)",
+          "destino": "stmt.executeQuery(sql) (linha 9)",
+          "percurso": [
+            "id <- request.getParameter(\"id\") (linha 7)",
+            "sql <- \"SELECT * FROM users WHERE id = '\" + id + \"'\" (linha 8)"
+          ],
+          "evidencia": "stmt.executeQuery(sql)",
+          "motivo": "Valor externo chega à consulta passada a um destino SQL."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "02_parametrizado.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "03_constante.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "04_redefinido.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "05_metodo_auxiliar.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "buscar",
+          "linha": 9,
+          "motivo": "origem da consulta em stmt.executeQuery(sql) não pôde ser determinada"
+        }
+      ],
+      "tem_erro": false
+    },
+    "06_malformado.java": {
+      "estado": "erro_parsing",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": true
+    },
+    "cmdi001/01_exec_concatenado.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0002",
+          "regra": "CMDI001",
+          "cwe": 78,
+          "metodo": "rodar",
+          "linhas": [
+            6,
+            7,
+            8
+          ],
+          "fonte": "request.getParameter(\"host\") (linha 6)",
+          "destino": "Runtime.getRuntime().exec(cmd) (linha 8)",
+          "percurso": [
+            "host <- request.getParameter(\"host\") (linha 6)",
+            "cmd <- \"ping -c 1 \" + host (linha 7)"
+          ],
+          "evidencia": "Runtime.getRuntime().exec(cmd)",
+          "motivo": "Valor externo chega a um comando do sistema operacional."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "cmdi001/02_constante.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "cmdi001/03_processbuilder.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0003",
+          "regra": "CMDI001",
+          "cwe": 78,
+          "metodo": "rodar",
+          "linhas": [
+            6,
+            7
+          ],
+          "fonte": "request.getHeader(\"X-Arquivo\") (linha 6)",
+          "destino": "new ProcessBuilder(\"cat\", arq) (linha 7)",
+          "percurso": [
+            "arq <- request.getHeader(\"X-Arquivo\") (linha 6)"
+          ],
+          "evidencia": "new ProcessBuilder(\"cat\", arq)",
+          "motivo": "Valor externo chega a um comando do sistema operacional."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "cmdi001/04_array.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0004",
+          "regra": "CMDI001",
+          "cwe": 78,
+          "metodo": "rodar",
+          "linhas": [
+            6,
+            7,
+            8
+          ],
+          "fonte": "request.getParameter(\"p\") (linha 6)",
+          "destino": "Runtime.getRuntime().exec(args) (linha 8)",
+          "percurso": [
+            "p <- request.getParameter(\"p\") (linha 6)",
+            "args <- {\"sh\", \"-c\", \"echo \" + p} (linha 7)"
+          ],
+          "evidencia": "Runtime.getRuntime().exec(args)",
+          "motivo": "Valor externo chega a um comando do sistema operacional."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "cmdi001/05_validado_por_metodo.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CMDI001",
+          "metodo": "rodar",
+          "linha": 8,
+          "motivo": "origem do argumento em Runtime.getRuntime().exec(\"echo \" + limpo) não pôde ser determinada"
+        }
+      ],
+      "tem_erro": false
+    },
+    "cmdi001/06_com_if.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "rodar",
+          "linha": 7,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "rodar",
+          "linha": 7,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "CMDI001",
+          "metodo": "rodar",
+          "linha": 10,
+          "motivo": "origem do argumento em Runtime.getRuntime().exec(cmd) não pôde ser determinada"
+        }
+      ],
+      "tem_erro": false
+    },
+    "cookie001/01_sem_secure.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0005",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "enviar",
+          "linhas": [
+            6,
+            8
+          ],
+          "fonte": "new Cookie(\"sessao\", \"abc\") (linha 6)",
+          "destino": "response.addCookie(c) (linha 8)",
+          "percurso": [
+            "c <- new Cookie(\"sessao\", \"abc\") (linha 6)"
+          ],
+          "evidencia": "response.addCookie(c)",
+          "motivo": "Cookie 'c' enviado por addCookie sem setSecure(true); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "cookie001/02_com_secure.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "cookie001/03_secure_false.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0006",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "enviar",
+          "linhas": [
+            6,
+            8
+          ],
+          "fonte": "new Cookie(\"sessao\", \"abc\") (linha 6)",
+          "destino": "response.addCookie(c) (linha 8)",
+          "percurso": [
+            "c <- new Cookie(\"sessao\", \"abc\") (linha 6)"
+          ],
+          "evidencia": "response.addCookie(c)",
+          "motivo": "Cookie 'c' enviado por addCookie com setSecure(false); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "cookie001/04_inline.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0007",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "enviar",
+          "linhas": [
+            6
+          ],
+          "fonte": "new Cookie(\"a\", \"b\") (linha 6)",
+          "destino": "response.addCookie(new Cookie(\"a\", \"b\")) (linha 6)",
+          "percurso": [],
+          "evidencia": "response.addCookie(new Cookie(\"a\", \"b\"))",
+          "motivo": "Cookie criado e enviado sem possibilidade de setSecure(true)."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "cookie001/05_secure_em_if.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "enviar",
+          "linha": 7,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "enviar",
+          "linha": 7,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "COOKIE001",
+          "metodo": "enviar",
+          "linha": 10,
+          "motivo": "estado de Secure do cookie 'c' em response.addCookie(c) indeterminado: setSecure dentro de construção não analisada (linha 8)"
+        }
+      ],
+      "tem_erro": false
+    },
+    "cookie001/06_auxiliar.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "COOKIE001",
+          "metodo": "enviar",
+          "linha": 8,
+          "motivo": "estado de Secure do cookie 'c' em response.addCookie(c) indeterminado: cookie passado a endurecer (linha 7)"
+        }
+      ],
+      "tem_erro": false
+    },
+    "cookie001/07_cookie_parametro.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "COOKIE001",
+          "metodo": "enviar",
+          "linha": 6,
+          "motivo": "origem do cookie em response.addCookie(c) não pôde ser determinada"
+        }
+      ],
+      "tem_erro": false
+    },
+    "cookie001/08_secure_depois.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "COOKIE001",
+          "metodo": "enviar",
+          "linha": 8,
+          "motivo": "setSecure(...) em 'c' depois de addCookie: o efeito depende do contêiner"
+        }
+      ],
+      "tem_erro": false
+    },
+    "crypto001/01_des.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0008",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "cifra",
+          "linhas": [
+            6
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 6)",
+          "percurso": [],
+          "evidencia": "Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "crypto001/02_aes_ecb.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0009",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "cifra",
+          "linhas": [
+            6
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "Cipher.getInstance(\"AES/ECB/PKCS5Padding\") (linha 6)",
+          "percurso": [],
+          "evidencia": "Cipher.getInstance(\"AES/ECB/PKCS5Padding\")",
+          "motivo": "Modo ECB não esconde padrões do texto claro. Transformação: AES/ECB/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "crypto001/03_aes_gcm.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "crypto001/04_aes_sem_modo.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0010",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "cifra",
+          "linhas": [
+            7
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "Cipher.getInstance(t) (linha 7)",
+          "percurso": [],
+          "evidencia": "Cipher.getInstance(t)",
+          "motivo": "AES sem modo explícito: o provedor padrão assume ECB. Transformação: AES."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "crypto001/05_transformacao_parametro.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "CRYPTO001",
+          "metodo": "cifra",
+          "linha": 6,
+          "motivo": "transformação em Cipher.getInstance(transformacao) não pôde ser determinada"
+        }
+      ],
+      "tem_erro": false
+    },
+    "hash001/01_md5.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0011",
+          "regra": "HASH001",
+          "cwe": 328,
+          "metodo": "resumo",
+          "linhas": [
+            6
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "MessageDigest.getInstance(\"MD5\") (linha 6)",
+          "percurso": [],
+          "evidencia": "MessageDigest.getInstance(\"MD5\")",
+          "motivo": "Algoritmo de hash fraco (MD5) em MessageDigest.getInstance."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "hash001/02_sha256.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "hash001/03_variavel_literal.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0012",
+          "regra": "HASH001",
+          "cwe": 328,
+          "metodo": "resumo",
+          "linhas": [
+            7
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "MessageDigest.getInstance(alg) (linha 7)",
+          "percurso": [],
+          "evidencia": "MessageDigest.getInstance(alg)",
+          "motivo": "Algoritmo de hash fraco (SHA-1) em MessageDigest.getInstance."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "hash001/04_parametro.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "HASH001",
+          "metodo": "resumo",
+          "linha": 6,
+          "motivo": "algoritmo em MessageDigest.getInstance(alg) não pôde ser determinado"
+        }
+      ],
+      "tem_erro": false
+    },
+    "hash001/05_dentro_de_if.java": {
+      "estado": "parcial",
+      "achados": [
+        {
+          "id": "F-0013",
+          "regra": "HASH001",
+          "cwe": 328,
+          "metodo": "resumo",
+          "linhas": [
+            7
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "MessageDigest.getInstance(\"MD5\") (linha 7)",
+          "percurso": [],
+          "evidencia": "MessageDigest.getInstance(\"MD5\")",
+          "motivo": "Algoritmo de hash fraco (MD5) em MessageDigest.getInstance."
+        }
+      ],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "resumo",
+          "linha": 6,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "resumo",
+          "linha": 6,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "tem_erro": false
+    },
+    "hash001/06_sem_digest.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "dobro",
+          "linha": 4,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "dobro",
+          "linha": 4,
+          "motivo": "construção 'if' não analisada"
+        }
+      ],
+      "tem_erro": false
+    },
+    "hash001/07_variavel_escrita_em_if.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "resumo",
+          "linha": 7,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "resumo",
+          "linha": 7,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "HASH001",
+          "metodo": "resumo",
+          "linha": 10,
+          "motivo": "algoritmo em MessageDigest.getInstance(alg) não pôde ser determinado"
+        }
+      ],
+      "tem_erro": false
+    },
+    "ldapi001/01_filtro_concatenado.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0014",
+          "regra": "LDAPI001",
+          "cwe": 90,
+          "metodo": "buscar",
+          "linhas": [
+            7,
+            8,
+            9
+          ],
+          "fonte": "request.getParameter(\"user\") (linha 7)",
+          "destino": "ctx.search(\"ou=users,dc=exemplo\", filtro, new SearchControls()) (linha 9)",
+          "percurso": [
+            "user <- request.getParameter(\"user\") (linha 7)",
+            "filtro <- \"(&(uid=\" + user + \")(objectClass=person))\" (linha 8)"
+          ],
+          "evidencia": "ctx.search(\"ou=users,dc=exemplo\", filtro, new SearchControls())",
+          "motivo": "Valor externo chega ao nome base ou ao filtro de uma busca LDAP."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "ldapi001/02_constante.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "ldapi001/03_filtro_parametrizado.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "ldapi001/04_dn_externo.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0015",
+          "regra": "LDAPI001",
+          "cwe": 90,
+          "metodo": "buscar",
+          "linhas": [
+            7
+          ],
+          "fonte": "request.getParameter(\"ou\") (linha 7)",
+          "destino": "ctx.search(\"ou=\" + request.getParameter(\"ou\"), \"(objectClass=*)\", new SearchControls()) (linha 7)",
+          "percurso": [],
+          "evidencia": "ctx.search(\"ou=\" + request.getParameter(\"ou\"), \"(objectClass=*)\", new SearchControls())",
+          "motivo": "Valor externo chega ao nome base ou ao filtro de uma busca LDAP."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "ldapi001/05_escapado_por_metodo.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "LDAPI001",
+          "metodo": "buscar",
+          "linha": 8,
+          "motivo": "origem do argumento em ctx.search(\"ou=users\", \"(uid=\" + user + \")\", new SearchControls()) não pôde ser determinada"
+        }
+      ],
+      "tem_erro": false
+    },
+    "path001/01_file_concatenado.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0016",
+          "regra": "PATH001",
+          "cwe": 22,
+          "metodo": "ler",
+          "linhas": [
+            7,
+            8,
+            9
+          ],
+          "fonte": "request.getParameter(\"arq\") (linha 7)",
+          "destino": "new FileInputStream(caminho) (linha 9)",
+          "percurso": [
+            "nome <- request.getParameter(\"arq\") (linha 7)",
+            "caminho <- \"/var/dados/\" + nome (linha 8)"
+          ],
+          "evidencia": "new FileInputStream(caminho)",
+          "motivo": "Valor externo chega ao caminho de um arquivo."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "path001/02_constante.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "path001/03_paths_get.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0017",
+          "regra": "PATH001",
+          "cwe": 22,
+          "metodo": "ler",
+          "linhas": [
+            7
+          ],
+          "fonte": "request.getParameter(\"arq\") (linha 7)",
+          "destino": "Paths.get(\"/var/dados\", request.getParameter(\"arq\")) (linha 7)",
+          "percurso": [],
+          "evidencia": "Paths.get(\"/var/dados\", request.getParameter(\"arq\"))",
+          "motivo": "Valor externo chega ao caminho de um arquivo."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "path001/04_sanitizado_por_metodo.java": {
+      "estado": "parcial",
+      "achados": [
+        {
+          "id": "F-0018",
+          "regra": "PATH001",
+          "cwe": 22,
+          "metodo": "ler",
+          "linhas": [
+            7,
+            8
+          ],
+          "fonte": "request.getParameter(\"arq\") (linha 7)",
+          "destino": "new File(nome) (linha 8)",
+          "percurso": [
+            "nome <- request.getParameter(\"arq\") (linha 7)"
+          ],
+          "evidencia": "new File(nome)",
+          "motivo": "Valor externo chega ao caminho de um arquivo."
+        }
+      ],
+      "limitacoes": [
+        {
+          "regra": "PATH001",
+          "metodo": "ler",
+          "linha": 9,
+          "motivo": "origem do argumento em new File(\"/var/dados\", limpo) não pôde ser determinada"
+        }
+      ],
+      "tem_erro": false
+    },
+    "path001/05_destino_dentro_de_if.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "ler",
+          "linha": 8,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "ler",
+          "linha": 8,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "PATH001",
+          "metodo": "ler",
+          "linha": 8,
+          "motivo": "construção 'if' não analisada contém destino new File(nome)"
+        }
+      ],
+      "tem_erro": false
+    },
+    "trust001/01_valor_na_sessao.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0019",
+          "regra": "TRUST001",
+          "cwe": 501,
+          "metodo": "guardar",
+          "linhas": [
+            7,
+            8
+          ],
+          "fonte": "request.getParameter(\"papel\") (linha 7)",
+          "destino": "s.setAttribute(\"papel\", papel) (linha 8)",
+          "percurso": [
+            "papel <- request.getParameter(\"papel\") (linha 7)"
+          ],
+          "evidencia": "s.setAttribute(\"papel\", papel)",
+          "motivo": "Valor externo é gravado na sessão HTTP."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "trust001/02_constante.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "trust001/03_chave_externa.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0020",
+          "regra": "TRUST001",
+          "cwe": 501,
+          "metodo": "guardar",
+          "linhas": [
+            6
+          ],
+          "fonte": "request.getParameter(\"k\") (linha 6)",
+          "destino": "request.getSession().putValue(request.getParameter(\"k\"), \"1\") (linha 6)",
+          "percurso": [],
+          "evidencia": "request.getSession().putValue(request.getParameter(\"k\"), \"1\")",
+          "motivo": "Valor externo é gravado na sessão HTTP."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "trust001/04_atributo_do_request.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "trust001/05_validado_por_metodo.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "TRUST001",
+          "metodo": "guardar",
+          "linha": 7,
+          "motivo": "origem do argumento em request.getSession().setAttribute(\"v\", v) não pôde ser determinada"
+        }
+      ],
+      "tem_erro": false
+    },
+    "weakrand001/01_random_token.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0021",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "token",
+          "linhas": [
+            6
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new Random() (linha 6)",
+          "percurso": [],
+          "evidencia": "new Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "weakrand001/02_math_random.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0022",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "sessao",
+          "linhas": [
+            4
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "Math.random() (linha 4)",
+          "percurso": [],
+          "evidencia": "Math.random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "weakrand001/03_secure_random.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "weakrand001/04_gerador_parametro.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "WEAKRAND001",
+          "metodo": "sorteio",
+          "linha": 6,
+          "motivo": "origem do gerador em r.nextInt() não pôde ser determinada"
+        }
+      ],
+      "tem_erro": false
+    },
+    "weakrand001/05_dentro_de_try.java": {
+      "estado": "parcial",
+      "achados": [
+        {
+          "id": "F-0023",
+          "regra": "WEAKRAND001",
+          "cwe": 330,
+          "metodo": "f",
+          "linhas": [
+            9
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "new Random() (linha 9)",
+          "percurso": [],
+          "evidencia": "new Random()",
+          "motivo": "Gerador pseudoaleatório não criptográfico; use SecureRandom para valores sensíveis."
+        }
+      ],
+      "limitacoes": [
+        {
+          "regra": "WEAKRAND001",
+          "metodo": "f",
+          "linha": 10,
+          "motivo": "origem do gerador em r.nextLong() não pôde ser determinada"
+        }
+      ],
+      "tem_erro": false
+    },
+    "xpath001/01_evaluate_concatenado.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0024",
+          "regra": "XPATH001",
+          "cwe": 643,
+          "metodo": "buscar",
+          "linhas": [
+            7,
+            8,
+            9
+          ],
+          "fonte": "request.getParameter(\"nome\") (linha 7)",
+          "destino": "xp.evaluate(expr, doc) (linha 9)",
+          "percurso": [
+            "nome <- request.getParameter(\"nome\") (linha 7)",
+            "expr <- \"//user[name/text()='\" + nome + \"']\" (linha 8)"
+          ],
+          "evidencia": "xp.evaluate(expr, doc)",
+          "motivo": "Valor externo chega à expressão XPath."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "xpath001/02_constante.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "xpath001/03_compile.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0025",
+          "regra": "XPATH001",
+          "cwe": 643,
+          "metodo": "buscar",
+          "linhas": [
+            7
+          ],
+          "fonte": "request.getParameter(\"id\") (linha 7)",
+          "destino": "xp.compile(\"//user[@id='\" + request.getParameter(\"id\") + \"']\") (linha 7)",
+          "percurso": [],
+          "evidencia": "xp.compile(\"//user[@id='\" + request.getParameter(\"id\") + \"']\")",
+          "motivo": "Valor externo chega à expressão XPath."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "xpath001/04_valor_so_no_documento.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "xpath001/05_dentro_de_if.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "SQLI001",
+          "metodo": "buscar",
+          "linha": 8,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XSS001",
+          "metodo": "buscar",
+          "linha": 8,
+          "motivo": "construção 'if' não analisada"
+        },
+        {
+          "regra": "XPATH001",
+          "metodo": "buscar",
+          "linha": 8,
+          "motivo": "construção 'if' não analisada contém destino xp.evaluate(\"//u[n='\" + nome + \"']\", nome)"
+        }
+      ],
+      "tem_erro": false
+    },
+    "xss/01_vulneravel.java": {
+      "estado": "concluido",
+      "achados": [
+        {
+          "id": "F-0026",
+          "regra": "XSS001",
+          "cwe": 79,
+          "metodo": "doGet",
+          "linhas": [
+            7,
+            8,
+            9
+          ],
+          "fonte": "request.getParameter(\"nome\") (linha 7)",
+          "destino": "response.getWriter().println(html) (linha 9)",
+          "percurso": [
+            "nome <- request.getParameter(\"nome\") (linha 7)",
+            "html <- \"<p>Ola \" + nome + \"</p>\" (linha 8)"
+          ],
+          "evidencia": "response.getWriter().println(html)",
+          "motivo": "Valor externo é escrito na resposta HTTP sem sanitizador HTML reconhecido."
+        }
+      ],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "xss/02_escapado.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "xss/03_constante.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "xss/04_redefinido.java": {
+      "estado": "concluido",
+      "achados": [],
+      "limitacoes": [],
+      "tem_erro": false
+    },
+    "xss/05_metodo_auxiliar.java": {
+      "estado": "parcial",
+      "achados": [],
+      "limitacoes": [
+        {
+          "regra": "XSS001",
+          "metodo": "doGet",
+          "linha": 8,
+          "motivo": "origem do valor escrito em response.getWriter().write(\"<p>Ola \" + nome + \"</p>\") não pôde ser determinada"
+        }
+      ],
+      "tem_erro": false
+    }
+  }
+}
