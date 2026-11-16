@@ -4,6 +4,7 @@ O interpretador continua recebendo um "cliente" (prompt -> texto JSON), como ant
 organizada de criar esse cliente. Escolha por variável de ambiente (ou `.env`):
 
     LLM_PROVIDER=gemini   (padrão; orientação do professor) -> usa GEMINI_API_KEY e GEMINI_MODEL
+    LLM_PROVIDER=vertex   -> o mesmo Gemini pelo Google Cloud (créditos do GCP), login por gcloud, sem chave
     LLM_PROVIDER=nenhum   -> IA desligada: nada é enviado para fora da máquina
 
 Outros provedores (Claude, modelo local) entram aqui como novas classes registradas em PROVEDORES,
@@ -57,6 +58,35 @@ class GeminiProvider:
         return self._api.models.generate_content(model=self.modelo, contents=prompt, config=config).text
 
 
+class VertexProvider(GeminiProvider):
+    """Gemini pelo Vertex AI (Google Cloud), para usar os créditos do Google Cloud (#25).
+
+    Autenticação por Application Default Credentials (ADC): o autor roda uma vez
+    `gcloud auth application-default login`, e o Google grava as credenciais FORA do projeto. Nenhuma chave
+    ou token fica no código nem no .env. Configuração: GOOGLE_CLOUD_PROJECT (obrigatório),
+    GOOGLE_CLOUD_LOCATION (padrão "global") e GEMINI_MODEL. Mesmo SDK e mesmo formato de schema do Gemini."""
+
+    nome = "vertex"
+
+    def __init__(self, modelo: str | None = None, projeto: str | None = None, local: str | None = None,
+                 timeout_s: float = 30.0):
+        self.modelo = modelo or os.environ.get("GEMINI_MODEL") or ""
+        self._projeto = projeto or os.environ.get("GOOGLE_CLOUD_PROJECT")
+        self._local = local or os.environ.get("GOOGLE_CLOUD_LOCATION") or "global"
+        if not self._projeto or not self.modelo:
+            raise RuntimeError("defina GOOGLE_CLOUD_PROJECT e GEMINI_MODEL no .env e autentique com "
+                               "`gcloud auth application-default login`")
+        self._timeout_ms = int(timeout_s * 1000)
+        self._api = None
+
+    def gerar_json(self, prompt: str, schema: dict | None = None) -> str:
+        if self._api is None:
+            from google import genai
+            self._api = genai.Client(vertexai=True, project=self._projeto, location=self._local,
+                                     http_options={"timeout": self._timeout_ms})
+        return super().gerar_json(prompt, schema)
+
+
 class DesligadoProvider:
     """IA desligada: qualquer chamada levanta IaDesligada, sem acesso à rede."""
 
@@ -69,6 +99,7 @@ class DesligadoProvider:
 
 PROVEDORES: dict[str, Callable[[], LlmProvider]] = {
     "gemini": GeminiProvider,
+    "vertex": VertexProvider,
     "nenhum": DesligadoProvider,
 }
 

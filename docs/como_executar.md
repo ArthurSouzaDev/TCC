@@ -253,8 +253,17 @@ Em 16/11/2026, numa máquina com o Controle de Aplicativos do Windows ativo, 3 t
 | `LLM_PROVIDER` | Efeito |
 |---|---|
 | ausente ou `gemini` | Google Gemini, com `GEMINI_API_KEY` e `GEMINI_MODEL` (padrão, orientação do professor; mesmo comportamento de antes) |
+| `vertex` | O mesmo Gemini pelo **Vertex AI (Google Cloud)**, usando os créditos do projeto do Google Cloud (#25). Não usa chave: veja o passo a passo abaixo. |
 | `nenhum` | **IA desligada.** A interface não mostra o botão "Pedir explicação à IA" e nenhum código sai da máquina. Use com código confidencial. |
 | outro nome | A interface avisa "LLM_PROVIDER desconhecido" e o relatório continua válido |
+
+**Vertex AI com os créditos do Google Cloud (`LLM_PROVIDER=vertex`, desde 16/11/2026):**
+1. Instale o Google Cloud CLI (`gcloud`) e, no projeto do Google Cloud que tem os créditos, ative a API **Vertex AI**.
+2. Autentique uma vez: `gcloud auth application-default login`. O navegador abre; se pedir, cole o código de autorização (`4/0A...`) **no terminal do `gcloud`**, nunca num arquivo do projeto. O Google grava as credenciais em `%APPDATA%\gcloud\application_default_credentials.json`, fora do repositório.
+3. No `.env`: `LLM_PROVIDER=vertex`, `GOOGLE_CLOUD_PROJECT=<id do projeto>`, `GOOGLE_CLOUD_LOCATION=global` e `GEMINI_MODEL=gemini-3.5-flash`.
+4. Teste com uma requisição: `.venv\Scripts\python.exe tools/piloto_ia_v2.py --saida resultados/tmp/teste_vertex`.
+
+O código de autorização vale uma vez e por poucos minutos; ele não é uma chave de API e não funciona em `GEMINI_API_KEY`.
 
 Outros provedores (Claude, modelo local) podem ser acrescentados em `src/llm.py` sem mudar o interpretador nem a interface; nenhum foi implementado ainda. `tools/revisao_ia.py` usa sempre o Gemini, para não misturar modelos na revisão da IA.
 

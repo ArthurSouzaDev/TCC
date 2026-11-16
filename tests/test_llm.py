@@ -7,7 +7,7 @@ import pytest
 
 from src import llm
 from src.interpretador_ia import SCHEMA_GEMINI_V2, cliente_do_provedor, cliente_gemini, interpretar
-from src.llm import DesligadoProvider, GeminiProvider, IaDesligada, como_cliente, ia_desligada, obter_provedor
+from src.llm import DesligadoProvider, GeminiProvider, VertexProvider, IaDesligada, como_cliente, ia_desligada, obter_provedor
 from src.scanner import analisar_pasta
 
 EX = Path(__file__).resolve().parent.parent / "exemplos_dev"
@@ -71,7 +71,7 @@ def test_nome_ignora_maiusculas_e_espacos(sem_config):
 
 def test_provedor_desconhecido(sem_config):
     sem_config.setenv("LLM_PROVIDER", "openai")
-    with pytest.raises(ValueError, match="desconhecido.*gemini, nenhum"):
+    with pytest.raises(ValueError, match="desconhecido.*gemini, vertex, nenhum"):
         obter_provedor()
 
 
@@ -100,3 +100,20 @@ def test_cliente_gemini_continua_existindo(sem_config):
     sem_config.setenv("GEMINI_MODEL", "m")
     cliente, modelo = cliente_gemini()
     assert callable(cliente) and modelo == "m"
+
+
+def test_vertex_usa_projeto_sem_chave(sem_config):
+    """Vertex AI (créditos do Google Cloud, #25): autentica por ADC; nenhuma chave no .env nem no código."""
+    sem_config.setenv("LLM_PROVIDER", "vertex")
+    sem_config.setenv("GOOGLE_CLOUD_PROJECT", "meu-projeto")
+    sem_config.setenv("GEMINI_MODEL", "gemini-3.5-flash")
+    sem_config.delenv("GOOGLE_CLOUD_LOCATION", raising=False)
+    p = obter_provedor()
+    assert isinstance(p, VertexProvider) and p.modelo == "gemini-3.5-flash"
+    assert (p._projeto, p._local, p._api) == ("meu-projeto", "global", None)  # não conecta ao ser criado
+
+
+def test_vertex_sem_projeto_da_mensagem_clara(sem_config):
+    sem_config.setenv("LLM_PROVIDER", "vertex")
+    with pytest.raises(RuntimeError, match="GOOGLE_CLOUD_PROJECT.*gcloud auth application-default login"):
+        obter_provedor()
