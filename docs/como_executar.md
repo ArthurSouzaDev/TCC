@@ -279,6 +279,7 @@ A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto 
 | `403 PERMISSION_DENIED` ("free tier is not available for this project") | A chave pertence a um projeto sem acesso (ex.: conta free incorreta) | Usar chave de outro projeto/conta com acesso. Trocar de modelo **não** resolve. |
 | `429 RESOURCE_EXHAUSTED` (`...PerMinute...FreeTier` ou `...PerDay...FreeTier`) | Chave na camada gratuita: 5 requisições por minuto e 20 por dia | Esperar o tempo indicado em `retryDelay` (por minuto) ou o dia seguinte (por dia). O interpretador não repete chamadas em 429 para não gastar cota. Para mais volume, ativar billing no projeto da chave. |
 | `402 RESOURCE_EXHAUSTED` ("Your prepayment credits are depleted") (verificado em 16/11/2026) | Os créditos pré-pagos do projeto da chave acabaram | Recarregar ou gerenciar o billing em AI Studio (`ai.studio/projects`). Trocar de modelo não resolve. O relatório continua válido. |
+| `504 DEADLINE_EXCEEDED` ("Deadline expired before operation could complete") (verificado em 16/11/2026) | A resposta passou do prazo. Com prazo de 30 s, o v2 sempre estourava; com schema estruturado, o modelo travou até 180 s | Desde 16/11 o prazo padrão é 180 s (`LLM_TIMEOUT_S`) e o v2 não envia schema. Se ainda ocorrer, aumente `LLM_TIMEOUT_S` ou analise menos arquivos por vez. Não há nova tentativa automática em 504. |
 | `503 UNAVAILABLE` ("high demand") | Servidor sobrecarregado (transitório) | Esperar e tentar de novo, ou trocar `GEMINI_MODEL` para outro modelo. |
 | `400 INVALID_ARGUMENT` | Requisição recusada pela API (ocorreu quando o schema Pydantic era enviado; já corrigido com `SCHEMA_GEMINI`) | Se reaparecer após mexer em `src/interpretador_ia.py`, verifique o schema enviado. |
 | Status `falha` na interpretação | Timeout, cota, rede ou resposta fora do formato (2 tentativas, 1 s de espera) | O relatório técnico **não é afetado**; tente de novo mais tarde. |
@@ -298,7 +299,7 @@ Piloto com a IA real, numa única requisição (6 exemplos: SQLI, CMDI, XSS, HAS
 
 Grava `relatorio.json`, `interpretacao.json` (prompt, resposta bruta, tempo) e `resumo.md`, que tem uma tabela por achado e o diff de cada correção. Para cada correção, o scanner roda de novo numa cópia em memória; "achado sumiu" é **indicativo** (sem compilar). `tools/revisao_ia.py` continua usando o prompt v1.
 
-**Verificado em 16/11/2026:** o piloto rodou de ponta a ponta com uma IA simulada. Com a chave real, a resposta foi `402` (créditos pré-pagos esgotados), então **ainda não há resultado real do v2**.
+**Verificado em 16/11/2026:** piloto real com `gemini-3.5-flash`, 6 achados em 83,7 s, todos com código corrigido; resultado em `resultados/2026-11-16_piloto_ia_v2/resumo.md`. O v2 é lento: na interface, "Pedir explicação à IA" pode levar 1 a 2 minutos. O prazo máximo de cada chamada é `LLM_TIMEOUT_S` no `.env` (padrão 180 s).
 
 **Verificado em 12/11/2026:** chamadas reais com `gemini-3.5-flash` via `tools/revisao_ia.py` (15 de 20 com sucesso; falhas por 429 e 503, tratadas sem afetar os relatórios). O histórico das tentativas reais está em `docs/decisoes.md` e um exemplo de resposta gravada em `resultados/2026-11-03_piloto_ia/interpretacao_gemini-3.5-flash.json`.
 

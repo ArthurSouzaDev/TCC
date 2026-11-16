@@ -64,3 +64,15 @@ def test_cota_esgotada_nao_repete():
 
     r = interpretar(relatorio(), cota, "fake", tentativas=3, espera_s=0)
     assert r.status == "falha" and r.tentativas == 1 and len(chamadas) == 1
+
+
+def test_prazo_estourado_nao_repete():
+    """504 DEADLINE_EXCEEDED: repetir multiplicaria uma espera de minutos (16/11/2026)."""
+    chamadas = []
+
+    def lento(p):
+        chamadas.append(1)
+        raise RuntimeError("504 DEADLINE_EXCEEDED. Deadline expired before operation could complete.")
+
+    r = interpretar(relatorio(), lento, "fake", tentativas=3, espera_s=0)
+    assert r.status == "falha" and r.tentativas == 1 and len(chamadas) == 1

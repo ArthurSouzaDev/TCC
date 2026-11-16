@@ -110,7 +110,7 @@ A IA **só explica** achados que o scanner já encontrou. Ela não detecta, não
 | Plano da chave | **Camada gratuita (Free Tier)** | Confirmado pelas mensagens de erro da API (issue #25). |
 | Limite por minuto | **5 requisições** | Erro `429` com `GenerateRequestsPerMinutePerProjectPerModel-FreeTier`. Esperar o tempo indicado em `retryDelay` (cerca de 40 s). |
 | Limite por dia | **20 requisições** | Erro `429` com `GenerateRequestsPerDayPerProjectPerModel-FreeTier`. Só volta no dia seguinte. |
-| Tempo máximo por chamada | 30 s | Acima disso, `ReadTimeout` ou `504 DEADLINE_EXCEEDED`. |
+| Tempo máximo por chamada | 180 s (`LLM_TIMEOUT_S`; era 30 s até 16/11/2026) | Acima disso, `ReadTimeout` ou `504 DEADLINE_EXCEEDED`. Com 30 s, o prompt v2 estourava sempre. |
 | Servidor sobrecarregado | `503 UNAVAILABLE` | Transitório; ocorreu várias vezes em 03 e 12/11. |
 
 - Cada clique em **"Pedir explicação à IA"** gasta 1 requisição (ou mais, se houver nova tentativa). A revisão completa (`tools/revisao_ia.py`) precisa de 20, ou seja, a cota de um dia inteiro.
@@ -121,7 +121,7 @@ A IA **só explica** achados que o scanner já encontrou. Ela não detecta, não
 
 ### 4.2 Tamanho do relatório
 
-- O relatório inteiro vai **numa única chamada**. Com muitos arquivos ou achados (ex.: um `.zip` grande), o prompt cresce, a resposta demora mais e aumenta a chance de estourar os 30 s ou de a IA deixar achados sem explicação (status `parcial`, com "sem explicação para: F-00xx").
+- O relatório inteiro vai **numa única chamada**. Com muitos arquivos ou achados (ex.: um `.zip` grande), o prompt cresce, a resposta demora mais e aumenta a chance de estourar o prazo (`LLM_TIMEOUT_S`) ou de a IA deixar achados sem explicação (status `parcial`, com "sem explicação para: F-00xx").
 - Não há divisão automática do relatório em partes, e o limite prático não foi medido. Para projetos grandes, filtre as regras (revisão dedicada) ou analise menos arquivos por vez antes de pedir a explicação.
 
 ### 4.3 O que a IA recebe e o que não recebe
@@ -142,7 +142,9 @@ Desde 16/11/2026 (issue #46, pedido do orientador na reunião de 14/11), há dua
 Limitações do código corrigido:
 - **Não é verificado:** não é compilado nem analisado de novo pelo scanner na interface. Pode não compilar, mudar o comportamento ou corrigir só em parte. A verificação é a fase "corrigir → verificar" (#50). `tools/piloto_ia_v2.py` roda o scanner na cópia corrigida, o que é **indicativo**: o scanner não sinalizar mais não prova que a correção está certa.
 - **Validação automática só do intervalo:** um código cujo intervalo (`linha_inicio`/`linha_fim`) está fora do trecho enviado, invertido ou ausente é descartado (a explicação fica, e o motivo vai para `rejeitadas`). O conteúdo do código não é validado.
-- **Qualidade não medida com a IA real:** em 16/11/2026, todas as chamadas reais receberam `402` (créditos esgotados, #25). Os testes usam respostas simuladas.
+- **Piloto real (16/11/2026, `resultados/2026-11-16_piloto_ia_v2/`):** 6 achados (SQLI, CMDI, XSS, HASH, CRYPTO e COOKIE) numa requisição ao `gemini-3.5-flash`, em **83,7 s**. Os 6 vieram com código corrigido dentro do trecho, sem rejeição. Na cópia corrigida, o scanner deixou de sinalizar 5; o CMDI001 continuou sinalizado, porque a IA trocou `Runtime.exec` por `ProcessBuilder` com argumentos separados, mas sem validar o `host` (a orientação da regra pede lista permitida). É uma amostra pequena, de exemplos próprios e simples, **sem revisão humana nem compilação**: não mede a qualidade em código real.
+- **Tempo:** o v2 é bem mais lento que o v1 (1 achado: v1 em 20 s; 6 achados: v2 em 84 s). O prazo de cada chamada é `LLM_TIMEOUT_S` (padrão 180 s); com muitos achados, ele pode não bastar.
+- **Sem schema na API:** o v2 só pede JSON, sem schema estruturado, porque com o schema o modelo travou até o prazo (504). O formato é conferido localmente; uma resposta fora do formato vira status `falha`.
 - A planilha de triagem continua trazendo a correção fixa e confiável por regra (coluna "Como corrigir", de `src/regras/guia.py`), independente da IA.
 
 ### 4.5 O que é verificado automaticamente e o que não é

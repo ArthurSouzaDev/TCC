@@ -74,16 +74,9 @@ SCHEMA_GEMINI = {
     "required": ["explicacoes"],
 }
 
-SCHEMA_GEMINI_V2 = {
-    "type": "OBJECT",
-    "properties": {"explicacoes": {"type": "ARRAY", "items": {
-        "type": "OBJECT",
-        "properties": {"id_achado": {"type": "STRING"}, "explicacao": {"type": "STRING"},
-                       "correcao_sugerida": {"type": "STRING"}, "codigo_corrigido": {"type": "STRING"},
-                       "linha_inicio": {"type": "INTEGER"}, "linha_fim": {"type": "INTEGER"}},
-        "required": ["id_achado", "explicacao", "correcao_sugerida"]}}},
-    "required": ["explicacoes"],
-}
+# O prompt v2 NÃO envia schema à API, só pede JSON (response_mime_type). Em 16/11/2026, com um schema que
+# incluía codigo_corrigido, o gemini-3.5-flash travou até o prazo (504 DEADLINE_EXCEEDED, também com 180 s);
+# o mesmo prompt sem schema respondeu normalmente. O formato continua garantido pela validação local (RespostaIA).
 
 
 def _trechos(rel: RelatorioExecucao, codigos: dict[str, str] | None) -> dict[str, tuple[int, int, str]]:
@@ -172,8 +165,8 @@ def interpretar(
             erro = f"resposta inválida: {e}"
         except Exception as e:  # timeout, cota, rede
             erro = f"{type(e).__name__}: {e}"
-            if "429" in erro or "RESOURCE_EXHAUSTED" in erro:
-                break  # cota esgotada: repetir só gasta mais cota
+            if any(c in erro for c in ("429", "RESOURCE_EXHAUSTED", "504", "DEADLINE_EXCEEDED")):
+                break  # cota esgotada ou prazo estourado: repetir só gasta cota e multiplica a espera
         if feitas < tentativas:
             time.sleep(espera_s)
     tempo = round(time.monotonic() - inicio, 3)
@@ -217,16 +210,16 @@ def registrar(interp: Interpretacao, caminho: Path) -> None:
 def cliente_do_provedor(provedor: LlmProvider | None = None, schema: dict | None = None) -> tuple[Cliente, str]:
     """Cliente do provedor configurado em LLM_PROVIDER (padrão: Gemini). Ver src/llm.py.
 
-    `schema` padrão: o do prompt v2. Levanta IaDesligada se LLM_PROVIDER=nenhum, ValueError para provedor
-    desconhecido e RuntimeError se faltar configuração. Quem chama (interface, tools) trata a exceção; o
-    relatório técnico continua válido."""
+    `schema=None` (padrão, prompt v2): a API recebe só o pedido de JSON, sem schema (ver nota acima).
+    Levanta IaDesligada se LLM_PROVIDER=nenhum, ValueError para provedor desconhecido e RuntimeError se faltar
+    configuração. Quem chama (interface, tools) trata a exceção; o relatório técnico continua válido."""
     provedor = provedor or obter_provedor()
     if isinstance(provedor, DesligadoProvider):
         raise IaDesligada("IA desligada (LLM_PROVIDER=nenhum); nada foi enviado")
-    return como_cliente(provedor, schema or SCHEMA_GEMINI_V2), provedor.modelo
+    return como_cliente(provedor, schema), provedor.modelo
 
 
-def cliente_gemini(timeout_s: float = 30.0) -> tuple[Cliente, str]:
+def cliente_gemini(timeout_s: float | None = None) -> tuple[Cliente, str]:
     """Cliente Gemini com o schema do prompt v1 (requer GEMINI_API_KEY e GEMINI_MODEL). Mantido para
     tools/revisao_ia.py: a revisão da IA (#15) usa sempre o Gemini e o prompt v1, qualquer que seja LLM_PROVIDER."""
     return cliente_do_provedor(GeminiProvider(timeout_s=timeout_s), SCHEMA_GEMINI)

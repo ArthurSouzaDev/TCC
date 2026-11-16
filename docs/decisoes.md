@@ -254,3 +254,21 @@ Não encontrado: arquivos faltando no clone, dependências fora do `requirements
 - **Correção:** `pandas==3.1.0` no `.venv` e fixado no `requirements.txt` (antes era só dependência indireta do Streamlit, sem versão fixa). Resultado: `pytest` com o `.venv`: **243 passed**, sem falhas.
 - **Alternativa descartada:** desligar o Smart App Control. Reduz a proteção da máquina inteira e, em algumas versões do Windows, não pode ser religado sem reinstalar o sistema. Além disso, a máquina está num domínio, e a configuração pode ser gerenciada pela TI.
 - **Risco:** uma atualização futura de outra dependência com extensão nativa pode ser bloqueada do mesmo jeito; o diagnóstico está em `docs/como_executar.md`, seção 4.
+
+## 2026-11-16 · 504 no prompt v2 (causa e correção) e piloto real da fase 2 (#46)
+- **Relato do autor:** com o `gemini-3.5-flash` e a chave gratuita, a interface mostrou `504 DEADLINE_EXCEEDED`.
+- **Investigação (5 requisições reais, 1 achado de SQLI salvo indicação):**
+
+| Chamada | Prazo | Tempo | Resultado |
+|---|---|---|---|
+| v2 com schema (interface) | 30 s | — | 504 (relato do autor) |
+| v2 com schema | 180 s | 179,9 s | 504: travou até o prazo |
+| v1 com schema | 90 s | 20,3 s | ok |
+| v2 **sem** schema | 100 s | < 100 s (tempo exato não registrado) | ok, com código corrigido |
+| piloto: v2 sem schema, **6 achados** | 180 s | **83,7 s** | ok, 6 de 6 com código |
+
+- **Causa:** duas. (1) O prazo de 30 s, que a API do Gemini também usa como prazo no servidor, é curto para o v2. (2) Com o schema estruturado que incluía `codigo_corrigido`, a geração travou até o prazo. Hipótese, **não verificada**: a decodificação restrita pelo schema entra em laço em textos longos com aspas e quebras de linha (código). Sem o schema, o mesmo prompt respondeu.
+- **Correção:** o v2 não envia schema (só `response_mime_type=application/json`); a validação local (`RespostaIA`) continua garantindo o formato. O prazo passou a ser configurável em `LLM_TIMEOUT_S`, com padrão de 180 s. O 504 deixou de ser repetido automaticamente (como o 429), para não multiplicar a espera. O v1 continua com o schema de sempre (`cliente_gemini`).
+- **Alternativa descartada:** manter o schema e reduzir o pedido (sem código), o que contrariaria o pedido do orientador.
+- **Piloto real** (`resultados/2026-11-16_piloto_ia_v2/`): 6 achados (SQLI, CMDI, XSS, HASH, CRYPTO e COOKIE), 1 requisição, 83,7 s, nenhuma rejeição. Na cópia corrigida, o scanner deixou de sinalizar 5 de 6. O CMDI001 continuou sinalizado: a IA trocou `Runtime.exec(cmd)` por `ProcessBuilder("ping", "-c", "1", host)`, o que remove o shell, mas o `host` continua sem validação. O scanner manter o achado é coerente com a orientação da regra (lista de valores permitidos). Revisão humana e compilação: **não feitas** (fases #48 e #50).
+- Fecha a issue #46.

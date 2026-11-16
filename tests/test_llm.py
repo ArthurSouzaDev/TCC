@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from src import llm
-from src.interpretador_ia import SCHEMA_GEMINI_V2, cliente_do_provedor, cliente_gemini, interpretar
+from src.interpretador_ia import cliente_do_provedor, cliente_gemini, interpretar
 from src.llm import DesligadoProvider, GeminiProvider, VertexProvider, IaDesligada, como_cliente, ia_desligada, obter_provedor
 from src.scanner import analisar_pasta
 
@@ -84,7 +84,7 @@ def test_novo_provedor_entra_sem_mudar_o_interpretador(sem_config):
     r = interpretar(rel, cliente, modelo)
     assert r.status == "ok" and r.modelo == "falso-1"
     prompt, schema = falso.recebidos[0]
-    assert "F-0001" in prompt and schema == SCHEMA_GEMINI_V2  # prompt v2 é o padrão (#46)
+    assert "F-0001" in prompt and schema is None  # v2 não envia schema à API (504 com schema, #46)
 
 
 def test_como_cliente_repassa_o_schema():
@@ -117,3 +117,14 @@ def test_vertex_sem_projeto_da_mensagem_clara(sem_config):
     sem_config.setenv("LLM_PROVIDER", "vertex")
     with pytest.raises(RuntimeError, match="GOOGLE_CLOUD_PROJECT.*gcloud auth application-default login"):
         obter_provedor()
+
+
+def test_timeout_padrao_e_configuravel(sem_config):
+    """504 DEADLINE_EXCEEDED com 30 s no prompt v2: o prazo virou configurável (LLM_TIMEOUT_S)."""
+    assert GeminiProvider(modelo="m", chave="c")._timeout_ms == int(llm.TIMEOUT_PADRAO_S * 1000)
+    sem_config.setenv("LLM_TIMEOUT_S", "45")
+    assert GeminiProvider(modelo="m", chave="c")._timeout_ms == 45_000
+    assert GeminiProvider(modelo="m", chave="c", timeout_s=10)._timeout_ms == 10_000  # argumento explícito vence
+    sem_config.setenv("LLM_TIMEOUT_S", "rapido")
+    with pytest.raises(ValueError, match="LLM_TIMEOUT_S"):
+        GeminiProvider(modelo="m", chave="c")

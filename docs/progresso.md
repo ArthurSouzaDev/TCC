@@ -208,3 +208,11 @@
 - **Informações relatadas ainda não verificadas:** qualidade do código corrigido pela IA real (402 em todas as chamadas).
 - **Pendências ou bloqueios:** créditos/chave do Gemini (#25); rodar `tools/piloto_ia_v2.py` quando houver cota; JDK (#50).
 - **Próxima tarefa:** fase 3 (#47), schema, severidade e SARIF.
+
+## 2026-11-16 (fase 2 validada com a IA real)
+
+- **Objetivo:** resolver o 504 relatado pelo autor e fazer o piloto real do prompt v2.
+- **Arquivos:** `src/{llm,interpretador_ia}.py`, `.env.example`, `tests/{test_llm,test_interpretador}.py`, `docs/{limitacoes,como_executar,decisoes,progresso}.md`, `resultados/2026-11-16_piloto_ia_v2/`.
+- **Verificações:** `pytest` 245 passed pelo `.venv` (com o pandas 3.1.0 fixado). Piloto real: 6 de 6 com código corrigido em 83,7 s; o scanner deixou de sinalizar 5 de 6 na cópia corrigida.
+- **Pendências:** revisão humana das correções (#48); compilação (#50, JDK).
+- **Próxima tarefa:** fase 3 (#47).
