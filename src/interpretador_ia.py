@@ -117,7 +117,9 @@ def _prompt_v2(rel: RelatorioExecucao, trechos: dict[str, tuple[int, int, str]])
 def montar_prompt(rel: RelatorioExecucao, versao: str = "v1", codigos: dict[str, str] | None = None) -> str:
     """v1 (padrão desta função, por compatibilidade): idêntico ao original. v2: achados + trechos de código."""
     if versao == "v1":
-        return f"{INSTRUCAO}\n\nRELATÓRIO:\n{rel.model_dump_json(indent=2)}"
+        # sem o campo interpretacao_ia (#55): o texto do v1 fica idêntico ao usado na revisão (#15)
+        corpo = rel.model_dump_json(indent=2, exclude={"interpretacao_ia"})
+        return f"{INSTRUCAO}\n\nRELATÓRIO:\n{corpo}"
     if versao == "v2":
         return _prompt_v2(rel, _trechos(rel, codigos))
     raise ValueError(f"versão de prompt desconhecida: {versao!r} (opções: {', '.join(VERSOES_PROMPT)})")

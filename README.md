@@ -167,6 +167,7 @@ TCC/
 │   ├── entrada.py                   # entrada da interface: vários .java ou .zip, com nomes originais
 │   ├── interpretador_ia.py          # pede à IA explicação e código corrigido (prompt v2; v1 na revisão) e valida a resposta
 │   ├── correcao.py                  # aplica a correção da IA numa cópia do texto e gera o diff
+│   ├── cache_ia.py                  # cache local das respostas da IA (F5 não gasta outra requisição)
 │   ├── llm.py                       # provedores de IA (Gemini padrão; `nenhum` desliga a IA)
 │   ├── avaliador.py                 # TP/FP/TN/FN, métricas e cobertura contra o gabarito
 │   ├── visualizacao.py              # leitura de resultados e avaliação humana para as páginas

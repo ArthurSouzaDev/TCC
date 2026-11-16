@@ -127,8 +127,13 @@ def _escrever(caminho: Path, colunas: list[str], linhas: list[dict]) -> None:
         w.writerows(linhas)
 
 
-def exportar_json(rel: RelatorioExecucao, caminho: Path) -> None:
-    caminho.write_text(rel.model_dump_json(indent=2), encoding="utf-8")
+def com_ia(rel: RelatorioExecucao, interp: Interpretacao | None) -> RelatorioExecucao:
+    """Cópia do relatório com a explicação da IA no campo `interpretacao_ia` (#55); achados intactos."""
+    return rel.model_copy(update={"interpretacao_ia": interp}) if interp is not None else rel
+
+
+def exportar_json(rel: RelatorioExecucao, caminho: Path, interp: Interpretacao | None = None) -> None:
+    caminho.write_text(com_ia(rel, interp).model_dump_json(indent=2), encoding="utf-8")
 
 
 def exportar_csv(rel: RelatorioExecucao, caminho: Path, codigos: dict[str, str] | None = None,

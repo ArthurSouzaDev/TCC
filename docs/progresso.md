@@ -216,3 +216,10 @@
 - **Verificações:** `pytest` 245 passed pelo `.venv` (com o pandas 3.1.0 fixado). Piloto real: 6 de 6 com código corrigido em 83,7 s; o scanner deixou de sinalizar 5 de 6 na cópia corrigida.
 - **Pendências:** revisão humana das correções (#48); compilação (#50, JDK).
 - **Próxima tarefa:** fase 3 (#47).
+
+## 2026-11-16 (explicação da IA salva, #55)
+
+- **Objetivo:** não perder a explicação da IA no F5 nem gastar outra requisição (pedido do autor).
+- **Arquivos:** `src/{schemas,relatorio,interpretador_ia,entrada,cache_ia}.py`, `app.py`, `tests/{test_salvar_ia,test_app,test_correcao_ia}.py`, `docs/{como_executar,limitacoes,decisoes,progresso}.md`.
+- **Verificações:** `pytest` 257 passed pelo `.venv`.
+- **Não verificado:** o envio do arquivo em "Abrir relatório salvo" num navegador real (o `AppTest` não simula upload; a lógica é testada em `test_salvar_ia.py`).

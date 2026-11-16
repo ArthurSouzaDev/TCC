@@ -72,6 +72,9 @@ class RelatorioExecucao(Modelo):
         "Análise estática própria, limitada a fluxo linear dentro de um método.",
         "Estado 'parcial' ou ausência de achados NÃO significa código seguro.",
     ]
+    # Explicação e correção da IA, quando pedidas (#55). Só preenchido na exportação: os achados acima nunca
+    # são alterados pela IA. Ausente/None em relatórios antigos e em execuções sem IA.
+    interpretacao_ia: Interpretacao | None = None
 
 
 class Explicacao(Modelo):
@@ -106,3 +109,6 @@ class Interpretacao(Modelo):
     # "v1": prompt original (SQL Injection, só explicação; usado na revisão da IA, #15).
     # "v2": 11 regras, com trecho do código e código corrigido (#46). Gravações antigas são v1.
     versao_prompt: str = "v1"
+
+
+RelatorioExecucao.model_rebuild()  # resolve a referência a Interpretacao, definida depois

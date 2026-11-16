@@ -12,7 +12,9 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 from .scanner import analisar_pasta
-from .schemas import RelatorioExecucao
+from pydantic import ValidationError
+
+from .schemas import Interpretacao, RelatorioExecucao
 
 MAX_ARQUIVOS = 500
 MAX_BYTES = 20 * 1024 * 1024  # total descompactado (proteção contra zip-bomba)
@@ -77,3 +79,15 @@ def analisar_textos(arquivos: dict[str, str], regras: list[str] | None = None) -
     arquivos_rel = [a.model_copy(update={"arquivo": a.arquivo.removeprefix(prefixo)}) for a in rel.arquivos]
     entrada = next(iter(arquivos)) if len(arquivos) == 1 else f"{len(arquivos)} arquivos enviados pela interface"
     return rel.model_copy(update={"arquivos": arquivos_rel, "entrada": entrada})
+
+
+def abrir_relatorio_salvo(dados: bytes) -> tuple[RelatorioExecucao, Interpretacao | None]:
+    """Relatório JSON baixado na interface -> (relatório sem o campo da IA, interpretação da IA ou None). #55
+
+    Relatórios antigos, sem `interpretacao_ia`, também são aceitos. Levanta EntradaInvalida se não for um
+    relatório deste scanner."""
+    try:
+        carregado = RelatorioExecucao.model_validate_json(dados)
+    except (ValidationError, ValueError) as e:
+        raise EntradaInvalida(f"não é um relatório deste scanner ({str(e).splitlines()[0][:120]})") from e
+    return carregado.model_copy(update={"interpretacao_ia": None}), carregado.interpretacao_ia
