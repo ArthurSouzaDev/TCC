@@ -119,7 +119,7 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 | Esquemas e validação | Pydantic | Implementado |
 | Interface | Streamlit (local) | Implementado |
 | Formatos de saída | JSON (relatório técnico completo); CSV para Excel: `relatorio.csv` (relatório completo, em seções) e `achados.csv` (tabela de triagem e correção) | Implementado |
-| IA para interpretação | Gemini via `google-genai`; modelo em `GEMINI_MODEL`; **modelo final: `gemini-3.5-flash`** (decisão de 12/11/2026) | Implementado; 15 de 20 explicações da revisão geradas |
+| IA para interpretação | Gemini via `google-genai` (provedor padrão, escolhido em `LLM_PROVIDER`; `nenhum` desliga a IA); modelo em `GEMINI_MODEL`; **modelo final: `gemini-3.5-flash`** (decisão de 12/11/2026) | Implementado; 15 de 20 explicações da revisão geradas |
 | Testes | pytest | Implementado |
 | Versionamento | Git | Implementado |
 | Dados de avaliação | OWASP Benchmark Java, commit fixado, filtro por CWE de cada regra | Implementado |
@@ -136,7 +136,7 @@ TCC/
 ├── LICENSE
 ├── requirements.txt                 # dependências com versões fixadas
 ├── .gitignore                       # ignora .venv/, .env, resultados/tmp/, dados/benchmark/BenchmarkJava/
-├── .env.example                     # modelo do .env (GEMINI_API_KEY, GEMINI_MODEL), sem segredos
+├── .env.example                     # modelo do .env (LLM_PROVIDER, GEMINI_API_KEY, GEMINI_MODEL), sem segredos
 │
 ├── app.py                           # interface Streamlit: página do scanner (um ou vários .java/.zip)
 ├── pages/                           # páginas extras da interface, sobre o OWASP Benchmark
@@ -165,7 +165,8 @@ TCC/
 │   ├── schemas.py                   # modelos Pydantic do relatório e da explicação
 │   ├── relatorio.py                 # exportação: relatorio.json, relatorio.csv (completo) e achados.csv (triagem)
 │   ├── entrada.py                   # entrada da interface: vários .java ou .zip, com nomes originais
-│   ├── interpretador_ia.py          # envia o relatório ao Gemini e valida os IDs da resposta
+│   ├── interpretador_ia.py          # envia o relatório à IA e valida os IDs da resposta
+│   ├── llm.py                       # provedores de IA (Gemini padrão; `nenhum` desliga a IA)
 │   ├── avaliador.py                 # TP/FP/TN/FN, métricas e cobertura contra o gabarito
 │   ├── visualizacao.py              # leitura de resultados e avaliação humana para as páginas
 │   └── config.py                    # carrega o .env
@@ -397,7 +398,7 @@ py -m venv .venv
 .venv\Scripts\streamlit.exe run app.py
 ```
 
-**IA (opcional):** copie `.env.example` para `.env` e preencha `GEMINI_API_KEY` e `GEMINI_MODEL`. O `.env` nunca vai para o Git. Sem chave, o scanner e o relatório técnico funcionam normalmente.
+**IA (opcional):** copie `.env.example` para `.env` e preencha `GEMINI_API_KEY` e `GEMINI_MODEL`. O `.env` nunca vai para o Git. Sem chave, o scanner e o relatório técnico funcionam normalmente. Para desligar a IA de propósito (código confidencial), use `LLM_PROVIDER=nenhum` (ver `docs/como_executar.md`, seção 5).
 
 **Benchmark (avaliação):** `git clone https://github.com/OWASP-Benchmark/BenchmarkJava dados/benchmark/BenchmarkJava`, depois `git -C dados/benchmark/BenchmarkJava checkout 1fa16b84f77a438a7b7c929f0e67b947b0766861`. Avaliação: `.venv\Scripts\python.exe tools/piloto_benchmark.py --cwe 89 --regras SQLI001 --n 50 --semente 2026 --excluir resultados/2026-11-03_piloto/metricas.json --saida resultados/<pasta>` e `.venv\Scripts\python.exe tools/analise_erros.py resultados/<pasta> --cwe 89`.
 

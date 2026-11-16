@@ -8,7 +8,8 @@ import streamlit as st
 
 from src.config import carregar_env
 from src.entrada import EntradaInvalida, adicionar, analisar_textos, ler_zip
-from src.interpretador_ia import cliente_gemini, interpretar
+from src.interpretador_ia import cliente_do_provedor, interpretar
+from src.llm import ia_desligada
 from src.regras import REGRAS
 from src.relatorio import exportar_csv, exportar_csv_achados, linhas_achados, linhas_arquivos
 from src.visualizacao import DESCRICAO, TIPO, trecho_texto
@@ -141,11 +142,14 @@ if rel:
 
     # IA: o botão fica antes das abas para a explicação aparecer em cada achado
     interp = st.session_state.get("interp")
-    if achados:
+    if achados and ia_desligada():
+        st.caption("IA desligada (`LLM_PROVIDER=nenhum`): nenhum código é enviado para fora da máquina. "
+                   "O relatório técnico e as correções fixas da planilha continuam disponíveis.")
+    elif achados:
         ia1, ia2 = st.columns([1, 3])
         if ia1.button("Pedir explicação à IA"):
             try:
-                cliente, modelo = cliente_gemini()
+                cliente, modelo = cliente_do_provedor()
                 with st.spinner("Consultando a IA..."):
                     st.session_state["interp"] = interp = interpretar(rel, cliente, modelo)
             except Exception as e:  # modo sem API: o relatório continua disponível

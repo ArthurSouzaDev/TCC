@@ -19,6 +19,17 @@ def test_app_roda_scanner_sem_ia():
     assert at.json  # aba JSON
 
 
+def test_ia_desligada_esconde_o_botao(monkeypatch):
+    """LLM_PROVIDER=nenhum (issue #45): sem botão de IA, com aviso; o relatório continua completo."""
+    monkeypatch.setenv("LLM_PROVIDER", "nenhum")
+    at = AppTest.from_file("../app.py", default_timeout=30).run()
+    _botao(at, "Executar scanner").click().run()
+    assert not at.exception
+    assert _metrica(at, "Achados") == "1"
+    assert not any(b.label.startswith("Pedir explicação") for b in at.button)
+    assert any("IA desligada" in c.value for c in at.caption)
+
+
 def test_atalhos_de_regras_e_revisao_dedicada():
     at = AppTest.from_file("../app.py", default_timeout=30).run()
     _botao(at, "Só padrão").click().run()

@@ -1,19 +1,19 @@
 """Interpretação do relatório por IA. A IA explica achados; nunca detecta nem altera o relatório.
 
 O cliente é injetável (função prompt -> texto JSON), o que permite testar sem rede.
-A integração real com a API fica em `cliente_gemini` e usa variáveis de ambiente.
+A integração real com a API fica nos provedores de `src/llm.py` (Gemini é o padrão) e usa variáveis de ambiente.
 """
 
 from __future__ import annotations
 
 import json
-import os
 import time
 from collections.abc import Callable
 from pathlib import Path
 
 from pydantic import ValidationError
 
+from .llm import DesligadoProvider, GeminiProvider, IaDesligada, LlmProvider, como_cliente, obter_provedor
 from .schemas import Explicacao, Interpretacao, RelatorioExecucao, RespostaIA
 
 Cliente = Callable[[str], str]  # recebe o prompt, devolve o JSON bruto
@@ -104,28 +104,21 @@ def registrar(interp: Interpretacao, caminho: Path) -> None:
     caminho.write_text(interp.model_dump_json(indent=2), encoding="utf-8")
 
 
+def cliente_do_provedor(provedor: LlmProvider | None = None) -> tuple[Cliente, str]:
+    """Cliente do provedor configurado em LLM_PROVIDER (padrão: Gemini). Ver src/llm.py.
+
+    Levanta IaDesligada se LLM_PROVIDER=nenhum, ValueError para provedor desconhecido e RuntimeError se faltar
+    configuração. Quem chama (interface, tools) trata a exceção; o relatório técnico continua válido."""
+    provedor = provedor or obter_provedor()
+    if isinstance(provedor, DesligadoProvider):
+        raise IaDesligada("IA desligada (LLM_PROVIDER=nenhum); nada foi enviado")
+    return como_cliente(provedor, SCHEMA_GEMINI), provedor.modelo
+
+
 def cliente_gemini(timeout_s: float = 30.0) -> tuple[Cliente, str]:
-    """Cliente real (requer GEMINI_API_KEY, GEMINI_MODEL e google-genai; verificado em 03/11/2026 com google-genai 2.34.0).
-
-    Confirmar na documentação oficial o SDK, a saída estruturada, limites e preços
-    antes de usar. Modelo vem de GEMINI_MODEL.
-    """
-    from google import genai  # importação tardia: o scanner não depende do SDK
-
-    chave = os.environ.get("GEMINI_API_KEY")
-    modelo = os.environ.get("GEMINI_MODEL")
-    if not chave or not modelo:
-        raise RuntimeError("defina GEMINI_API_KEY e GEMINI_MODEL no .env")
-    api = genai.Client(api_key=chave, http_options={"timeout": int(timeout_s * 1000)})
-
-    def chamar(prompt: str) -> str:
-        r = api.models.generate_content(
-            model=modelo, contents=prompt,
-            config={"response_mime_type": "application/json", "response_schema": SCHEMA_GEMINI},
-        )
-        return r.text
-
-    return chamar, modelo
+    """Cliente Gemini (requer GEMINI_API_KEY e GEMINI_MODEL). Mantido por compatibilidade com
+    tools/revisao_ia.py: a revisão da IA (#15) é sempre feita com o Gemini, qualquer que seja LLM_PROVIDER."""
+    return cliente_do_provedor(GeminiProvider(timeout_s=timeout_s))
 
 
-__all__ = ["interpretar", "registrar", "cliente_gemini", "montar_prompt", "json"]
+__all__ = ["interpretar", "registrar", "cliente_gemini", "cliente_do_provedor", "montar_prompt", "json"]

@@ -150,7 +150,9 @@ Atualizar o prompt é uma decisão pendente e exigiria refazer a revisão da IA.
 ### 4.6 Outras limitações da IA
 
 - **Respostas variam:** o mesmo relatório pode gerar explicações diferentes a cada chamada. Prompt, resposta bruta, modelo e tempo ficam registrados em cada interpretação gravada.
-- **Privacidade:** o relatório, com nomes de arquivos, nomes de métodos e trechos de código, é enviado ao Google. Pelos termos da Gemini API, o conteúdo enviado em serviços não pagos pode ser usado pelo Google para melhorar produtos (conferir os termos vigentes). **Não use a explicação por IA com código confidencial.** O scanner e os relatórios funcionam sem IA e sem internet.
+- **Privacidade:** o relatório, com nomes de arquivos, nomes de métodos e trechos de código, é enviado ao Google. Pelos termos da Gemini API, o conteúdo enviado em serviços não pagos pode ser usado pelo Google para melhorar produtos (conferir os termos vigentes). **Não use a explicação por IA com código confidencial.** O scanner e os relatórios funcionam sem IA e sem internet. Desde 16/11/2026 (issue #45), `LLM_PROVIDER=nenhum` no `.env` desliga a IA por configuração: a interface não oferece a explicação e nada é enviado. O provedor desligado é testado (`tests/test_llm.py`, `tests/test_app.py`).
+- **Um provedor só:** a camada `src/llm.py` permite outros provedores (Claude, modelo local), mas só o Gemini está implementado. Um modelo local resolveria a privacidade e a cota, ao custo de qualidade e de hardware; não foi avaliado.
+- **Créditos (16/11/2026):** a chamada de verificação da fase 1 recebeu `402 RESOURCE_EXHAUSTED` ("prepayment credits are depleted"). A requisição foi aceita e autenticada, mas não há crédito no projeto da chave (#25; o autor vai usar os créditos do Google Cloud, como combinado com o orientador).
 - **Avaliação da IA restrita:** a revisão usa só achados das 4 regras de padrão, porque as regras de fluxo não tiveram achados no Benchmark. A qualidade das explicações para regras de fluxo não será medida nesta amostra.
 
 ---

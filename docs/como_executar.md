@@ -248,6 +248,16 @@ Em 16/11/2026, numa máquina com o Controle de Aplicativos do Windows ativo, 3 t
    ```
 3. O `.env` está no `.gitignore`: **nunca** o envie ao Git nem o cole em relatórios.
 
+**Provedor de IA (desde 16/11/2026, issue #45):** a variável `LLM_PROVIDER` escolhe de onde vem a resposta da IA. A lógica fica em `src/llm.py`.
+
+| `LLM_PROVIDER` | Efeito |
+|---|---|
+| ausente ou `gemini` | Google Gemini, com `GEMINI_API_KEY` e `GEMINI_MODEL` (padrão, orientação do professor; mesmo comportamento de antes) |
+| `nenhum` | **IA desligada.** A interface não mostra o botão "Pedir explicação à IA" e nenhum código sai da máquina. Use com código confidencial. |
+| outro nome | A interface avisa "LLM_PROVIDER desconhecido" e o relatório continua válido |
+
+Outros provedores (Claude, modelo local) podem ser acrescentados em `src/llm.py` sem mudar o interpretador nem a interface; nenhum foi implementado ainda. `tools/revisao_ia.py` usa sempre o Gemini, para não misturar modelos na revisão da IA.
+
 Modelo: **use `GEMINI_MODEL=gemini-3.5-flash`** (modelo final do projeto, decidido em 12/11/2026; ver `docs/decisoes.md`). Com ele foram geradas 15 explicações reais na revisão da IA. O `gemini-3.8-flash` respondeu 503 nas três tentativas feitas em 03/11/2026.
 
 A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto "free" sem permissão gerou 403 durante o desenvolvimento.
@@ -259,6 +269,7 @@ A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto 
 | `RuntimeError: defina GEMINI_API_KEY e GEMINI_MODEL no .env` (verificado) | Variáveis ausentes ou vazias | Criar/preencher o `.env` na raiz do projeto. A interface mostra isso como aviso; o relatório continua válido. |
 | `403 PERMISSION_DENIED` ("free tier is not available for this project") | A chave pertence a um projeto sem acesso (ex.: conta free incorreta) | Usar chave de outro projeto/conta com acesso. Trocar de modelo **não** resolve. |
 | `429 RESOURCE_EXHAUSTED` (`...PerMinute...FreeTier` ou `...PerDay...FreeTier`) | Chave na camada gratuita: 5 requisições por minuto e 20 por dia | Esperar o tempo indicado em `retryDelay` (por minuto) ou o dia seguinte (por dia). O interpretador não repete chamadas em 429 para não gastar cota. Para mais volume, ativar billing no projeto da chave. |
+| `402 RESOURCE_EXHAUSTED` ("Your prepayment credits are depleted") (verificado em 16/11/2026) | Os créditos pré-pagos do projeto da chave acabaram | Recarregar ou gerenciar o billing em AI Studio (`ai.studio/projects`). Trocar de modelo não resolve. O relatório continua válido. |
 | `503 UNAVAILABLE` ("high demand") | Servidor sobrecarregado (transitório) | Esperar e tentar de novo, ou trocar `GEMINI_MODEL` para outro modelo. |
 | `400 INVALID_ARGUMENT` | Requisição recusada pela API (ocorreu quando o schema Pydantic era enviado; já corrigido com `SCHEMA_GEMINI`) | Se reaparecer após mexer em `src/interpretador_ia.py`, verifique o schema enviado. |
 | Status `falha` na interpretação | Timeout, cota, rede ou resposta fora do formato (2 tentativas, 1 s de espera) | O relatório técnico **não é afetado**; tente de novo mais tarde. |

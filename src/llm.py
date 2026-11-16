@@ -1,0 +1,95 @@
+"""Provedores de LLM: de onde vem a resposta da IA. Issue #45.
+
+O interpretador continua recebendo um "cliente" (prompt -> texto JSON), como antes; um provedor é só a forma
+organizada de criar esse cliente. Escolha por variável de ambiente (ou `.env`):
+
+    LLM_PROVIDER=gemini   (padrão; orientação do professor) -> usa GEMINI_API_KEY e GEMINI_MODEL
+    LLM_PROVIDER=nenhum   -> IA desligada: nada é enviado para fora da máquina
+
+Outros provedores (Claude, modelo local) entram aqui como novas classes registradas em PROVEDORES,
+sem mudar o interpretador, a interface nem as regras.
+"""
+
+from __future__ import annotations
+
+import os
+from collections.abc import Callable
+from typing import Protocol
+
+PADRAO = "gemini"
+
+
+class IaDesligada(RuntimeError):
+    """A IA foi desligada pela configuração (LLM_PROVIDER=nenhum)."""
+
+
+class LlmProvider(Protocol):
+    nome: str  # "gemini", "nenhum"...
+    modelo: str  # gravado em cada interpretação
+
+    def gerar_json(self, prompt: str, schema: dict | None = None) -> str:
+        """Envia o prompt e devolve o texto JSON bruto (a validação é feita por quem chama)."""
+
+
+class GeminiProvider:
+    """Google Gemini via `google-genai` (verificado em 03/11/2026 com google-genai 2.34.0).
+
+    `schema` segue o formato aceito pela API do Gemini (ex.: SCHEMA_GEMINI do interpretador), que recusa
+    `additionalProperties`; por isso a validação estrita continua local, com os modelos Pydantic."""
+
+    nome = "gemini"
+
+    def __init__(self, modelo: str | None = None, chave: str | None = None, timeout_s: float = 30.0):
+        self.modelo = modelo or os.environ.get("GEMINI_MODEL") or ""
+        self._chave = chave or os.environ.get("GEMINI_API_KEY")
+        if not self._chave or not self.modelo:
+            raise RuntimeError("defina GEMINI_API_KEY e GEMINI_MODEL no .env")
+        self._timeout_ms = int(timeout_s * 1000)
+        self._api = None  # criado na primeira chamada
+
+    def gerar_json(self, prompt: str, schema: dict | None = None) -> str:
+        if self._api is None:
+            from google import genai  # importação tardia: o scanner não depende do SDK
+            self._api = genai.Client(api_key=self._chave, http_options={"timeout": self._timeout_ms})
+        config = {"response_mime_type": "application/json"}
+        if schema is not None:
+            config["response_schema"] = schema
+        return self._api.models.generate_content(model=self.modelo, contents=prompt, config=config).text
+
+
+class DesligadoProvider:
+    """IA desligada: qualquer chamada levanta IaDesligada, sem acesso à rede."""
+
+    nome = "nenhum"
+    modelo = "nenhum"
+
+    def gerar_json(self, prompt: str, schema: dict | None = None) -> str:
+        raise IaDesligada("IA desligada (LLM_PROVIDER=nenhum); nada foi enviado")
+
+
+PROVEDORES: dict[str, Callable[[], LlmProvider]] = {
+    "gemini": GeminiProvider,
+    "nenhum": DesligadoProvider,
+}
+
+
+def nome_configurado() -> str:
+    return (os.environ.get("LLM_PROVIDER") or PADRAO).strip().lower()
+
+
+def ia_desligada() -> bool:
+    return nome_configurado() == "nenhum"
+
+
+def obter_provedor(nome: str | None = None) -> LlmProvider:
+    """Cria o provedor pedido (ou o de LLM_PROVIDER). Levanta ValueError se o nome for desconhecido e
+    RuntimeError se faltar configuração (ex.: chave)."""
+    nome = (nome or nome_configurado()).strip().lower()
+    if nome not in PROVEDORES:
+        raise ValueError(f"LLM_PROVIDER desconhecido: {nome!r} (opções: {', '.join(PROVEDORES)})")
+    return PROVEDORES[nome]()
+
+
+def como_cliente(provedor: LlmProvider, schema: dict | None = None) -> Callable[[str], str]:
+    """Adapta um provedor ao formato de cliente que o interpretador recebe (prompt -> texto JSON)."""
+    return lambda prompt: provedor.gerar_json(prompt, schema)
