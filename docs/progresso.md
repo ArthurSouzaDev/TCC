@@ -181,3 +181,12 @@
 
 - **Objetivo:** atualizar o diagrama "caminho de um arquivo Java pelo projeto" e colocá-lo no README (pedido do usuário).
 - **Feito:** diagrama refeito com o fluxo real: três entradas (linha de comando, interface com `src/entrada.py`, `tools/piloto_benchmark.py`) → `src/scanner.py` coordenando parser → fluxo → 11 regras → `schemas.py` → `relatorio.py` (JSON e dois CSVs, com `guia.py`) → IA, avaliador e interface → `tools/` e `pages/` (via `visualizacao.py`). Nova seção no README, com link no sumário; `docs/estrutura.md` atualizado com o mesmo diagrama; linha "Regras" da tabela de componentes corrigida (não é só SQL Injection).
+
+## 2026-11-16 (reunião com o orientador e plano pós-reunião)
+
+- **Marco e objetivo da sessão:** registrar a reunião de 14/11 e iniciar o plano de melhorias (`feature/update1.1`).
+- **Decisões confirmadas:** orientador aprovou o escopo e a revisão humana geral; pediu correção de código pela IA e melhor apresentação do Benchmark. Autor aceitou a severidade; JDK a decidir.
+- **Arquivos alterados e commit:** `docs/{decisoes,progresso,Plano_de_Marcos_TCC1.1}.md`. Issues #44 a #52 criadas; #11 fechada; #25 atualizada.
+- **Verificações executadas e evidências:** linha de base `pytest` 143 passed, 3 failed (bloqueio do pandas pelo Controle de Aplicativos do Windows; o mesmo ocorre na `main`).
+- **Pendências ou bloqueios:** JDK (fase 6, #50); cota do Gemini (#25, créditos do Google Cloud); Benchmark não clonado nesta máquina (fase 5).
+- **Próxima tarefa:** fase 0 (#44) e fase 1 (#45).
