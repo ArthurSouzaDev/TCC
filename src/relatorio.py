@@ -30,7 +30,7 @@ RESULTADO = {
 COLUNAS_ACHADOS = ["ID", "Vulnerabilidade", "Regra", "CWE", "Categoria OWASP Top 10", "Arquivo", "Método",
                    "Linha", "Todas as linhas", "Código na linha", "Evidência", "Por que foi sinalizado", "Fonte",
                    "Destino", "Caminho do dado", "O que significa", "Como corrigir", "Referência",
-                   "Explicação da IA", "Correção sugerida pela IA", "Situação", "Responsável", "Observações"]
+                   "Explicação da IA", "Correção sugerida pela IA", "Código corrigido pela IA (não verificado)", "Situação", "Responsável", "Observações"]
 COLUNAS_ARQUIVOS = ["Arquivo", "Resultado", "Estado (técnico)", "Achados", "IDs dos achados", "Regras executadas",
                     "O que não foi analisado", "Erro", "Hash SHA-256"]
 COLUNAS_LIMITACOES = ["Arquivo", "Linha", "Regra", "Método", "Motivo"]
@@ -76,9 +76,17 @@ def linhas_achados(rel: RelatorioExecucao, codigos: dict[str, str] | None = None
                 "Referência": g.get("referencia", ""),
                 "Explicação da IA": explic[x.id].explicacao if x.id in explic else "",
                 "Correção sugerida pela IA": (explic[x.id].correcao_sugerida or "") if x.id in explic else "",
+                "Código corrigido pela IA (não verificado)": _codigo_ia(explic.get(x.id)),
                 "Situação": SITUACAO_INICIAL, "Responsável": "", "Observações": "",
             })
     return linhas
+
+
+def _codigo_ia(ex) -> str:
+    """Código corrigido do prompt v2 com o intervalo que ele substitui; vazio se não houver."""
+    if ex is None or not ex.codigo_corrigido:
+        return ""
+    return f"[substitui as linhas {ex.linha_inicio} a {ex.linha_fim}]\n{ex.codigo_corrigido}"
 
 
 def linhas_arquivos(rel: RelatorioExecucao) -> list[dict]:
@@ -148,7 +156,7 @@ def exportar_csv(rel: RelatorioExecucao, caminho: Path, codigos: dict[str, str] 
               COLUNAS_LIMITACOES, lim)
         if interp:
             w.writerow(["EXPLICAÇÃO DA IA"])
-            w.writerows([("Modelo", interp.modelo), ("Status", interp.status), ("Tempo (s)", interp.tempo_s),
+            w.writerows([("Modelo", interp.modelo), ("Versão do prompt", interp.versao_prompt), ("Status", interp.status), ("Tempo (s)", interp.tempo_s),
                          ("Tentativas", interp.tentativas), ("Erro", interp.erro or ""),
                          *(("Rejeitado/pendente", m) for m in interp.rejeitadas)])
             w.writerow(["Observação", "As explicações estão na seção ACHADOS. A IA não cria nem altera achados."])

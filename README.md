@@ -119,7 +119,7 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 | Esquemas e validação | Pydantic | Implementado |
 | Interface | Streamlit (local) | Implementado |
 | Formatos de saída | JSON (relatório técnico completo); CSV para Excel: `relatorio.csv` (relatório completo, em seções) e `achados.csv` (tabela de triagem e correção) | Implementado |
-| IA para interpretação | Gemini via `google-genai` (provedor padrão, escolhido em `LLM_PROVIDER`; `nenhum` desliga a IA); modelo em `GEMINI_MODEL`; **modelo final: `gemini-3.5-flash`** (decisão de 12/11/2026) | Implementado; 15 de 20 explicações da revisão geradas |
+| IA para interpretação | Gemini via `google-genai` (provedor padrão, escolhido em `LLM_PROVIDER`; `nenhum` desliga a IA); modelo em `GEMINI_MODEL`; **modelo final: `gemini-3.5-flash`** (decisão de 12/11/2026) | Implementado; 15 de 20 explicações da revisão geradas (prompt v1). Código corrigido (prompt v2, 16/11/2026): implementado e testado com IA simulada; sem resultado real ainda (créditos, #25) |
 | Testes | pytest | Implementado |
 | Versionamento | Git | Implementado |
 | Dados de avaliação | OWASP Benchmark Java, commit fixado, filtro por CWE de cada regra | Implementado |
@@ -165,7 +165,8 @@ TCC/
 │   ├── schemas.py                   # modelos Pydantic do relatório e da explicação
 │   ├── relatorio.py                 # exportação: relatorio.json, relatorio.csv (completo) e achados.csv (triagem)
 │   ├── entrada.py                   # entrada da interface: vários .java ou .zip, com nomes originais
-│   ├── interpretador_ia.py          # envia o relatório à IA e valida os IDs da resposta
+│   ├── interpretador_ia.py          # pede à IA explicação e código corrigido (prompt v2; v1 na revisão) e valida a resposta
+│   ├── correcao.py                  # aplica a correção da IA numa cópia do texto e gera o diff
 │   ├── llm.py                       # provedores de IA (Gemini padrão; `nenhum` desliga a IA)
 │   ├── avaliador.py                 # TP/FP/TN/FN, métricas e cobertura contra o gabarito
 │   ├── visualizacao.py              # leitura de resultados e avaliação humana para as páginas
@@ -173,7 +174,8 @@ TCC/
 │
 ├── tests/                           # testes automatizados (pytest): um arquivo por regra, mais
 │                                    #   scanner, parser (construções ocultas), relatório, entrada,
-│                                    #   interpretador, avaliador, visualização e interface
+│                                    #   interpretador, avaliador, visualização e interface; contrato do
+│                                    #   JSON (referencia/), provedores de IA e código corrigido
 ├── exemplos_dev/                    # exemplos Java próprios, rotulados à mão (desenvolvimento)
 │   ├── 01_concatenado.java ... 06_malformado.java   # SQLI001
 │   └── cmdi001/ cookie001/ crypto001/ hash001/ ldapi001/ path001/ trust001/ weakrand001/ xpath001/ xss/
@@ -183,7 +185,8 @@ TCC/
 │   ├── piloto_benchmark.py          # sorteia amostra do Benchmark por CWE, roda o scanner e calcula métricas
 │   ├── analise_erros.py             # por que cada caso ficou parcial (construções, origens indeterminadas)
 │   ├── relatorio_avaliacao.py       # gera docs/relatorio_avaliacao.md a partir dos metricas.json
-│   ├── revisao_ia.py                # sorteia achados, pede explicações à IA e monta a planilha de revisão
+│   ├── revisao_ia.py                # sorteia achados, pede explicações à IA (prompt v1) e monta a planilha de revisão
+│   ├── piloto_ia_v2.py              # piloto do código corrigido pela IA (prompt v2), numa única requisição
 │   └── _issues3.py                  # script auxiliar usado para criar issues no GitHub
 │
 ├── dados/

@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 
 from src import llm
-from src.interpretador_ia import SCHEMA_GEMINI, cliente_do_provedor, cliente_gemini, interpretar
-from src.llm import DesligadoProvider, GeminiProvider, IaDesligada, como_cliente, ia_desligada, obter_provedor
+from src.interpretador_ia import cliente_do_provedor, cliente_gemini, interpretar
+from src.llm import DesligadoProvider, GeminiProvider, VertexProvider, IaDesligada, como_cliente, ia_desligada, obter_provedor
 from src.scanner import analisar_pasta
 
 EX = Path(__file__).resolve().parent.parent / "exemplos_dev"
@@ -71,7 +71,7 @@ def test_nome_ignora_maiusculas_e_espacos(sem_config):
 
 def test_provedor_desconhecido(sem_config):
     sem_config.setenv("LLM_PROVIDER", "openai")
-    with pytest.raises(ValueError, match="desconhecido.*gemini, nenhum"):
+    with pytest.raises(ValueError, match="desconhecido.*gemini, vertex, nenhum"):
         obter_provedor()
 
 
@@ -84,7 +84,7 @@ def test_novo_provedor_entra_sem_mudar_o_interpretador(sem_config):
     r = interpretar(rel, cliente, modelo)
     assert r.status == "ok" and r.modelo == "falso-1"
     prompt, schema = falso.recebidos[0]
-    assert "F-0001" in prompt and schema == SCHEMA_GEMINI
+    assert "F-0001" in prompt and schema is None  # v2 não envia schema à API (504 com schema, #46)
 
 
 def test_como_cliente_repassa_o_schema():
@@ -100,3 +100,31 @@ def test_cliente_gemini_continua_existindo(sem_config):
     sem_config.setenv("GEMINI_MODEL", "m")
     cliente, modelo = cliente_gemini()
     assert callable(cliente) and modelo == "m"
+
+
+def test_vertex_usa_projeto_sem_chave(sem_config):
+    """Vertex AI (créditos do Google Cloud, #25): autentica por ADC; nenhuma chave no .env nem no código."""
+    sem_config.setenv("LLM_PROVIDER", "vertex")
+    sem_config.setenv("GOOGLE_CLOUD_PROJECT", "meu-projeto")
+    sem_config.setenv("GEMINI_MODEL", "gemini-3.5-flash")
+    sem_config.delenv("GOOGLE_CLOUD_LOCATION", raising=False)
+    p = obter_provedor()
+    assert isinstance(p, VertexProvider) and p.modelo == "gemini-3.5-flash"
+    assert (p._projeto, p._local, p._api) == ("meu-projeto", "global", None)  # não conecta ao ser criado
+
+
+def test_vertex_sem_projeto_da_mensagem_clara(sem_config):
+    sem_config.setenv("LLM_PROVIDER", "vertex")
+    with pytest.raises(RuntimeError, match="GOOGLE_CLOUD_PROJECT.*gcloud auth application-default login"):
+        obter_provedor()
+
+
+def test_timeout_padrao_e_configuravel(sem_config):
+    """504 DEADLINE_EXCEEDED com 30 s no prompt v2: o prazo virou configurável (LLM_TIMEOUT_S)."""
+    assert GeminiProvider(modelo="m", chave="c")._timeout_ms == int(llm.TIMEOUT_PADRAO_S * 1000)
+    sem_config.setenv("LLM_TIMEOUT_S", "45")
+    assert GeminiProvider(modelo="m", chave="c")._timeout_ms == 45_000
+    assert GeminiProvider(modelo="m", chave="c", timeout_s=10)._timeout_ms == 10_000  # argumento explícito vence
+    sem_config.setenv("LLM_TIMEOUT_S", "rapido")
+    with pytest.raises(ValueError, match="LLM_TIMEOUT_S"):
+        GeminiProvider(modelo="m", chave="c")

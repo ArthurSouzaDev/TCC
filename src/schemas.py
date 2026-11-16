@@ -78,6 +78,11 @@ class Explicacao(Modelo):
     id_achado: str
     explicacao: str
     correcao_sugerida: str | None = None
+    # Prompt v2 (#46): trecho reescrito que substitui as linhas linha_inicio..linha_fim do arquivo original.
+    # Sugestão NÃO verificada (não compilada nem reanalisada); None quando a IA não propôs código.
+    codigo_corrigido: str | None = None
+    linha_inicio: int | None = None
+    linha_fim: int | None = None
 
 
 class RespostaIA(Modelo):
@@ -98,3 +103,6 @@ class Interpretacao(Modelo):
     tentativas: int = 0
     prompt: str = ""
     saida_bruta: str = ""
+    # "v1": prompt original (SQL Injection, só explicação; usado na revisão da IA, #15).
+    # "v2": 11 regras, com trecho do código e código corrigido (#46). Gravações antigas são v1.
+    versao_prompt: str = "v1"

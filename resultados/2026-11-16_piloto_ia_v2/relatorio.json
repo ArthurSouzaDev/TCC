@@ -1,0 +1,267 @@
+{
+  "execucao_id": "20261116T114553",
+  "iniciado_em": "2026-11-16T11:45:53-03:00",
+  "versao_scanner": "0.1.0",
+  "versoes_regras": [
+    "SQLI001@0.1.0",
+    "XSS001@0.1.0",
+    "HASH001@0.1.0",
+    "WEAKRAND001@0.1.0",
+    "CRYPTO001@0.1.0",
+    "COOKIE001@0.1.0",
+    "CMDI001@0.1.0",
+    "PATH001@0.1.0",
+    "LDAPI001@0.1.0",
+    "XPATH001@0.1.0",
+    "TRUST001@0.1.0"
+  ],
+  "entrada": "6 arquivos enviados pela interface",
+  "arquivos": [
+    {
+      "arquivo": "exemplos_dev/01_concatenado.java",
+      "hash_arquivo": "sha256:1f1dfcf440fc3bfdb2b9c4212406a24fad5e2bee4e39cd004f2e4ec593f880ee",
+      "estado": "concluido",
+      "regras_executadas": [
+        "SQLI001@0.1.0",
+        "XSS001@0.1.0",
+        "HASH001@0.1.0",
+        "WEAKRAND001@0.1.0",
+        "CRYPTO001@0.1.0",
+        "COOKIE001@0.1.0",
+        "CMDI001@0.1.0",
+        "PATH001@0.1.0",
+        "LDAPI001@0.1.0",
+        "XPATH001@0.1.0",
+        "TRUST001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0001",
+          "regra": "SQLI001",
+          "cwe": 89,
+          "metodo": "buscar",
+          "linhas": [
+            7,
+            8,
+            9
+          ],
+          "fonte": "request.getParameter(\"id\") (linha 7)",
+          "destino": "stmt.executeQuery(sql) (linha 9)",
+          "percurso": [
+            "id <- request.getParameter(\"id\") (linha 7)",
+            "sql <- \"SELECT * FROM users WHERE id = '\" + id + \"'\" (linha 8)"
+          ],
+          "evidencia": "stmt.executeQuery(sql)",
+          "motivo": "Valor externo chega à consulta passada a um destino SQL."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "exemplos_dev/cmdi001/01_exec_concatenado.java",
+      "hash_arquivo": "sha256:4c97d2d050ac6b369e3ba1ffe0cd3800847c9d184129b2800b6c5141003cffae",
+      "estado": "concluido",
+      "regras_executadas": [
+        "SQLI001@0.1.0",
+        "XSS001@0.1.0",
+        "HASH001@0.1.0",
+        "WEAKRAND001@0.1.0",
+        "CRYPTO001@0.1.0",
+        "COOKIE001@0.1.0",
+        "CMDI001@0.1.0",
+        "PATH001@0.1.0",
+        "LDAPI001@0.1.0",
+        "XPATH001@0.1.0",
+        "TRUST001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0002",
+          "regra": "CMDI001",
+          "cwe": 78,
+          "metodo": "rodar",
+          "linhas": [
+            6,
+            7,
+            8
+          ],
+          "fonte": "request.getParameter(\"host\") (linha 6)",
+          "destino": "Runtime.getRuntime().exec(cmd) (linha 8)",
+          "percurso": [
+            "host <- request.getParameter(\"host\") (linha 6)",
+            "cmd <- \"ping -c 1 \" + host (linha 7)"
+          ],
+          "evidencia": "Runtime.getRuntime().exec(cmd)",
+          "motivo": "Valor externo chega a um comando do sistema operacional."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "exemplos_dev/cookie001/01_sem_secure.java",
+      "hash_arquivo": "sha256:796068cf1d88c04564da85aead9cbfb2420d21027f78163b62f92f5aede83f11",
+      "estado": "concluido",
+      "regras_executadas": [
+        "SQLI001@0.1.0",
+        "XSS001@0.1.0",
+        "HASH001@0.1.0",
+        "WEAKRAND001@0.1.0",
+        "CRYPTO001@0.1.0",
+        "COOKIE001@0.1.0",
+        "CMDI001@0.1.0",
+        "PATH001@0.1.0",
+        "LDAPI001@0.1.0",
+        "XPATH001@0.1.0",
+        "TRUST001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0003",
+          "regra": "COOKIE001",
+          "cwe": 614,
+          "metodo": "enviar",
+          "linhas": [
+            6,
+            8
+          ],
+          "fonte": "new Cookie(\"sessao\", \"abc\") (linha 6)",
+          "destino": "response.addCookie(c) (linha 8)",
+          "percurso": [
+            "c <- new Cookie(\"sessao\", \"abc\") (linha 6)"
+          ],
+          "evidencia": "response.addCookie(c)",
+          "motivo": "Cookie 'c' enviado por addCookie sem setSecure(true); o atributo Secure não está ativo."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "exemplos_dev/crypto001/01_des.java",
+      "hash_arquivo": "sha256:62869aa6576dacc8406d58d3e524f921116bd4d375ce99b997c59168c7a04ba8",
+      "estado": "concluido",
+      "regras_executadas": [
+        "SQLI001@0.1.0",
+        "XSS001@0.1.0",
+        "HASH001@0.1.0",
+        "WEAKRAND001@0.1.0",
+        "CRYPTO001@0.1.0",
+        "COOKIE001@0.1.0",
+        "CMDI001@0.1.0",
+        "PATH001@0.1.0",
+        "LDAPI001@0.1.0",
+        "XPATH001@0.1.0",
+        "TRUST001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0004",
+          "regra": "CRYPTO001",
+          "cwe": 327,
+          "metodo": "cifra",
+          "linhas": [
+            6
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (linha 6)",
+          "percurso": [],
+          "evidencia": "Cipher.getInstance(\"DES/CBC/PKCS5Padding\")",
+          "motivo": "Algoritmo de cifra fraco ou descontinuado (DES). Transformação: DES/CBC/PKCS5Padding."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "exemplos_dev/hash001/01_md5.java",
+      "hash_arquivo": "sha256:addfdd92ee79eed3cd05d0d7679948a8fa58c679c552fc86cc21bd1669b26626",
+      "estado": "concluido",
+      "regras_executadas": [
+        "SQLI001@0.1.0",
+        "XSS001@0.1.0",
+        "HASH001@0.1.0",
+        "WEAKRAND001@0.1.0",
+        "CRYPTO001@0.1.0",
+        "COOKIE001@0.1.0",
+        "CMDI001@0.1.0",
+        "PATH001@0.1.0",
+        "LDAPI001@0.1.0",
+        "XPATH001@0.1.0",
+        "TRUST001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0005",
+          "regra": "HASH001",
+          "cwe": 328,
+          "metodo": "resumo",
+          "linhas": [
+            6
+          ],
+          "fonte": "(regra de padrão: sem fonte externa)",
+          "destino": "MessageDigest.getInstance(\"MD5\") (linha 6)",
+          "percurso": [],
+          "evidencia": "MessageDigest.getInstance(\"MD5\")",
+          "motivo": "Algoritmo de hash fraco (MD5) em MessageDigest.getInstance."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    },
+    {
+      "arquivo": "exemplos_dev/xss/01_vulneravel.java",
+      "hash_arquivo": "sha256:7aa05eec41e5fdedf5bf50cf722cf5d684671a03f544958214fc6fe15f645d8d",
+      "estado": "concluido",
+      "regras_executadas": [
+        "SQLI001@0.1.0",
+        "XSS001@0.1.0",
+        "HASH001@0.1.0",
+        "WEAKRAND001@0.1.0",
+        "CRYPTO001@0.1.0",
+        "COOKIE001@0.1.0",
+        "CMDI001@0.1.0",
+        "PATH001@0.1.0",
+        "LDAPI001@0.1.0",
+        "XPATH001@0.1.0",
+        "TRUST001@0.1.0"
+      ],
+      "achados": [
+        {
+          "id": "F-0006",
+          "regra": "XSS001",
+          "cwe": 79,
+          "metodo": "doGet",
+          "linhas": [
+            7,
+            8,
+            9
+          ],
+          "fonte": "request.getParameter(\"nome\") (linha 7)",
+          "destino": "response.getWriter().println(html) (linha 9)",
+          "percurso": [
+            "nome <- request.getParameter(\"nome\") (linha 7)",
+            "html <- \"<p>Ola \" + nome + \"</p>\" (linha 8)"
+          ],
+          "evidencia": "response.getWriter().println(html)",
+          "motivo": "Valor externo é escrito na resposta HTTP sem sanitizador HTML reconhecido."
+        }
+      ],
+      "limitacoes": [],
+      "erro": null
+    }
+  ],
+  "cobertura": {
+    "total": 6,
+    "concluido": 6,
+    "parcial": 0,
+    "erro_parsing": 0,
+    "nao_suportado": 0,
+    "erro_interno": 0
+  },
+  "limitacoes_gerais": [
+    "Análise estática própria, limitada a fluxo linear dentro de um método.",
+    "Estado 'parcial' ou ausência de achados NÃO significa código seguro."
+  ]
+}

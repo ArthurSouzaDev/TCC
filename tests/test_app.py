@@ -30,6 +30,34 @@ def test_ia_desligada_esconde_o_botao(monkeypatch):
     assert any("IA desligada" in c.value for c in at.caption)
 
 
+def test_codigo_corrigido_pela_ia_aparece_como_diff(monkeypatch):
+    """Prompt v2 (#46) com um provedor falso: o cartão mostra a explicação e o diff da correção."""
+    import json
+
+    from src import llm
+
+    class Falso:
+        nome, modelo = "falso", "falso-1"
+
+        def gerar_json(self, prompt, schema=None):
+            assert "TRECHO (linhas 2 a 11)" in prompt  # o código veio da memória da interface
+            return json.dumps({"explicacoes": [{
+                "id_achado": "F-0001", "explicacao": "Concatena o id na consulta.",
+                "correcao_sugerida": "Usar PreparedStatement.", "linha_inicio": 8, "linha_fim": 9,
+                "codigo_corrigido": '        PreparedStatement ps = conn.prepareStatement("SELECT * FROM users WHERE id = ?");'}]})
+
+    monkeypatch.setitem(llm.PROVEDORES, "falso", Falso)
+    monkeypatch.setenv("LLM_PROVIDER", "falso")
+    at = AppTest.from_file("../app.py", default_timeout=30).run()
+    _botao(at, "Executar scanner").click().run()
+    _botao(at, "Pedir explicação").click().run()
+    assert not at.exception
+    assert any("Concatena o id" in i.value for i in at.info)
+    diffs = [c.value for c in at.code if c.language == "diff"]
+    assert diffs and "+        PreparedStatement ps" in diffs[0] and '-        stmt.executeQuery(sql);' in diffs[0]
+    assert any("não verificada" in m.value for m in at.markdown)
+
+
 def test_atalhos_de_regras_e_revisao_dedicada():
     at = AppTest.from_file("../app.py", default_timeout=30).run()
     _botao(at, "Só padrão").click().run()

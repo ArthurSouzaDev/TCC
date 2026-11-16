@@ -7,6 +7,7 @@ from pathlib import Path
 import streamlit as st
 
 from src.config import carregar_env
+from src.correcao import aplicar, diff
 from src.entrada import EntradaInvalida, adicionar, analisar_textos, ler_zip
 from src.interpretador_ia import cliente_do_provedor, interpretar
 from src.llm import ia_desligada
@@ -151,7 +152,7 @@ if rel:
             try:
                 cliente, modelo = cliente_do_provedor()
                 with st.spinner("Consultando a IA..."):
-                    st.session_state["interp"] = interp = interpretar(rel, cliente, modelo)
+                    st.session_state["interp"] = interp = interpretar(rel, cliente, modelo, codigos=codigos)
             except Exception as e:  # modo sem API: o relatório continua disponível
                 ia2.warning(f"IA indisponível ({e}). O relatório técnico continua válido.")
         if interp and interp.status == "falha":
@@ -194,6 +195,15 @@ if rel:
                     e = explic[x.id]
                     st.info(f"**Explicação da IA:** {e.explicacao}" +
                             (f"\n\n**Correção sugerida:** {e.correcao_sugerida}" if e.correcao_sugerida else ""))
+                    if e.codigo_corrigido and arq_x in codigos:
+                        st.markdown(f"**Código corrigido sugerido pela IA** (linhas {e.linha_inicio} a "
+                                    f"{e.linha_fim}). Sugestão **não verificada**: não foi compilada nem "
+                                    "analisada de novo pelo scanner. Revise antes de usar.")
+                        try:
+                            corrigido = aplicar(codigos[arq_x], e.linha_inicio, e.linha_fim, e.codigo_corrigido)
+                            st.code(diff(codigos[arq_x], corrigido, arq_x), language="diff")
+                        except ValueError:
+                            st.code(e.codigo_corrigido, language="java")
         if interp:
             for m in interp.rejeitadas:
                 st.caption(f"Rejeitado/pendente na resposta da IA: {m}")

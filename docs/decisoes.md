@@ -229,3 +229,46 @@ Não encontrado: arquivos faltando no clone, dependências fora do `requirements
 - **Alternativas descartadas:** (a) LangChain ou biblioteca similar: dependência grande para uma chamada só, e esconderia o prompt e a resposta bruta que o projeto registra; (b) já implementar Claude e um modelo local: sem chave nem hardware para validar agora; só o espaço foi deixado (`PROVEDORES`); (c) schema genérico (JSON Schema padrão) para todos os provedores: adiado para a fase 3 (#47), porque o Gemini recusa `additionalProperties` e o `SCHEMA_GEMINI` atual já funciona.
 - **Verificação:** `tests/test_llm.py` (9 testes, provedor falso, sem rede) e `tests/test_app.py::test_ia_desligada_esconde_o_botao`. Os testes de interface foram executados com o Python do sistema (o pandas do `.venv` é bloqueado pelo Controle de Aplicativos): 8 passed. **Chamada real:** 1 requisição com o `.env` do autor: aceita e autenticada, mas a resposta foi `402 RESOURCE_EXHAUSTED` ("prepayment credits are depleted"). A camada chega até a API; uma resposta com sucesso **não** pôde ser verificada (#25).
 - **Observação:** o `.env` do autor aponta para `gemini-3.1-flash-live-preview`, diferente do modelo final documentado (`gemini-3.5-flash`). Não alterado; a confirmar com o autor.
+
+## 2026-11-16 · Fase 2: prompt da IA sugere código corrigido (issue #46, pedido da reunião de 14/11)
+- **Pedido do orientador:** alterar o prompt da IA para sugerir uma correção de código. O prompt original (v1) era de SQL Injection e devolvia só texto.
+- **Feito:** prompt **v2** (`INSTRUCAO_V2` em `src/interpretador_ia.py`), padrão da interface. Para cada achado, envia os dados do achado, a orientação fixa de correção da regra (`guia.py`) e o **trecho do código** (5 linhas antes e depois, numerado). Pede explicação, correção resumida e `codigo_corrigido` com `linha_inicio`/`linha_fim`. Campos novos **opcionais** em `Explicacao` e `versao_prompt` em `Interpretacao` (padrão `v1`, de modo que as gravações antigas continuam corretas). `src/correcao.py` aplica a correção numa **cópia** e gera o diff; a interface mostra o diff no cartão do achado e o `achados.csv` ganha a coluna "Código corrigido pela IA (não verificado)". `tools/piloto_ia_v2.py` faz o piloto real numa única requisição.
+- **Decisão: v1 preservado.** `tools/revisao_ia.py` passa `versao_prompt="v1"` explicitamente. Um teste compara o v1 com o prompt gravado nas interpretações reais da revisão (#15). Mudar o v1 invalidaria as 15 explicações já geradas.
+- **Decisão: código como "trecho que substitui as linhas X a Y", não como diff.** Diffs gerados por LLM costumam vir com cabeçalhos e contagens de linha errados e não se aplicam; um intervalo de linhas é simples de validar (precisa estar dentro do trecho enviado) e de aplicar. O diff é gerado localmente, com `difflib`. Código fora do trecho, com intervalo invertido ou sem linhas é **descartado**, mas a explicação fica e o motivo vai para `rejeitadas`.
+- **Decisão: trecho em vez do arquivo inteiro.** Menos código enviado para fora (privacidade) e prompt menor (cota e tempo). Custo: correções que dependem de código fora do trecho podem sair incompletas; o prompt manda explicar em texto quando for o caso.
+- **Alternativas descartadas:** (a) pedir um diff unificado à IA (motivo acima); (b) mandar o arquivo inteiro (privacidade e tamanho); (c) uma chamada por achado (gasta cota; o v2 mantém uma chamada por relatório).
+- **Foco defensivo:** o prompt proíbe exploits, payloads e exemplos de entrada maliciosa.
+- **Verificação:** `tests/test_correcao_ia.py` (18 testes): v1 igual ao gravado; trecho numerado no v2; validação do intervalo; código vulnerável **e corrigido** para SQLI001 e HASH001 (a correção escrita à mão, aplicada numa cópia, deixa de gerar achado e o original não é tocado). `tests/test_app.py::test_codigo_corrigido_pela_ia_aparece_como_diff` (provedor falso). Piloto com IA simulada: o resumo separa uma correção que elimina o achado de uma que não elimina.
+- **Não verificado:** resposta real do v2. A chave nova colocada pelo autor em 16/11 também recebeu `402 RESOURCE_EXHAUSTED: Your prepayment credits are depleted`, com `gemini-3.1-flash-live-preview` e com `gemini-3.5-flash` (3 requisições no total). O erro é do **projeto** da chave: ele está no modo de créditos pré-pagos, que estão zerados. A cota gratuita exigiria uma chave de projeto sem billing ativo, ou recarregar os créditos (#25).
+
+## 2026-11-16 · Provedor `vertex`: Gemini pelo Google Cloud (créditos do GCP, #25)
+- **Pedido do autor:** usar as credenciais do Google Cloud enquanto ele configura a conta (solução combinada com o orientador em 14/11). O autor enviou um **código de autorização OAuth** (`4/0A...`). Ele não foi gravado em nenhum arquivo: o código vale uma vez, por poucos minutos, e é trocado por credenciais pelo próprio `gcloud`; não é uma chave de API.
+- **Feito:** `VertexProvider` em `src/llm.py` (`LLM_PROVIDER=vertex`): o mesmo SDK `google-genai` com `vertexai=True`, projeto em `GOOGLE_CLOUD_PROJECT` e região em `GOOGLE_CLOUD_LOCATION` (padrão `global`). A autenticação é por **Application Default Credentials** (`gcloud auth application-default login`), gravadas pelo Google fora do repositório. Nenhuma chave ou token no código nem no `.env`.
+- **Alternativa descartada:** gravar o código ou um token no `.env`/código. Violaria a regra "não expor credenciais", e o código expira em minutos.
+- **Verificação:** 2 testes novos em `tests/test_llm.py` (sem rede). **Chamada real não feita:** o `gcloud` não está instalado nesta máquina e não há credenciais ADC.
+
+## 2026-11-16 · Bloqueio do pandas pelo Windows: causa e correção
+- **Sintoma:** `DLL load failed while importing _ujson: Uma política de Controle de Aplicativo bloqueou este arquivo`. A interface não abria pelo `.venv`, e os testes de interface falhavam (também na `main`).
+- **Causa (verificada no log CodeIntegrity/Operational, eventos 3033/3077):** o **Smart App Control** do Windows (`VerifiedAndReputablePolicyState = 1`, política `{0283ac0f-fff1-49ae-ada1-8a933130cad6}`) bloqueou `pandas\_libs\_ujson.cp314-win_amd64.pyd` do **pandas 3.1.1**, que "não atende ao nível de assinatura". O Smart App Control libera binários assinados ou com reputação conhecida na nuvem da Microsoft; um arquivo de versão recente pode ainda não ter essa reputação.
+- **Teste:** o pandas 3.1.0, instalado numa pasta temporária e carregado pelo mesmo Python do `.venv`, carregou. O bloqueio é por arquivo, não por pasta.
+- **Correção:** `pandas==3.1.0` no `.venv` e fixado no `requirements.txt` (antes era só dependência indireta do Streamlit, sem versão fixa). Resultado: `pytest` com o `.venv`: **243 passed**, sem falhas.
+- **Alternativa descartada:** desligar o Smart App Control. Reduz a proteção da máquina inteira e, em algumas versões do Windows, não pode ser religado sem reinstalar o sistema. Além disso, a máquina está num domínio, e a configuração pode ser gerenciada pela TI.
+- **Risco:** uma atualização futura de outra dependência com extensão nativa pode ser bloqueada do mesmo jeito; o diagnóstico está em `docs/como_executar.md`, seção 4.
+
+## 2026-11-16 · 504 no prompt v2 (causa e correção) e piloto real da fase 2 (#46)
+- **Relato do autor:** com o `gemini-3.5-flash` e a chave gratuita, a interface mostrou `504 DEADLINE_EXCEEDED`.
+- **Investigação (5 requisições reais, 1 achado de SQLI salvo indicação):**
+
+| Chamada | Prazo | Tempo | Resultado |
+|---|---|---|---|
+| v2 com schema (interface) | 30 s | — | 504 (relato do autor) |
+| v2 com schema | 180 s | 179,9 s | 504: travou até o prazo |
+| v1 com schema | 90 s | 20,3 s | ok |
+| v2 **sem** schema | 100 s | < 100 s (tempo exato não registrado) | ok, com código corrigido |
+| piloto: v2 sem schema, **6 achados** | 180 s | **83,7 s** | ok, 6 de 6 com código |
+
+- **Causa:** duas. (1) O prazo de 30 s, que a API do Gemini também usa como prazo no servidor, é curto para o v2. (2) Com o schema estruturado que incluía `codigo_corrigido`, a geração travou até o prazo. Hipótese, **não verificada**: a decodificação restrita pelo schema entra em laço em textos longos com aspas e quebras de linha (código). Sem o schema, o mesmo prompt respondeu.
+- **Correção:** o v2 não envia schema (só `response_mime_type=application/json`); a validação local (`RespostaIA`) continua garantindo o formato. O prazo passou a ser configurável em `LLM_TIMEOUT_S`, com padrão de 180 s. O 504 deixou de ser repetido automaticamente (como o 429), para não multiplicar a espera. O v1 continua com o schema de sempre (`cliente_gemini`).
+- **Alternativa descartada:** manter o schema e reduzir o pedido (sem código), o que contrariaria o pedido do orientador.
+- **Piloto real** (`resultados/2026-11-16_piloto_ia_v2/`): 6 achados (SQLI, CMDI, XSS, HASH, CRYPTO e COOKIE), 1 requisição, 83,7 s, nenhuma rejeição. Na cópia corrigida, o scanner deixou de sinalizar 5 de 6. O CMDI001 continuou sinalizado: a IA trocou `Runtime.exec(cmd)` por `ProcessBuilder("ping", "-c", "1", host)`, o que remove o shell, mas o `host` continua sem validação. O scanner manter o achado é coerente com a orientação da regra (lista de valores permitidos). Revisão humana e compilação: **não feitas** (fases #48 e #50).
+- Fecha a issue #46.

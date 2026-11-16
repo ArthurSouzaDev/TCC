@@ -230,7 +230,7 @@ Resultado em 04/11/2026: `117 passed` (~4 s). Os testes não usam a internet nem
 $env:ATUALIZAR_REFERENCIA = "1"; .venv\Scripts\python.exe -m pytest tests/test_contrato_json.py; Remove-Item Env:ATUALIZAR_REFERENCIA
 ```
 
-Em 16/11/2026, numa máquina com o Controle de Aplicativos do Windows ativo, 3 testes de interface falharam porque a política bloqueia uma DLL do pandas (`_ujson`) usada pelo Streamlit. É uma restrição do ambiente, não do código (o mesmo acontece na `main`).
+**Pandas fixado em 3.1.0 (16/11/2026):** com o pandas 3.1.1 (dependência do Streamlit), o **Smart App Control** do Windows bloqueava `pandas\_libs\_ujson.cp314-win_amd64.pyd` (evento 3077 do log *CodeIntegrity*, "não atende ao nível de assinatura"); a interface e os testes de interface quebravam com `DLL load failed while importing _ujson`. O arquivo da 3.1.0 carrega normalmente (o bloqueio é pela reputação do arquivo, não pela pasta), por isso `requirements.txt` fixa `pandas==3.1.0`. Se aparecer o mesmo erro em outra biblioteca, veja o log em Visualizador de Eventos → Microsoft → Windows → CodeIntegrity → Operational.
 
 ---
 
@@ -253,8 +253,17 @@ Em 16/11/2026, numa máquina com o Controle de Aplicativos do Windows ativo, 3 t
 | `LLM_PROVIDER` | Efeito |
 |---|---|
 | ausente ou `gemini` | Google Gemini, com `GEMINI_API_KEY` e `GEMINI_MODEL` (padrão, orientação do professor; mesmo comportamento de antes) |
+| `vertex` | O mesmo Gemini pelo **Vertex AI (Google Cloud)**, usando os créditos do projeto do Google Cloud (#25). Não usa chave: veja o passo a passo abaixo. |
 | `nenhum` | **IA desligada.** A interface não mostra o botão "Pedir explicação à IA" e nenhum código sai da máquina. Use com código confidencial. |
 | outro nome | A interface avisa "LLM_PROVIDER desconhecido" e o relatório continua válido |
+
+**Vertex AI com os créditos do Google Cloud (`LLM_PROVIDER=vertex`, desde 16/11/2026):**
+1. Instale o Google Cloud CLI (`gcloud`) e, no projeto do Google Cloud que tem os créditos, ative a API **Vertex AI**.
+2. Autentique uma vez: `gcloud auth application-default login`. O navegador abre; se pedir, cole o código de autorização (`4/0A...`) **no terminal do `gcloud`**, nunca num arquivo do projeto. O Google grava as credenciais em `%APPDATA%\gcloud\application_default_credentials.json`, fora do repositório.
+3. No `.env`: `LLM_PROVIDER=vertex`, `GOOGLE_CLOUD_PROJECT=<id do projeto>`, `GOOGLE_CLOUD_LOCATION=global` e `GEMINI_MODEL=gemini-3.5-flash`.
+4. Teste com uma requisição: `.venv\Scripts\python.exe tools/piloto_ia_v2.py --saida resultados/tmp/teste_vertex`.
+
+O código de autorização vale uma vez e por poucos minutos; ele não é uma chave de API e não funciona em `GEMINI_API_KEY`.
 
 Outros provedores (Claude, modelo local) podem ser acrescentados em `src/llm.py` sem mudar o interpretador nem a interface; nenhum foi implementado ainda. `tools/revisao_ia.py` usa sempre o Gemini, para não misturar modelos na revisão da IA.
 
@@ -270,12 +279,27 @@ A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto 
 | `403 PERMISSION_DENIED` ("free tier is not available for this project") | A chave pertence a um projeto sem acesso (ex.: conta free incorreta) | Usar chave de outro projeto/conta com acesso. Trocar de modelo **não** resolve. |
 | `429 RESOURCE_EXHAUSTED` (`...PerMinute...FreeTier` ou `...PerDay...FreeTier`) | Chave na camada gratuita: 5 requisições por minuto e 20 por dia | Esperar o tempo indicado em `retryDelay` (por minuto) ou o dia seguinte (por dia). O interpretador não repete chamadas em 429 para não gastar cota. Para mais volume, ativar billing no projeto da chave. |
 | `402 RESOURCE_EXHAUSTED` ("Your prepayment credits are depleted") (verificado em 16/11/2026) | Os créditos pré-pagos do projeto da chave acabaram | Recarregar ou gerenciar o billing em AI Studio (`ai.studio/projects`). Trocar de modelo não resolve. O relatório continua válido. |
+| `504 DEADLINE_EXCEEDED` ("Deadline expired before operation could complete") (verificado em 16/11/2026) | A resposta passou do prazo. Com prazo de 30 s, o v2 sempre estourava; com schema estruturado, o modelo travou até 180 s | Desde 16/11 o prazo padrão é 180 s (`LLM_TIMEOUT_S`) e o v2 não envia schema. Se ainda ocorrer, aumente `LLM_TIMEOUT_S` ou analise menos arquivos por vez. Não há nova tentativa automática em 504. |
 | `503 UNAVAILABLE` ("high demand") | Servidor sobrecarregado (transitório) | Esperar e tentar de novo, ou trocar `GEMINI_MODEL` para outro modelo. |
 | `400 INVALID_ARGUMENT` | Requisição recusada pela API (ocorreu quando o schema Pydantic era enviado; já corrigido com `SCHEMA_GEMINI`) | Se reaparecer após mexer em `src/interpretador_ia.py`, verifique o schema enviado. |
 | Status `falha` na interpretação | Timeout, cota, rede ou resposta fora do formato (2 tentativas, 1 s de espera) | O relatório técnico **não é afetado**; tente de novo mais tarde. |
 | Explicação com `rejeitadas` | A IA citou ID inexistente/duplicado ou deixou um achado sem explicação | É o comportamento esperado de proteção; o ID inventado é descartado. |
 
 Na interface, quando não há achado, o botão "Pedir explicação" fica desabilitado (a IA não tem o que explicar).
+
+### 5.3 Código corrigido pela IA (prompt v2)
+
+Desde 16/11/2026 (issue #46), a explicação pedida na interface usa o **prompt v2**: para cada achado, a IA recebe o trecho do código e devolve a explicação, uma correção resumida e o **código corrigido**. No cartão do achado aparece o diff (linhas removidas com `-`, novas com `+`); na planilha `achados.csv`, a coluna "Código corrigido pela IA (não verificado)". O código **não é compilado nem verificado**: revise antes de usar (ver `limitacoes.md`, 4.4).
+
+Piloto com a IA real, numa única requisição (6 exemplos: SQLI, CMDI, XSS, HASH, CRYPTO e COOKIE):
+
+```powershell
+.venv\Scripts\python.exe tools/piloto_ia_v2.py --saida resultados/AAAA-MM-DD_piloto_ia_v2
+```
+
+Grava `relatorio.json`, `interpretacao.json` (prompt, resposta bruta, tempo) e `resumo.md`, que tem uma tabela por achado e o diff de cada correção. Para cada correção, o scanner roda de novo numa cópia em memória; "achado sumiu" é **indicativo** (sem compilar). `tools/revisao_ia.py` continua usando o prompt v1.
+
+**Verificado em 16/11/2026:** piloto real com `gemini-3.5-flash`, 6 achados em 83,7 s, todos com código corrigido; resultado em `resultados/2026-11-16_piloto_ia_v2/resumo.md`. O v2 é lento: na interface, "Pedir explicação à IA" pode levar 1 a 2 minutos. O prazo máximo de cada chamada é `LLM_TIMEOUT_S` no `.env` (padrão 180 s).
 
 **Verificado em 12/11/2026:** chamadas reais com `gemini-3.5-flash` via `tools/revisao_ia.py` (15 de 20 com sucesso; falhas por 429 e 503, tratadas sem afetar os relatórios). O histórico das tentativas reais está em `docs/decisoes.md` e um exemplo de resposta gravada em `resultados/2026-11-03_piloto_ia/interpretacao_gemini-3.5-flash.json`.
 
