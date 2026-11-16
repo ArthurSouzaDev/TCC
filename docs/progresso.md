@@ -199,3 +199,12 @@
 - **Informações relatadas ainda não verificadas:** resposta real com sucesso pela nova camada.
 - **Pendências ou bloqueios:** créditos do Gemini (#25); modelo do `.env` diferente do documentado; JDK (#50).
 - **Próxima tarefa:** fase 2 (#46), prompt v2 com correção de código.
+
+## 2026-11-16 (fase 2: código corrigido pela IA)
+
+- **Marco e objetivo da sessão:** PR #53 mergeada (fases 0 e 1); fase 2 (#46), pedido do orientador.
+- **Arquivos alterados e commit:** `src/{interpretador_ia,correcao,schemas,relatorio}.py`, `app.py`, `tools/{piloto_ia_v2,revisao_ia}.py`, `tests/{test_correcao_ia,test_app,test_llm}.py`, `README.md`, `docs/{como_executar,limitacoes,decisoes,progresso}.md`.
+- **Verificações executadas e evidências:** `pytest` com o `.venv`: 234 passed e 5 falhas de ambiente (os 5 testes de interface); com o Python do sistema, os 9 testes de interface passam. Teste de contrato inalterado (resultado do scanner igual). Piloto com IA simulada: ok.
+- **Informações relatadas ainda não verificadas:** qualidade do código corrigido pela IA real (402 em todas as chamadas).
+- **Pendências ou bloqueios:** créditos/chave do Gemini (#25); rodar `tools/piloto_ia_v2.py` quando houver cota; JDK (#50).
+- **Próxima tarefa:** fase 3 (#47), schema, severidade e SARIF.

@@ -23,8 +23,8 @@ Estado em 12/11/2026. Este documento reúne **tudo o que o projeto não faz ou f
 | Scanner | Fontes e destinos por **lista fixa de nomes**, sem análise de tipos | API fora da lista (ex.: `JdbcTemplate`) passa **sem aviso**; método homônimo pode gerar falso positivo |
 | Regras | XSS001 não distingue contexto de saída; WEAKRAND001 sinaliza qualquer `Random`; TRUST001 não reconhece sessão vinda de parâmetro | Falsos positivos e negativos assumidos, documentados nos contratos |
 | IA | Chave na **camada gratuita**: 5 requisições por minuto e 20 por dia | Explicações falham com erro 429 quando a cota acaba |
-| IA | Prompt ainda escrito para SQL Injection; só os IDs são validados automaticamente | Qualidade das explicações depende da **revisão humana, ainda não feita** |
-| IA | O relatório (nomes, trechos de código) é enviado a um serviço externo | Não usar com código confidencial |
+| IA | Código corrigido sugerido (prompt v2) **não é compilado nem verificado**; só os IDs e o intervalo de linhas são validados automaticamente | Qualidade das explicações e correções depende da **revisão humana, ainda não feita** |
+| IA | O relatório e trechos do código são enviados a um serviço externo | Não usar com código confidencial; `LLM_PROVIDER=nenhum` desliga a IA |
 | Avaliação | Benchmark sintético, amostras de 20 a 100 casos por regra, métricas só sobre os casos concluídos | Precisão e recall de 1,00 **não** indicam qualidade geral |
 | Interface | Uso local, um usuário, resultado só na memória da sessão | Fechar a aba perde o resultado (exporte antes) |
 
@@ -126,16 +126,24 @@ A IA **só explica** achados que o scanner já encontrou. Ela não detecta, não
 
 ### 4.3 O que a IA recebe e o que não recebe
 
-- Recebe **só o relatório técnico**: arquivo, método, linhas, fonte, destino, percurso, trecho de evidência e motivo. **Não recebe o arquivo completo**, então não conhece o restante do código e pode explicar sem contexto.
+- **Prompt v2 (padrão desde 16/11/2026):** recebe cada achado (arquivo, método, linhas, fonte, destino, percurso, motivo, regra, CWE, categoria OWASP e a orientação fixa de correção de `guia.py`) e o **trecho do código** de 5 linhas antes a 5 linhas depois do achado, numerado. **Não recebe o arquivo inteiro**: uma correção que dependa de código fora do trecho (outra classe, configuração, imports) pode sair incompleta.
+- **Prompt v1** (usado só por `tools/revisao_ia.py`): recebe só o relatório técnico, sem código.
 - Arquivos sem achado não são explicados, e um arquivo `parcial` não ganha explicação sobre o que deixou de ser analisado.
 
-### 4.4 O prompt ainda é o da SQL Injection
+### 4.4 Versões do prompt e código corrigido
 
-O texto de instrução (`INSTRUCAO` em `src/interpretador_ia.py`) diz "achados de um scanner estático de SQL Injection" e sugere "consulta parametrizada" como correção. Ele **não foi atualizado** para as 11 regras de propósito: as 15 explicações da revisão foram geradas com ele, e mudar o prompt agora invalidaria essa amostra. Consequências:
-- a correção sugerida pela IA pode ser inadequada para regras que não são de SQL (nas explicações de HASH, WEAKRAND, CRYPTO e COOKIE já geradas a IA se adaptou ao achado, mas isso **não foi medido**);
-- a planilha de triagem traz uma correção fixa e confiável por regra (coluna "Como corrigir", de `src/regras/guia.py`), independente da IA.
+Desde 16/11/2026 (issue #46, pedido do orientador na reunião de 14/11), há duas versões de prompt, gravadas em cada interpretação (`versao_prompt`):
 
-Atualizar o prompt é uma decisão pendente e exigiria refazer a revisão da IA.
+| Versão | Onde é usada | O que pede |
+|---|---|---|
+| v1 | `tools/revisao_ia.py` (revisão humana, #15) | Explicação e correção em texto. Escrito para SQL Injection; **mantido sem mudança**, porque as 15 explicações da revisão foram geradas com ele (um teste compara com o prompt gravado). |
+| v2 | interface e `tools/piloto_ia_v2.py` | Vale para as 11 regras: explicação, correção resumida e **código corrigido**, com as linhas que ele substitui. |
+
+Limitações do código corrigido:
+- **Não é verificado:** não é compilado nem analisado de novo pelo scanner na interface. Pode não compilar, mudar o comportamento ou corrigir só em parte. A verificação é a fase "corrigir → verificar" (#50). `tools/piloto_ia_v2.py` roda o scanner na cópia corrigida, o que é **indicativo**: o scanner não sinalizar mais não prova que a correção está certa.
+- **Validação automática só do intervalo:** um código cujo intervalo (`linha_inicio`/`linha_fim`) está fora do trecho enviado, invertido ou ausente é descartado (a explicação fica, e o motivo vai para `rejeitadas`). O conteúdo do código não é validado.
+- **Qualidade não medida com a IA real:** em 16/11/2026, todas as chamadas reais receberam `402` (créditos esgotados, #25). Os testes usam respostas simuladas.
+- A planilha de triagem continua trazendo a correção fixa e confiável por regra (coluna "Como corrigir", de `src/regras/guia.py`), independente da IA.
 
 ### 4.5 O que é verificado automaticamente e o que não é
 
@@ -145,6 +153,8 @@ Atualizar o prompt é uma decisão pendente e exigiria refazer a revisão da IA.
 | A IA citou um ID de achado que não existe ou repetiu um ID | Sim: a explicação é **rejeitada** |
 | Algum achado ficou sem explicação | Sim: status `parcial` |
 | As linhas citadas no texto existem no achado | Só na revisão (`tools/revisao_ia.py`, coluna `verif_auto_*`) |
+| O código corrigido (v2) substitui linhas dentro do trecho enviado | Sim: senão o código é **descartado** e a explicação fica |
+| O código corrigido compila e elimina a vulnerabilidade | **Não** (fase #50); `tools/piloto_ia_v2.py` só reanalisa com o scanner, sem compilar |
 | O conteúdo está tecnicamente correto, sem informação inventada e claro | **Não.** Só por revisão humana, que **ainda não foi feita** (0 de 15 explicações avaliadas; página "Benchmark - Revisão da IA", issue #15) |
 
 ### 4.6 Outras limitações da IA

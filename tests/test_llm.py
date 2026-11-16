@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from src import llm
-from src.interpretador_ia import SCHEMA_GEMINI, cliente_do_provedor, cliente_gemini, interpretar
+from src.interpretador_ia import SCHEMA_GEMINI_V2, cliente_do_provedor, cliente_gemini, interpretar
 from src.llm import DesligadoProvider, GeminiProvider, IaDesligada, como_cliente, ia_desligada, obter_provedor
 from src.scanner import analisar_pasta
 
@@ -84,7 +84,7 @@ def test_novo_provedor_entra_sem_mudar_o_interpretador(sem_config):
     r = interpretar(rel, cliente, modelo)
     assert r.status == "ok" and r.modelo == "falso-1"
     prompt, schema = falso.recebidos[0]
-    assert "F-0001" in prompt and schema == SCHEMA_GEMINI
+    assert "F-0001" in prompt and schema == SCHEMA_GEMINI_V2  # prompt v2 é o padrão (#46)
 
 
 def test_como_cliente_repassa_o_schema():

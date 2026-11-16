@@ -277,6 +277,20 @@ A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto 
 
 Na interface, quando não há achado, o botão "Pedir explicação" fica desabilitado (a IA não tem o que explicar).
 
+### 5.3 Código corrigido pela IA (prompt v2)
+
+Desde 16/11/2026 (issue #46), a explicação pedida na interface usa o **prompt v2**: para cada achado, a IA recebe o trecho do código e devolve a explicação, uma correção resumida e o **código corrigido**. No cartão do achado aparece o diff (linhas removidas com `-`, novas com `+`); na planilha `achados.csv`, a coluna "Código corrigido pela IA (não verificado)". O código **não é compilado nem verificado**: revise antes de usar (ver `limitacoes.md`, 4.4).
+
+Piloto com a IA real, numa única requisição (6 exemplos: SQLI, CMDI, XSS, HASH, CRYPTO e COOKIE):
+
+```powershell
+.venv\Scripts\python.exe tools/piloto_ia_v2.py --saida resultados/AAAA-MM-DD_piloto_ia_v2
+```
+
+Grava `relatorio.json`, `interpretacao.json` (prompt, resposta bruta, tempo) e `resumo.md`, que tem uma tabela por achado e o diff de cada correção. Para cada correção, o scanner roda de novo numa cópia em memória; "achado sumiu" é **indicativo** (sem compilar). `tools/revisao_ia.py` continua usando o prompt v1.
+
+**Verificado em 16/11/2026:** o piloto rodou de ponta a ponta com uma IA simulada. Com a chave real, a resposta foi `402` (créditos pré-pagos esgotados), então **ainda não há resultado real do v2**.
+
 **Verificado em 12/11/2026:** chamadas reais com `gemini-3.5-flash` via `tools/revisao_ia.py` (15 de 20 com sucesso; falhas por 429 e 503, tratadas sem afetar os relatórios). O histórico das tentativas reais está em `docs/decisoes.md` e um exemplo de resposta gravada em `resultados/2026-11-03_piloto_ia/interpretacao_gemini-3.5-flash.json`.
 
 ---

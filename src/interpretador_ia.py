@@ -1,7 +1,13 @@
-"""Interpretação do relatório por IA. A IA explica achados; nunca detecta nem altera o relatório.
+"""Interpretação do relatório por IA. A IA explica achados e sugere correções; nunca detecta nem altera o relatório.
 
 O cliente é injetável (função prompt -> texto JSON), o que permite testar sem rede.
 A integração real com a API fica nos provedores de `src/llm.py` (Gemini é o padrão) e usa variáveis de ambiente.
+
+Duas versões de prompt (gravada em `Interpretacao.versao_prompt`):
+- v1: o prompt original, escrito para SQL Injection; recebe o relatório JSON e devolve só texto. Mantido sem
+  nenhuma mudança porque as explicações da revisão humana (#15) foram geradas com ele.
+- v2 (padrão desde 16/11/2026, #46, pedido do orientador): vale para as 11 regras; recebe cada achado com o
+  trecho do código e a orientação de correção da regra (`guia.py`) e devolve também o **código corrigido**.
 """
 
 from __future__ import annotations
@@ -13,11 +19,15 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from .correcao import trecho_numerado
 from .llm import DesligadoProvider, GeminiProvider, IaDesligada, LlmProvider, como_cliente, obter_provedor
 from .schemas import Explicacao, Interpretacao, RelatorioExecucao, RespostaIA
 
 Cliente = Callable[[str], str]  # recebe o prompt, devolve o JSON bruto
+VERSOES_PROMPT = ("v1", "v2")
+MARGEM_TRECHO = 5  # linhas de contexto antes e depois do achado enviadas à IA (v2)
 
+# --- v1: NÃO alterar (as explicações da revisão humana, #15, dependem dele) ---
 INSTRUCAO = (
     "Você explica achados de um scanner estático de SQL Injection para um estudante. "
     "Use SOMENTE as informações do relatório JSON abaixo. Não invente achados, linhas ou código. "
@@ -26,6 +36,29 @@ INSTRUCAO = (
     '{"explicacoes":[{"id_achado":"F-0001","explicacao":"...","correcao_sugerida":"..."}]}. '
     "Use apenas ids de achado existentes no relatório. Arquivos 'parcial' ou sem achados "
     "NÃO significam código seguro."
+)
+
+# --- v2 ---
+INSTRUCAO_V2 = (
+    "Você ajuda um estudante a CORRIGIR vulnerabilidades em código Java encontradas por um scanner estático. "
+    "O objetivo é defensivo: explicar o problema e propor o código corrigido.\n"
+    "Regras:\n"
+    "1. Use SOMENTE os achados e trechos abaixo. Não invente achados, linhas, classes ou métodos que não aparecem.\n"
+    "2. Para cada achado, devolva:\n"
+    "   - explicacao: 2 a 4 frases, em português, dizendo o que o código faz de errado NESTE trecho, por que é "
+    "perigoso e como a correção resolve;\n"
+    "   - correcao_sugerida: uma frase resumindo a correção;\n"
+    "   - codigo_corrigido: o código Java que SUBSTITUI as linhas linha_inicio a linha_fim do trecho (inclusive), "
+    "sem os números de linha, com a mesma indentação; mude o mínimo necessário, mantenha nomes e estilo e siga a "
+    "orientação de correção do achado;\n"
+    "   - linha_inicio e linha_fim: o intervalo substituído, que precisa estar DENTRO do trecho mostrado.\n"
+    "3. Se a correção exigir mudar algo fora do trecho (ex.: outra classe, configuração), não devolva "
+    "codigo_corrigido: explique em correcao_sugerida o que precisa mudar.\n"
+    "4. Nunca escreva exploits, payloads de ataque ou exemplos de entrada maliciosa.\n"
+    "5. Arquivos 'parcial' ou sem achados NÃO significam código seguro; não afirme que o restante está seguro.\n"
+    "Responda só em JSON no formato "
+    '{"explicacoes":[{"id_achado":"F-0001","explicacao":"...","correcao_sugerida":"...",'
+    '"codigo_corrigido":"...","linha_inicio":8,"linha_fim":9}]}, com um item por achado e apenas os ids listados.'
 )
 
 
@@ -41,9 +74,72 @@ SCHEMA_GEMINI = {
     "required": ["explicacoes"],
 }
 
+SCHEMA_GEMINI_V2 = {
+    "type": "OBJECT",
+    "properties": {"explicacoes": {"type": "ARRAY", "items": {
+        "type": "OBJECT",
+        "properties": {"id_achado": {"type": "STRING"}, "explicacao": {"type": "STRING"},
+                       "correcao_sugerida": {"type": "STRING"}, "codigo_corrigido": {"type": "STRING"},
+                       "linha_inicio": {"type": "INTEGER"}, "linha_fim": {"type": "INTEGER"}},
+        "required": ["id_achado", "explicacao", "correcao_sugerida"]}}},
+    "required": ["explicacoes"],
+}
 
-def montar_prompt(rel: RelatorioExecucao) -> str:
-    return f"{INSTRUCAO}\n\nRELATÓRIO:\n{rel.model_dump_json(indent=2)}"
+
+def _trechos(rel: RelatorioExecucao, codigos: dict[str, str] | None) -> dict[str, tuple[int, int, str]]:
+    """id do achado -> (primeira linha, última linha, trecho numerado) enviado à IA."""
+    from .relatorio import _linhas_fonte  # import local: relatorio não depende do interpretador
+
+    saida = {}
+    for arq in rel.arquivos:
+        codigo = "\n".join(_linhas_fonte(arq.arquivo, codigos))
+        for x in arq.achados:
+            saida[x.id] = trecho_numerado(codigo, x.linhas, MARGEM_TRECHO)
+    return saida
+
+
+def _prompt_v2(rel: RelatorioExecucao, trechos: dict[str, tuple[int, int, str]]) -> str:
+    from .regras import REGRAS
+    from .regras.guia import GUIA
+
+    blocos = []
+    for arq in rel.arquivos:
+        for x in arq.achados:
+            g = GUIA.get(x.regra, {})
+            ini, fim, trecho = trechos[x.id]
+            dados = {
+                "id_achado": x.id, "arquivo": arq.arquivo, "estado_do_arquivo": arq.estado,
+                "regra": x.regra, "vulnerabilidade": REGRAS[x.regra].nome if x.regra in REGRAS else x.regra,
+                "cwe": f"CWE-{x.cwe}", "categoria_owasp": g.get("owasp", ""), "metodo": x.metodo,
+                "linhas": x.linhas, "fonte": x.fonte, "destino": x.destino, "percurso": x.percurso,
+                "motivo_do_scanner": x.motivo, "orientacao_de_correcao": g.get("como_corrigir", ""),
+                "referencia": g.get("referencia", ""),
+            }
+            cabecalho = f"TRECHO (linhas {ini} a {fim}):" if trecho else "TRECHO: (código indisponível)"
+            blocos.append(f"ACHADO {x.id}\n{json.dumps(dados, ensure_ascii=False, indent=2)}\n"
+                          f"{cabecalho}\n{trecho}")
+    return f"{INSTRUCAO_V2}\n\n" + "\n\n".join(blocos)
+
+
+def montar_prompt(rel: RelatorioExecucao, versao: str = "v1", codigos: dict[str, str] | None = None) -> str:
+    """v1 (padrão desta função, por compatibilidade): idêntico ao original. v2: achados + trechos de código."""
+    if versao == "v1":
+        return f"{INSTRUCAO}\n\nRELATÓRIO:\n{rel.model_dump_json(indent=2)}"
+    if versao == "v2":
+        return _prompt_v2(rel, _trechos(rel, codigos))
+    raise ValueError(f"versão de prompt desconhecida: {versao!r} (opções: {', '.join(VERSOES_PROMPT)})")
+
+
+def _validar_codigo(ex: Explicacao, limites: tuple[int, int, str] | None) -> str | None:
+    """Motivo para descartar o código corrigido, ou None se ele é aceitável (intervalo dentro do trecho enviado)."""
+    if ex.linha_inicio is None or ex.linha_fim is None:
+        return "sem linha_inicio/linha_fim"
+    if limites is None or not limites[2]:
+        return "código do arquivo indisponível"
+    ini, fim, _ = limites
+    if not (ini <= ex.linha_inicio <= ex.linha_fim <= fim):
+        return f"linhas {ex.linha_inicio}-{ex.linha_fim} fora do trecho enviado ({ini}-{fim})"
+    return None
 
 
 def interpretar(
@@ -52,12 +148,17 @@ def interpretar(
     modelo: str = "?",
     tentativas: int = 2,
     espera_s: float = 1.0,
+    versao_prompt: str = "v2",
+    codigos: dict[str, str] | None = None,
 ) -> Interpretacao:
-    """Nunca levanta exceção por falha da API: devolve status 'falha' e o relatório segue válido."""
-    prompt = montar_prompt(rel)
+    """Nunca levanta exceção por falha da API: devolve status 'falha' e o relatório segue válido.
+
+    `codigos` (arquivo -> texto) é usado no v2 quando o arquivo não está mais no disco (ex.: interface)."""
+    trechos = _trechos(rel, codigos) if versao_prompt == "v2" else {}
+    prompt = _prompt_v2(rel, trechos) if versao_prompt == "v2" else montar_prompt(rel, versao_prompt)
     ids = {a.id for arq in rel.arquivos for a in arq.achados}
     if not ids:
-        return Interpretacao(status="ok", modelo=modelo, prompt=prompt)
+        return Interpretacao(status="ok", modelo=modelo, prompt=prompt, versao_prompt=versao_prompt)
 
     inicio = time.monotonic()
     bruta, erro, feitas = "", None, 0
@@ -77,7 +178,8 @@ def interpretar(
             time.sleep(espera_s)
     tempo = round(time.monotonic() - inicio, 3)
 
-    base = dict(modelo=modelo, tempo_s=tempo, tentativas=feitas, prompt=prompt, saida_bruta=bruta)
+    base = dict(modelo=modelo, tempo_s=tempo, tentativas=feitas, prompt=prompt, saida_bruta=bruta,
+                versao_prompt=versao_prompt)
     if erro is not None:
         return Interpretacao(status="falha", erro=erro, **base)
 
@@ -87,11 +189,19 @@ def interpretar(
     for ex in resposta.explicacoes:
         if ex.id_achado not in ids:
             rejeitadas.append(f"id inexistente: {ex.id_achado}")
-        elif ex.id_achado in vistos:
+            continue
+        if ex.id_achado in vistos:
             rejeitadas.append(f"id duplicado: {ex.id_achado}")
-        else:
-            vistos.add(ex.id_achado)
-            aceitas.append(ex)
+            continue
+        vistos.add(ex.id_achado)
+        if ex.codigo_corrigido is not None and not ex.codigo_corrigido.strip():
+            ex = ex.model_copy(update={"codigo_corrigido": None})
+        if ex.codigo_corrigido is not None:
+            motivo = _validar_codigo(ex, trechos.get(ex.id_achado)) if versao_prompt == "v2" else "prompt v1"
+            if motivo:  # a explicação fica; só o código é descartado
+                rejeitadas.append(f"código corrigido de {ex.id_achado} descartado: {motivo}")
+                ex = ex.model_copy(update={"codigo_corrigido": None, "linha_inicio": None, "linha_fim": None})
+        aceitas.append(ex)
     faltando = ids - vistos
     status = "ok" if not rejeitadas and not faltando else "parcial"
     if faltando:
@@ -104,21 +214,22 @@ def registrar(interp: Interpretacao, caminho: Path) -> None:
     caminho.write_text(interp.model_dump_json(indent=2), encoding="utf-8")
 
 
-def cliente_do_provedor(provedor: LlmProvider | None = None) -> tuple[Cliente, str]:
+def cliente_do_provedor(provedor: LlmProvider | None = None, schema: dict | None = None) -> tuple[Cliente, str]:
     """Cliente do provedor configurado em LLM_PROVIDER (padrão: Gemini). Ver src/llm.py.
 
-    Levanta IaDesligada se LLM_PROVIDER=nenhum, ValueError para provedor desconhecido e RuntimeError se faltar
-    configuração. Quem chama (interface, tools) trata a exceção; o relatório técnico continua válido."""
+    `schema` padrão: o do prompt v2. Levanta IaDesligada se LLM_PROVIDER=nenhum, ValueError para provedor
+    desconhecido e RuntimeError se faltar configuração. Quem chama (interface, tools) trata a exceção; o
+    relatório técnico continua válido."""
     provedor = provedor or obter_provedor()
     if isinstance(provedor, DesligadoProvider):
         raise IaDesligada("IA desligada (LLM_PROVIDER=nenhum); nada foi enviado")
-    return como_cliente(provedor, SCHEMA_GEMINI), provedor.modelo
+    return como_cliente(provedor, schema or SCHEMA_GEMINI_V2), provedor.modelo
 
 
 def cliente_gemini(timeout_s: float = 30.0) -> tuple[Cliente, str]:
-    """Cliente Gemini (requer GEMINI_API_KEY e GEMINI_MODEL). Mantido por compatibilidade com
-    tools/revisao_ia.py: a revisão da IA (#15) é sempre feita com o Gemini, qualquer que seja LLM_PROVIDER."""
-    return cliente_do_provedor(GeminiProvider(timeout_s=timeout_s))
+    """Cliente Gemini com o schema do prompt v1 (requer GEMINI_API_KEY e GEMINI_MODEL). Mantido para
+    tools/revisao_ia.py: a revisão da IA (#15) usa sempre o Gemini e o prompt v1, qualquer que seja LLM_PROVIDER."""
+    return cliente_do_provedor(GeminiProvider(timeout_s=timeout_s), SCHEMA_GEMINI)
 
 
 __all__ = ["interpretar", "registrar", "cliente_gemini", "cliente_do_provedor", "montar_prompt", "json"]

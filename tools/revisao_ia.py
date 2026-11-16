@@ -68,7 +68,8 @@ for i, (regra, rel, arq) in enumerate(casos, 1):
         if antiga.status != "falha":
             interp = antiga
     if interp is None:
-        interp = interpretar(exec_, cliente, modelo, tentativas=3, espera_s=5)
+        # prompt v1 fixo: as 15 explicações já geradas e a revisão humana (#15) usam essa versão
+        interp = interpretar(exec_, cliente, modelo, tentativas=3, espera_s=5, versao_prompt="v1")
         registrar(interp, arq_interp)
     print(f"{i:02d} {regra} {caso}: {interp.status} ({interp.tempo_s}s)")
     por_id = {e.id_achado: e for e in interp.explicacoes}
