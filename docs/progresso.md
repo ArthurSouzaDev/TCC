@@ -195,7 +195,7 @@
 
 - **Marco e objetivo da sessão:** fase 0 (#44, teste de contrato do JSON) e fase 1 (#45, provedor de LLM).
 - **Arquivos alterados e commit:** `tests/test_contrato_json.py`, `tests/referencia/exemplos_dev.json`, `src/llm.py` (novo), `src/interpretador_ia.py`, `app.py`, `.env.example`, `tests/{test_llm,test_app}.py`, `README.md`, `docs/{como_executar,limitacoes,decisoes,progresso}.md`.
-- **Verificações executadas e evidências:** `pytest` 215 passed + 3 falhas de ambiente (pandas bloqueado); com o Python do sistema, os 8 testes de interface passam. Remoção de um campo de `Achado` faz o teste de contrato falhar (conferido). Chamada real ao Gemini: 402 (créditos pré-pagos esgotados).
+- **Verificações executadas e evidências:** `pytest` com o `.venv`: 214 passed e 4 falhas de ambiente (os 4 testes de interface, pandas bloqueado); com o Python do sistema, os 8 testes de interface passam. Remoção de um campo de `Achado` faz o teste de contrato falhar (conferido). Chamada real ao Gemini: 402 (créditos pré-pagos esgotados).
 - **Informações relatadas ainda não verificadas:** resposta real com sucesso pela nova camada.
 - **Pendências ou bloqueios:** créditos do Gemini (#25); modelo do `.env` diferente do documentado; JDK (#50).
 - **Próxima tarefa:** fase 2 (#46), prompt v2 com correção de código.
