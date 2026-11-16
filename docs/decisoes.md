@@ -246,3 +246,11 @@ Não encontrado: arquivos faltando no clone, dependências fora do `requirements
 - **Feito:** `VertexProvider` em `src/llm.py` (`LLM_PROVIDER=vertex`): o mesmo SDK `google-genai` com `vertexai=True`, projeto em `GOOGLE_CLOUD_PROJECT` e região em `GOOGLE_CLOUD_LOCATION` (padrão `global`). A autenticação é por **Application Default Credentials** (`gcloud auth application-default login`), gravadas pelo Google fora do repositório. Nenhuma chave ou token no código nem no `.env`.
 - **Alternativa descartada:** gravar o código ou um token no `.env`/código. Violaria a regra "não expor credenciais", e o código expira em minutos.
 - **Verificação:** 2 testes novos em `tests/test_llm.py` (sem rede). **Chamada real não feita:** o `gcloud` não está instalado nesta máquina e não há credenciais ADC.
+
+## 2026-11-16 · Bloqueio do pandas pelo Windows: causa e correção
+- **Sintoma:** `DLL load failed while importing _ujson: Uma política de Controle de Aplicativo bloqueou este arquivo`. A interface não abria pelo `.venv`, e os testes de interface falhavam (também na `main`).
+- **Causa (verificada no log CodeIntegrity/Operational, eventos 3033/3077):** o **Smart App Control** do Windows (`VerifiedAndReputablePolicyState = 1`, política `{0283ac0f-fff1-49ae-ada1-8a933130cad6}`) bloqueou `pandas\_libs\_ujson.cp314-win_amd64.pyd` do **pandas 3.1.1**, que "não atende ao nível de assinatura". O Smart App Control libera binários assinados ou com reputação conhecida na nuvem da Microsoft; um arquivo de versão recente pode ainda não ter essa reputação.
+- **Teste:** o pandas 3.1.0, instalado numa pasta temporária e carregado pelo mesmo Python do `.venv`, carregou. O bloqueio é por arquivo, não por pasta.
+- **Correção:** `pandas==3.1.0` no `.venv` e fixado no `requirements.txt` (antes era só dependência indireta do Streamlit, sem versão fixa). Resultado: `pytest` com o `.venv`: **243 passed**, sem falhas.
+- **Alternativa descartada:** desligar o Smart App Control. Reduz a proteção da máquina inteira e, em algumas versões do Windows, não pode ser religado sem reinstalar o sistema. Além disso, a máquina está num domínio, e a configuração pode ser gerenciada pela TI.
+- **Risco:** uma atualização futura de outra dependência com extensão nativa pode ser bloqueada do mesmo jeito; o diagnóstico está em `docs/como_executar.md`, seção 4.

@@ -230,7 +230,7 @@ Resultado em 04/11/2026: `117 passed` (~4 s). Os testes não usam a internet nem
 $env:ATUALIZAR_REFERENCIA = "1"; .venv\Scripts\python.exe -m pytest tests/test_contrato_json.py; Remove-Item Env:ATUALIZAR_REFERENCIA
 ```
 
-Em 16/11/2026, numa máquina com o Controle de Aplicativos do Windows ativo, 3 testes de interface falharam porque a política bloqueia uma DLL do pandas (`_ujson`) usada pelo Streamlit. É uma restrição do ambiente, não do código (o mesmo acontece na `main`).
+**Pandas fixado em 3.1.0 (16/11/2026):** com o pandas 3.1.1 (dependência do Streamlit), o **Smart App Control** do Windows bloqueava `pandas\_libs\_ujson.cp314-win_amd64.pyd` (evento 3077 do log *CodeIntegrity*, "não atende ao nível de assinatura"); a interface e os testes de interface quebravam com `DLL load failed while importing _ujson`. O arquivo da 3.1.0 carrega normalmente (o bloqueio é pela reputação do arquivo, não pela pasta), por isso `requirements.txt` fixa `pandas==3.1.0`. Se aparecer o mesmo erro em outra biblioteca, veja o log em Visualizador de Eventos → Microsoft → Windows → CodeIntegrity → Operational.
 
 ---
 
