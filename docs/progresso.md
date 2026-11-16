@@ -223,3 +223,9 @@
 - **Arquivos:** `src/{schemas,relatorio,interpretador_ia,entrada,cache_ia}.py`, `app.py`, `tests/{test_salvar_ia,test_app,test_correcao_ia}.py`, `docs/{como_executar,limitacoes,decisoes,progresso}.md`.
 - **Verificações:** `pytest` 257 passed pelo `.venv`.
 - **Não verificado:** o envio do arquivo em "Abrir relatório salvo" num navegador real (o `AppTest` não simula upload; a lógica é testada em `test_salvar_ia.py`).
+
+## 2026-11-16 (documento de pendências)
+
+- **Objetivo:** reunir num documento tudo o que falta (pedido do autor).
+- **Arquivos:** `docs/pendencias.md` (novo), `README.md`.
+- **Conteúdo:** prioridades da entrega, motor de fluxo (#20, #21, #52), JDK (#50), IA (#25, #15), fases #47 a #52, Benchmark (#12, #22), ambiente, texto e apresentação (#16).

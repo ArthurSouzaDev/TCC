@@ -204,6 +204,7 @@ TCC/
 └── docs/
     ├── como_executar.md             # guia passo a passo (instalação, CLI, interface, IA, Benchmark)
     ├── limitacoes.md                # limitações: scanner, regras, IA (cota e prompt), avaliação e interface
+    ├── pendencias.md                # o que falta fazer, decidir ou verificar (motor, JDK, IA, fases, texto)
     ├── relatorio_avaliacao.md       # tabela de piloto e avaliação final de todas as regras
     ├── contrato_<ID>.md             # contrato de cada uma das 11 regras, escrito antes do código
     ├── roadmap_vulnerabilidades.md  # planejamento das Fases A, B e C
