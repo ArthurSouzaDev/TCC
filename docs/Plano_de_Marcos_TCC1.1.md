@@ -32,6 +32,24 @@ O trabalho dos marcos M8 a M10 (Fases A e B) e o XSS foram **executados antes da
 
 Modelo de IA final decidido: **`gemini-3.5-flash`**.
 
+## Atualização de 16/11/2026 (reunião de 14/11)
+
+O orientador **aprovou o escopo** e confirmou que o projeto pode ser entregue, com melhorias na apresentação: prompt da IA que sugere correção de código, melhor análise e apresentação dos dados do Benchmark e revisão humana dos artefatos também na análise geral. Plano de melhorias em fases (issues #44 a #52, branch `feature/update1.1`), detalhado em `decisoes.md` (14/11/2026):
+
+| Fase | Issue | Entrega | Origem |
+|---|---|---|---|
+| 0 | #44 | Teste de contrato do JSON atual | Compatibilidade |
+| 1 | #45 | Provedor de LLM (`LlmProvider`), Gemini padrão, IA desligável | Prompt de melhorias; cota (#25) |
+| 2 | #46 | Prompt v2 com correção de código para as 11 regras | **Reunião** |
+| 3 | #47 | JSON Schema, severidade, confiança, OWASP, SARIF 2.1.0 | Prompt de melhorias |
+| 4 | #48 | Revisão humana na análise geral | **Reunião** |
+| 5 | #49 | Análise e apresentação do Benchmark | **Reunião** |
+| 6 | #50 | Corrigir → verificar (`javac`) | Prompt de melhorias; depende do JDK |
+| 7 | #51 | Triagem de falsos positivos por LLM | Prompt de melhorias |
+| 8 | #52 | Fluxo entre classes | Proposta: TCC 2 |
+
+As decisões pendentes "orientador aprovar o recorte" e "aprovar as Fases A e B" ficam resolvidas.
+
 ## Mudanças em relação ao plano original
 
 1. **Novas vulnerabilidades entram no TCC 1.1**, em fases (A, B e C do roadmap), **condicionadas à aprovação do orientador**. XSS (Fase C): **antecipado em 03/11/2026 por decisão do autor** (ver `decisoes/xss.md`); a regra XSS001 já foi implementada (cobertura 0% no Benchmark). O tratamento de contexto de saída fica para o TCC 2.
@@ -87,8 +105,8 @@ A detecção própria nunca é trocada por detecção via IA. Se a aprovação d
 
 ## Decisões pendentes
 
-- [ ] Orientador aprovar o recorte original (fluxo linear em um método) **e a antecipação do XSS**, já implementado
-- [ ] Orientador aprovar a inclusão das Fases A e B no TCC 1.1
+- [x] Orientador aprovar o recorte original (fluxo linear em um método) **e a antecipação do XSS**, já implementado (reunião de 14/11/2026)
+- [x] Orientador aprovar a inclusão das Fases A e B no TCC 1.1 (reunião de 14/11/2026)
 - [x] Escolher o modelo de IA final: **`gemini-3.5-flash`** (12/11/2026)
 - [ ] Definir o tamanho da amostra final por regra após cada piloto
 

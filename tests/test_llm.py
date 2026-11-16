@@ -1,0 +1,102 @@
+"""Camada de provedores de LLM (issue #45). Nenhum teste usa rede ou chave real."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from src import llm
+from src.interpretador_ia import SCHEMA_GEMINI, cliente_do_provedor, cliente_gemini, interpretar
+from src.llm import DesligadoProvider, GeminiProvider, IaDesligada, como_cliente, ia_desligada, obter_provedor
+from src.scanner import analisar_pasta
+
+EX = Path(__file__).resolve().parent.parent / "exemplos_dev"
+
+
+class ProvedorFalso:
+    """Provedor de teste: registra o que recebeu e devolve uma explicação para F-0001."""
+
+    nome = "falso"
+    modelo = "falso-1"
+
+    def __init__(self):
+        self.recebidos = []
+
+    def gerar_json(self, prompt, schema=None):
+        self.recebidos.append((prompt, schema))
+        return json.dumps({"explicacoes": [{"id_achado": "F-0001", "explicacao": "x"}]})
+
+
+@pytest.fixture
+def sem_config(monkeypatch):
+    for v in ("LLM_PROVIDER", "GEMINI_API_KEY", "GEMINI_MODEL"):
+        monkeypatch.delenv(v, raising=False)
+    return monkeypatch
+
+
+def test_padrao_e_gemini(sem_config):
+    sem_config.setenv("GEMINI_API_KEY", "chave-falsa")
+    sem_config.setenv("GEMINI_MODEL", "modelo-falso")
+    p = obter_provedor()
+    assert isinstance(p, GeminiProvider) and p.modelo == "modelo-falso"
+    assert not ia_desligada()
+
+
+def test_gemini_sem_chave_da_mensagem_clara(sem_config):
+    with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
+        obter_provedor()
+
+
+def test_gemini_nao_conecta_ao_ser_criado(sem_config):
+    """Criar o provedor não chama a rede nem importa o SDK; só a primeira geração faz isso."""
+    p = GeminiProvider(modelo="m", chave="c")
+    assert p._api is None
+
+
+def test_ia_desligada_nao_envia_nada(sem_config):
+    sem_config.setenv("LLM_PROVIDER", "nenhum")
+    assert ia_desligada()
+    p = obter_provedor()
+    assert isinstance(p, DesligadoProvider)
+    with pytest.raises(IaDesligada):
+        p.gerar_json("código confidencial")
+    with pytest.raises(IaDesligada):
+        cliente_do_provedor()
+
+
+def test_nome_ignora_maiusculas_e_espacos(sem_config):
+    sem_config.setenv("LLM_PROVIDER", "  Nenhum ")
+    assert ia_desligada() and isinstance(obter_provedor(), DesligadoProvider)
+
+
+def test_provedor_desconhecido(sem_config):
+    sem_config.setenv("LLM_PROVIDER", "openai")
+    with pytest.raises(ValueError, match="desconhecido.*gemini, nenhum"):
+        obter_provedor()
+
+
+def test_novo_provedor_entra_sem_mudar_o_interpretador(sem_config):
+    falso = ProvedorFalso()
+    sem_config.setitem(llm.PROVEDORES, "falso", lambda: falso)
+    sem_config.setenv("LLM_PROVIDER", "falso")
+    cliente, modelo = cliente_do_provedor()
+    rel = analisar_pasta(EX, ["SQLI001"])
+    r = interpretar(rel, cliente, modelo)
+    assert r.status == "ok" and r.modelo == "falso-1"
+    prompt, schema = falso.recebidos[0]
+    assert "F-0001" in prompt and schema == SCHEMA_GEMINI
+
+
+def test_como_cliente_repassa_o_schema():
+    falso = ProvedorFalso()
+    como_cliente(falso, {"type": "OBJECT"})("p")
+    assert falso.recebidos == [("p", {"type": "OBJECT"})]
+
+
+def test_cliente_gemini_continua_existindo(sem_config):
+    """Compatibilidade com tools/revisao_ia.py: sempre Gemini, mesmo com LLM_PROVIDER diferente."""
+    sem_config.setenv("LLM_PROVIDER", "nenhum")
+    sem_config.setenv("GEMINI_API_KEY", "c")
+    sem_config.setenv("GEMINI_MODEL", "m")
+    cliente, modelo = cliente_gemini()
+    assert callable(cliente) and modelo == "m"

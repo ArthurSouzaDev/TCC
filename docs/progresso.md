@@ -181,3 +181,21 @@
 
 - **Objetivo:** atualizar o diagrama "caminho de um arquivo Java pelo projeto" e colocá-lo no README (pedido do usuário).
 - **Feito:** diagrama refeito com o fluxo real: três entradas (linha de comando, interface com `src/entrada.py`, `tools/piloto_benchmark.py`) → `src/scanner.py` coordenando parser → fluxo → 11 regras → `schemas.py` → `relatorio.py` (JSON e dois CSVs, com `guia.py`) → IA, avaliador e interface → `tools/` e `pages/` (via `visualizacao.py`). Nova seção no README, com link no sumário; `docs/estrutura.md` atualizado com o mesmo diagrama; linha "Regras" da tabela de componentes corrigida (não é só SQL Injection).
+
+## 2026-11-16 (reunião com o orientador e plano pós-reunião)
+
+- **Marco e objetivo da sessão:** registrar a reunião de 14/11 e iniciar o plano de melhorias (`feature/update1.1`).
+- **Decisões confirmadas:** orientador aprovou o escopo e a revisão humana geral; pediu correção de código pela IA e melhor apresentação do Benchmark. Autor aceitou a severidade; JDK a decidir.
+- **Arquivos alterados e commit:** `docs/{decisoes,progresso,Plano_de_Marcos_TCC1.1}.md`. Issues #44 a #52 criadas; #11 fechada; #25 atualizada.
+- **Verificações executadas e evidências:** linha de base `pytest` 143 passed, 3 failed (bloqueio do pandas pelo Controle de Aplicativos do Windows; o mesmo ocorre na `main`).
+- **Pendências ou bloqueios:** JDK (fase 6, #50); cota do Gemini (#25, créditos do Google Cloud); Benchmark não clonado nesta máquina (fase 5).
+- **Próxima tarefa:** fase 0 (#44) e fase 1 (#45).
+
+## 2026-11-16 (fases 0 e 1)
+
+- **Marco e objetivo da sessão:** fase 0 (#44, teste de contrato do JSON) e fase 1 (#45, provedor de LLM).
+- **Arquivos alterados e commit:** `tests/test_contrato_json.py`, `tests/referencia/exemplos_dev.json`, `src/llm.py` (novo), `src/interpretador_ia.py`, `app.py`, `.env.example`, `tests/{test_llm,test_app}.py`, `README.md`, `docs/{como_executar,limitacoes,decisoes,progresso}.md`.
+- **Verificações executadas e evidências:** `pytest` com o `.venv`: 214 passed e 4 falhas de ambiente (os 4 testes de interface, pandas bloqueado); com o Python do sistema, os 8 testes de interface passam. Remoção de um campo de `Achado` faz o teste de contrato falhar (conferido). Chamada real ao Gemini: 402 (créditos pré-pagos esgotados).
+- **Informações relatadas ainda não verificadas:** resposta real com sucesso pela nova camada.
+- **Pendências ou bloqueios:** créditos do Gemini (#25); modelo do `.env` diferente do documentado; JDK (#50).
+- **Próxima tarefa:** fase 2 (#46), prompt v2 com correção de código.
