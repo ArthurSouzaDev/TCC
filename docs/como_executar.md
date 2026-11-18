@@ -327,8 +327,10 @@ O navegador abre em `http://localhost:8501`. Para encerrar, `Ctrl+C` no terminal
 | **Aba Tabela** | Prévia da tabela de achados (código, como corrigir, situação) e dos arquivos analisados. |
 | **Aba Limitações** | Trechos que o scanner não conseguiu analisar (linha, regra, motivo). |
 | **Aba JSON** | O relatório técnico completo, navegável (setas abrem e fecham cada parte). |
-| **Relatório completo (CSV) / Relatório técnico (JSON) / Só achados, para triagem (CSV)** | O CSV completo tem tudo o que está no JSON, em seções; o de triagem é uma tabela simples de achados (ver 3.5). Ambos incluem a explicação da IA, se ela foi pedida. |
-| **Explicação JSON** | Aparece depois de uma explicação; baixa a explicação, separada do relatório. |
+| **Relatório completo (CSV) / Relatório completo (JSON) / Só achados, para triagem (CSV)** | O CSV completo tem tudo o que está no JSON, em seções; o de triagem é uma tabela simples de achados (ver 3.5). Os três incluem a explicação e o código corrigido da IA, se ela foi pedida. No JSON, ficam no campo `interpretacao_ia` (desde 16/11/2026, #55; antes havia um botão "Explicação JSON" separado). |
+| **Abrir relatório salvo** (origem, no passo 1) | Reabre um `relatorio.json` baixado da interface: mostra os achados e a explicação da IA **sem nova requisição**, e permite baixar os CSVs de novo. O JSON não guarda o código-fonte, então o trecho e o diff não aparecem; o código corrigido aparece sozinho. |
+
+**Recarregar a página (F5) apaga o resultado da tela.** Para não gastar outra requisição: (a) baixe o **Relatório completo (JSON)** e reabra-o em "Abrir relatório salvo"; ou (b) analise o mesmo código de novo e peça a explicação: a resposta é reaproveitada do **cache local** (`resultados/tmp/cache_ia/`, fora do Git) quando o código, as regras e o modelo são os mesmos. Para limpar o cache, apague a pasta; para mudar o lugar, use `LLM_CACHE_DIR` no `.env`.
 
 ### 6.2 Roteiro rápido para testar
 

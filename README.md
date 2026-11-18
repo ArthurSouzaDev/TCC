@@ -167,6 +167,7 @@ TCC/
 │   ├── entrada.py                   # entrada da interface: vários .java ou .zip, com nomes originais
 │   ├── interpretador_ia.py          # pede à IA explicação e código corrigido (prompt v2; v1 na revisão) e valida a resposta
 │   ├── correcao.py                  # aplica a correção da IA numa cópia do texto e gera o diff
+│   ├── cache_ia.py                  # cache local das respostas da IA (F5 não gasta outra requisição)
 │   ├── llm.py                       # provedores de IA (Gemini padrão; `nenhum` desliga a IA)
 │   ├── avaliador.py                 # TP/FP/TN/FN, métricas e cobertura contra o gabarito
 │   ├── visualizacao.py              # leitura de resultados e avaliação humana para as páginas
@@ -203,6 +204,7 @@ TCC/
 └── docs/
     ├── como_executar.md             # guia passo a passo (instalação, CLI, interface, IA, Benchmark)
     ├── limitacoes.md                # limitações: scanner, regras, IA (cota e prompt), avaliação e interface
+    ├── pendencias.md                # o que falta fazer, decidir ou verificar (motor, JDK, IA, fases, texto)
     ├── relatorio_avaliacao.md       # tabela de piloto e avaliação final de todas as regras
     ├── contrato_<ID>.md             # contrato de cada uma das 11 regras, escrito antes do código
     ├── roadmap_vulnerabilidades.md  # planejamento das Fases A, B e C

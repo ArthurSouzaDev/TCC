@@ -6,13 +6,14 @@ from pathlib import Path
 
 import streamlit as st
 
+from src.cache_ia import com_cache
 from src.config import carregar_env
 from src.correcao import aplicar, diff
-from src.entrada import EntradaInvalida, adicionar, analisar_textos, ler_zip
+from src.entrada import EntradaInvalida, abrir_relatorio_salvo, adicionar, analisar_textos, ler_zip
 from src.interpretador_ia import cliente_do_provedor, interpretar
 from src.llm import ia_desligada
 from src.regras import REGRAS
-from src.relatorio import exportar_csv, exportar_csv_achados, linhas_achados, linhas_arquivos
+from src.relatorio import com_ia, exportar_csv, exportar_csv_achados, linhas_achados, linhas_arquivos
 from src.visualizacao import DESCRICAO, TIPO, trecho_texto
 
 carregar_env()
@@ -29,7 +30,7 @@ ESTADOS = {"concluido": "concluído", "parcial": "parcial", "erro_parsing": "err
 # --- 1. código ---
 st.subheader("1. Código")
 exemplos = sorted(Path("exemplos_dev").rglob("*.java"))
-origem = st.radio("Origem", ["Exemplos", "Colar código", "Enviar arquivos"], horizontal=True,
+origem = st.radio("Origem", ["Exemplos", "Colar código", "Enviar arquivos", "Abrir relatório salvo"], horizontal=True,
                   label_visibility="collapsed")
 arquivos: dict[str, str] = {}  # nome relativo -> código
 
@@ -45,7 +46,7 @@ elif origem == "Colar código":
     codigo = st.text_area("Código Java", height=250)
     if codigo:
         arquivos["entrada.java"] = codigo
-else:
+elif origem == "Enviar arquivos":
     enviados = st.file_uploader("Arquivos .java (um ou vários) ou um .zip com o projeto", type=["java", "zip"],
                                 accept_multiple_files=True,
                                 help="Do .zip só os arquivos .java são lidos, mantendo as pastas. "
@@ -59,6 +60,24 @@ else:
                 st.error(f"{up.name}: {e}")
         else:
             adicionar(arquivos, up.name, up.getvalue().decode("utf-8", "replace"))
+else:  # reabrir um relatório baixado desta interface, com a explicação da IA, sem nova requisição (#55)
+    salvo = st.file_uploader("Relatório JSON baixado nesta interface (botão \"Relatório completo (JSON)\")",
+                             type=["json"])
+    if salvo is not None:
+        try:
+            carregado, ia = abrir_relatorio_salvo(salvo.getvalue())
+        except EntradaInvalida as e:
+            st.error(f"{salvo.name}: {e}")
+        else:
+            marca = (salvo.name, salvo.size)
+            if st.session_state.get("rel_salvo") != marca:  # carrega uma vez; não desfaz o que vier depois
+                st.session_state["rel"], st.session_state["interp"] = carregado, ia
+                st.session_state["rel_codigos"] = {}
+                st.session_state["rel_salvo"] = marca
+            st.caption(f"Relatório de {carregado.iniciado_em} · {carregado.cobertura.total} arquivo(s) · " +
+                       (f"explicação da IA incluída ({ia.modelo}, {len(ia.explicacoes)} achado(s))" if ia
+                        else "sem explicação da IA") +
+                       ". O código-fonte não fica no JSON: o trecho e o diff não aparecem, só o código corrigido.")
 if arquivos:
     linhas_total = sum(len(c.splitlines()) for c in arquivos.values())
     st.caption(f"**{len(arquivos)} arquivo(s)** · {linhas_total} linhas no total")
@@ -151,14 +170,19 @@ if rel:
         if ia1.button("Pedir explicação à IA"):
             try:
                 cliente, modelo = cliente_do_provedor()
-                with st.spinner("Consultando a IA..."):
+                cliente = com_cache(cliente, modelo)  # mesmo código e modelo: reaproveita a resposta (#55)
+                with st.spinner("Consultando a IA (pode levar 1 a 2 minutos)..."):
                     st.session_state["interp"] = interp = interpretar(rel, cliente, modelo, codigos=codigos)
+                st.session_state["interp_cache"] = cliente.do_cache
             except Exception as e:  # modo sem API: o relatório continua disponível
                 ia2.warning(f"IA indisponível ({e}). O relatório técnico continua válido.")
         if interp and interp.status == "falha":
             ia2.warning(f"IA indisponível: {interp.erro}. O relatório técnico continua válido.")
         elif interp:
-            ia2.caption(f"Explicações de `{interp.modelo}` em cada achado, em azul. A IA não cria nem altera achados.")
+            ia2.caption(f"Explicações de `{interp.modelo}` em cada achado, em azul. A IA não cria nem altera achados." +
+                        (" Resposta reaproveitada do cache local: nenhuma requisição gasta."
+                         if st.session_state.get("interp_cache") else "") +
+                        " Para guardar, baixe o **Relatório completo (JSON)** abaixo: ele leva a explicação.")
     explic = {e.id_achado: e for e in interp.explicacoes} if interp else {}
 
     filtro = None
@@ -195,7 +219,11 @@ if rel:
                     e = explic[x.id]
                     st.info(f"**Explicação da IA:** {e.explicacao}" +
                             (f"\n\n**Correção sugerida:** {e.correcao_sugerida}" if e.correcao_sugerida else ""))
-                    if e.codigo_corrigido and arq_x in codigos:
+                    if e.codigo_corrigido and arq_x not in codigos:  # relatório reaberto: sem o código-fonte
+                        st.markdown(f"**Código corrigido sugerido pela IA** (substitui as linhas {e.linha_inicio} a "
+                                    f"{e.linha_fim}; **não verificado**):")
+                        st.code(e.codigo_corrigido, language="java")
+                    elif e.codigo_corrigido:
                         st.markdown(f"**Código corrigido sugerido pela IA** (linhas {e.linha_inicio} a "
                                     f"{e.linha_fim}). Sugestão **não verificada**: não foi compilada nem "
                                     "analisada de novo pelo scanner. Revise antes de usar.")
@@ -241,12 +269,13 @@ if rel:
         exportar_csv(rel, Path(tmp) / "r.csv", codigos, interp)
         csv_achados, csv_completo = (Path(tmp) / "a.csv").read_bytes(), (Path(tmp) / "r.csv").read_bytes()
     st.caption("Os CSVs abrem direto no Excel em português (separador `;`, acentos preservados).")
-    e1, e2, e3, e4 = st.columns(4)
+    e1, e2, e3 = st.columns(3)
     e1.download_button("Relatório completo (CSV)", csv_completo, "relatorio.csv", "text/csv", type="primary",
                        help="Tudo o que está no JSON, em seções: resumo da execução, arquivos, achados (com código, "
                             "o que significa e como corrigir), limitações e, se pedida, a explicação da IA.")
-    e2.download_button("Relatório técnico (JSON)", rel.model_dump_json(indent=2), "relatorio.json", "application/json")
+    e2.download_button("Relatório completo (JSON)", com_ia(rel, interp).model_dump_json(indent=2), "relatorio.json",
+                       "application/json",
+                       help="Relatório técnico e, se pedida, a explicação e o código corrigido da IA (campo "
+                            "interpretacao_ia). Pode ser reaberto em \"Abrir relatório salvo\", sem nova requisição.")
     e3.download_button("Só achados, para triagem (CSV)", csv_achados, "achados.csv", "text/csv",
                        help="Uma tabela simples, um achado por linha, boa para filtrar e marcar Situação/Responsável.")
-    if interp:
-        e4.download_button("Explicação JSON", interp.model_dump_json(indent=2), "explicacao.json", "application/json")

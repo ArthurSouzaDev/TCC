@@ -185,7 +185,8 @@ Limitações do código corrigido:
 ## 6. Interface
 
 - **Uso local e individual:** o Streamlit roda na máquina de quem o abre, sem login nem controle de acesso. Não é feito para ser publicado na internet.
-- **Resultado só na memória:** ao fechar ou recarregar a aba, o resultado da análise se perde. Exporte o JSON ou os CSVs antes.
+- **Resultado na memória da sessão:** ao fechar ou recarregar a aba, o resultado sai da tela. Desde 16/11/2026 (#55), o JSON baixado leva a explicação da IA e pode ser reaberto ("Abrir relatório salvo"), e a resposta da IA fica num cache local, reaproveitado quando o mesmo código é analisado de novo. O JSON reaberto não tem o código-fonte (sem trecho nem diff).
+- **Cache da IA no disco:** `resultados/tmp/cache_ia/` guarda as respostas da IA, que podem conter trechos do código analisado. Fica fora do Git, mas no disco da máquina; apague a pasta se o código for confidencial.
 - **Entrada:** só arquivos `.java` ou um `.zip` (do zip, só os `.java`; limite de 500 arquivos e 20 MB descompactados). O Streamlit limita cada envio a 200 MB por padrão. Arquivos são lidos como UTF-8, e caracteres inválidos são substituídos.
 - **Revisão da IA:** as avaliações são gravadas em `resultados/2026-11-04_revisao_ia/avaliacao_humana.csv`, sem controle de edição simultânea: dois revisores ao mesmo tempo podem sobrescrever um ao outro. Não edite a `planilha_revisao.csv` no Excel; ao salvar, ele mudou o formato do arquivo (cada linha virou uma célula).
 - **Páginas do Benchmark:** a página de revisão só mostra o código se o Benchmark estiver em `dados/benchmark/BenchmarkJava` (ver `como_executar.md`, seção 7.1). A página de resultados só lê resultados já gravados; não executa nada.

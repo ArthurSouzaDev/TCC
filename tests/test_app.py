@@ -30,11 +30,41 @@ def test_ia_desligada_esconde_o_botao(monkeypatch):
     assert any("IA desligada" in c.value for c in at.caption)
 
 
-def test_codigo_corrigido_pela_ia_aparece_como_diff(monkeypatch):
+def test_f5_nao_gasta_outra_requisicao(monkeypatch, tmp_path):
+    """#55: depois de recarregar a página (nova sessão), o mesmo código reaproveita a resposta do cache."""
+    import json
+
+    from src import llm
+
+    chamadas = []
+
+    class Falso:
+        nome, modelo = "falso", "falso-1"
+
+        def gerar_json(self, prompt, schema=None):
+            chamadas.append(1)
+            return json.dumps({"explicacoes": [{"id_achado": "F-0001", "explicacao": "Explicação guardada."}]})
+
+    monkeypatch.setitem(llm.PROVEDORES, "falso", Falso)
+    monkeypatch.setenv("LLM_PROVIDER", "falso")
+    monkeypatch.setenv("LLM_CACHE_DIR", str(tmp_path))
+    for sessao in range(2):  # a segunda sessão simula o F5
+        at = AppTest.from_file("../app.py", default_timeout=30).run()
+        _botao(at, "Executar scanner").click().run()
+        _botao(at, "Pedir explicação").click().run()
+        assert not at.exception
+        assert any("Explicação guardada." in i.value for i in at.info)
+    assert len(chamadas) == 1
+    assert any("cache local" in c.value for c in at.caption)
+
+
+def test_codigo_corrigido_pela_ia_aparece_como_diff(monkeypatch, tmp_path):
     """Prompt v2 (#46) com um provedor falso: o cartão mostra a explicação e o diff da correção."""
     import json
 
     from src import llm
+
+    monkeypatch.setenv("LLM_CACHE_DIR", str(tmp_path))
 
     class Falso:
         nome, modelo = "falso", "falso-1"
@@ -83,3 +113,11 @@ def test_varios_exemplos_numa_execucao_com_filtro_por_arquivo():
     sel.select_index(1).run()  # um arquivo só
     assert not at.exception
     assert any(t.label.startswith("Achados (1)") for t in at.tabs)
+
+
+def test_origem_abrir_relatorio_salvo_abre_sem_erro():
+    """#55: a opção existe e, sem arquivo enviado, não executa nada (o envio é testado em test_salvar_ia.py)."""
+    at = AppTest.from_file("../app.py", default_timeout=30).run()
+    at.radio[0].set_value("Abrir relatório salvo").run()
+    assert not at.exception
+    assert _botao(at, "Executar scanner").disabled

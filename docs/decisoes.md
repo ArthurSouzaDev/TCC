@@ -272,3 +272,14 @@ Não encontrado: arquivos faltando no clone, dependências fora do `requirements
 - **Alternativa descartada:** manter o schema e reduzir o pedido (sem código), o que contrariaria o pedido do orientador.
 - **Piloto real** (`resultados/2026-11-16_piloto_ia_v2/`): 6 achados (SQLI, CMDI, XSS, HASH, CRYPTO e COOKIE), 1 requisição, 83,7 s, nenhuma rejeição. Na cópia corrigida, o scanner deixou de sinalizar 5 de 6. O CMDI001 continuou sinalizado: a IA trocou `Runtime.exec(cmd)` por `ProcessBuilder("ping", "-c", "1", host)`, o que remove o shell, mas o `host` continua sem validação. O scanner manter o achado é coerente com a orientação da regra (lista de valores permitidos). Revisão humana e compilação: **não feitas** (fases #48 e #50).
 - Fecha a issue #46.
+
+## 2026-11-16 · Explicação da IA salva no JSON e no CSV; cache local (issue #55, pedido do autor)
+- **Problema:** depois de pedir a explicação, um F5 apagava a explicação e o código corrigido, e vê-los de novo custava outra requisição (cota de 20/dia e 1 a 2 minutos por chamada no v2). A interpretação só existia em `st.session_state`; o JSON baixado não a incluía.
+- **Feito:**
+  1. Campo **opcional** `interpretacao_ia` em `RelatorioExecucao`, preenchido só na exportação (`relatorio.com_ia`). Os achados não mudam: a IA continua sem criar nem alterar achados. Relatórios antigos continuam válidos (teste de contrato). O prompt v1 exclui o campo, então o texto da revisão (#15) não muda.
+  2. A interface baixa um único **"Relatório completo (JSON)"** com a explicação (saiu o botão "Explicação JSON" separado). Os CSVs já levavam a explicação.
+  3. Nova origem **"Abrir relatório salvo"** (`entrada.abrir_relatorio_salvo`): reabre o JSON e mostra achados e explicação sem chamar a API.
+  4. **Cache local** (`src/cache_ia.py`): resposta bruta guardada por SHA-256 de modelo + prompt, em `resultados/tmp/cache_ia/` (fora do Git; `LLM_CACHE_DIR` muda a pasta). O prompt v2 não tem data nem ID de execução, então o mesmo código gera o mesmo prompt. Só respostas no formato válido são guardadas.
+- **Alternativas descartadas:** (a) guardar a explicação dentro de cada `Achado`: misturaria o que o scanner encontrou com o que a IA disse, contra o princípio "a IA não altera achados"; (b) só o cache, sem o JSON: o usuário pediu para poder salvar; (c) persistir a sessão do Streamlit em disco automaticamente: mais complexo e menos transparente que um arquivo que o usuário baixa.
+- **Limitações:** o JSON não guarda o código-fonte (privacidade e tamanho), então o relatório reaberto não mostra trecho nem diff. O cache guarda trechos do código no disco local.
+- **Verificação:** `tests/test_salvar_ia.py` (10 testes: o JSON vai e volta igual, os CSVs depois de reabrir, relatório antigo abre, o cache evita a segunda chamada, separa modelos e não guarda resposta inválida) e `tests/test_app.py` (F5 simulado com duas sessões: 1 chamada só; a origem nova abre). `pytest`: 257 passed.
