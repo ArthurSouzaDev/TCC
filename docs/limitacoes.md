@@ -111,10 +111,10 @@ A IA **só explica** achados que o scanner já encontrou. Ela não detecta, não
 | Limite por minuto | **5 requisições** | Erro `429` com `GenerateRequestsPerMinutePerProjectPerModel-FreeTier`. Esperar o tempo indicado em `retryDelay` (cerca de 40 s). |
 | Limite por dia | **20 requisições** | Erro `429` com `GenerateRequestsPerDayPerProjectPerModel-FreeTier`. Só volta no dia seguinte. |
 | Tempo máximo por chamada | 180 s (`LLM_TIMEOUT_S`; era 30 s até 16/11/2026) | Acima disso, `ReadTimeout` ou `504 DEADLINE_EXCEEDED`. Com 30 s, o prompt v2 estourava sempre. |
-| Servidor sobrecarregado | `503 UNAVAILABLE` | Transitório; ocorreu várias vezes em 03 e 12/11. |
+| Servidor sobrecarregado | `503 UNAVAILABLE` (às vezes `504`) | Transitório e fora do controle do projeto; ocorreu em 03, 12 e 18/11 (em 18/11, até com um pedido mínimo, em 4 modelos). Desde 18/11 há 2 novas tentativas, com 10 s e 30 s de espera. |
 
 - Cada clique em **"Pedir explicação à IA"** gasta 1 requisição (ou mais, se houver nova tentativa). A revisão completa (`tools/revisao_ia.py`) precisa de 20, ou seja, a cota de um dia inteiro.
-- Novas tentativas: a interface tenta 2 vezes, com 1 s de espera; o `tools/revisao_ia.py` tenta 3 vezes, com 5 s. **Em 429 não há nova tentativa**, para não gastar cota à toa.
+- Novas tentativas: a interface tenta 2 vezes, com 1 s de espera; o `tools/revisao_ia.py` tenta 3 vezes, com 5 s. **Em 429 e 504 não há nova tentativa**, para não gastar cota à toa; em 503 há até 2 a mais, com 10 s e 30 s de espera.
 - A mensagem de cota cita o modelo `gemini-3.6-flash`, embora a requisição use `gemini-3.5-flash`. O motivo não foi apurado (provável nome interno do Google); não muda o resultado.
 - Para ter mais volume, é preciso ativar o faturamento (billing) no projeto da chave, no Google Cloud. Uma assinatura de consumidor (ex.: Google AI Pro) não é a mesma coisa.
 - **Não rode `tools/revisao_ia.py` no dia de uma apresentação:** ele pode consumir a cota do dia.

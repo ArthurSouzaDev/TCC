@@ -25,7 +25,12 @@ from .schemas import Explicacao, Interpretacao, RelatorioExecucao, RespostaIA
 
 Cliente = Callable[[str], str]  # recebe o prompt, devolve o JSON bruto
 VERSOES_PROMPT = ("v1", "v2")
-MARGEM_TRECHO = 5  # linhas de contexto antes e depois do achado enviadas à IA (v2)
+MARGEM_TRECHO = 5
+# 503 UNAVAILABLE ("high demand"): sobrecarga temporária do Google, sem relação com o pedido. Em 18/11/2026 até um
+# pedido mínimo recebeu 503/504 em vários modelos. Vale esperar e repetir: uma espera por nova tentativa.
+ESPERAS_SOBRECARGA_S = (10.0, 30.0)
+_SOBRECARGA = ("503", "UNAVAILABLE")
+_NAO_REPETIR = ("429", "RESOURCE_EXHAUSTED", "504", "DEADLINE_EXCEEDED")  # linhas de contexto antes e depois do achado enviadas à IA (v2)
 
 # --- v1: NÃO alterar (as explicações da revisão humana, #15, dependem dele) ---
 INSTRUCAO = (
@@ -143,12 +148,15 @@ def interpretar(
     modelo: str = "?",
     tentativas: int = 2,
     espera_s: float = 1.0,
+    esperas_sobrecarga: tuple[float, ...] = ESPERAS_SOBRECARGA_S,
     versao_prompt: str = "v2",
     codigos: dict[str, str] | None = None,
 ) -> Interpretacao:
     """Nunca levanta exceção por falha da API: devolve status 'falha' e o relatório segue válido.
 
-    `codigos` (arquivo -> texto) é usado no v2 quando o arquivo não está mais no disco (ex.: interface)."""
+    `codigos` (arquivo -> texto) é usado no v2 quando o arquivo não está mais no disco (ex.: interface).
+    `tentativas` vale para erros comuns; um 503 (servidor sobrecarregado) ganha uma tentativa extra para cada
+    espera de `esperas_sobrecarga`. 429 e 504 não são repetidos."""
     trechos = _trechos(rel, codigos) if versao_prompt == "v2" else {}
     prompt = _prompt_v2(rel, trechos) if versao_prompt == "v2" else montar_prompt(rel, versao_prompt)
     ids = {a.id for arq in rel.arquivos for a in arq.achados}
@@ -156,8 +164,9 @@ def interpretar(
         return Interpretacao(status="ok", modelo=modelo, prompt=prompt, versao_prompt=versao_prompt)
 
     inicio = time.monotonic()
-    bruta, erro, feitas = "", None, 0
-    for feitas in range(1, tentativas + 1):
+    bruta, erro, feitas, comuns, sobrecargas = "", None, 0, 0, 0
+    while True:
+        feitas += 1
         try:
             bruta = cliente(prompt)
             resposta = RespostaIA.model_validate_json(bruta)
@@ -167,10 +176,18 @@ def interpretar(
             erro = f"resposta inválida: {e}"
         except Exception as e:  # timeout, cota, rede
             erro = f"{type(e).__name__}: {e}"
-            if any(c in erro for c in ("429", "RESOURCE_EXHAUSTED", "504", "DEADLINE_EXCEEDED")):
+            if any(c in erro for c in _NAO_REPETIR):
                 break  # cota esgotada ou prazo estourado: repetir só gasta cota e multiplica a espera
-        if feitas < tentativas:
-            time.sleep(espera_s)
+            if any(c in erro for c in _SOBRECARGA):
+                if sobrecargas >= len(esperas_sobrecarga):
+                    break
+                time.sleep(esperas_sobrecarga[sobrecargas])
+                sobrecargas += 1
+                continue
+        comuns += 1
+        if comuns >= tentativas:
+            break
+        time.sleep(espera_s)
     tempo = round(time.monotonic() - inicio, 3)
 
     base = dict(modelo=modelo, tempo_s=tempo, tentativas=feitas, prompt=prompt, saida_bruta=bruta,
@@ -204,6 +221,20 @@ def interpretar(
     return Interpretacao(status=status, explicacoes=aceitas, rejeitadas=rejeitadas, **base)
 
 
+def mensagem_para_pessoa(erro: str | None) -> str:
+    """Erro técnico da API -> frase curta para a interface (o erro completo continua na Interpretacao)."""
+    erro = erro or ""
+    if any(c in erro for c in _SOBRECARGA):
+        return ("O Gemini está sobrecarregado no momento (503, alta demanda no Google). Não é problema do código "
+                "nem do tamanho do arquivo; tente de novo em alguns minutos.")
+    if "504" in erro or "DEADLINE_EXCEEDED" in erro:
+        return ("O Gemini não respondeu dentro do prazo (504). Costuma ser sobrecarga do Google; tente de novo em "
+                "alguns minutos ou aumente LLM_TIMEOUT_S no .env.")
+    if "429" in erro or "RESOURCE_EXHAUSTED" in erro:
+        return "Cota da API esgotada (429): limite por minuto ou por dia. Aguarde e tente de novo."
+    return f"IA indisponível: {erro}"
+
+
 def registrar(interp: Interpretacao, caminho: Path) -> None:
     """Grava prompt, modelo, saída bruta, tempo e erros (resultados/)."""
     caminho.write_text(interp.model_dump_json(indent=2), encoding="utf-8")
@@ -227,4 +258,4 @@ def cliente_gemini(timeout_s: float | None = None) -> tuple[Cliente, str]:
     return cliente_do_provedor(GeminiProvider(timeout_s=timeout_s), SCHEMA_GEMINI)
 
 
-__all__ = ["interpretar", "registrar", "cliente_gemini", "cliente_do_provedor", "montar_prompt", "json"]
+__all__ = ["interpretar", "mensagem_para_pessoa", "registrar", "cliente_gemini", "cliente_do_provedor", "montar_prompt", "json"]

@@ -4,7 +4,7 @@ Scanner estático **próprio**, escrito em Python, que sinaliza possíveis vulne
 
 Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 
-> **Estado em 12/11/2026:** scanner próprio com 11 regras (SQLI001, XSS001 e Fases A/B) sem IA, relatório JSON/CSV, avaliador, interpretação por IA (modelo final: `gemini-3.5-flash`) e interface Streamlit implementados e testados (146 testes no `pytest`). **Resultado no OWASP Benchmark:** regras de padrão analisam de 72% a 100% dos casos, sem erros nos casos analisados; regras de fluxo analisam de 0% a 2% (motor linear; ver [docs/limitacoes.md](docs/limitacoes.md)). Plano em vigor: [docs/Plano_de_Marcos_TCC1.1.md](docs/Plano_de_Marcos_TCC1.1.md). **Pendentes (dependem de pessoas):** aprovação do orientador do escopo ampliado, classificação humana das explicações da IA e cronometragem da demonstração. Guia passo a passo: [docs/como_executar.md](docs/como_executar.md).
+> **Estado em 18/11/2026:** scanner próprio com 11 regras (SQLI001, XSS001 e Fases A/B) sem IA, relatório JSON/CSV, avaliador, interpretação por IA com **código corrigido sugerido** (prompt v2; modelo final: `gemini-3.5-flash`; provedor configurável e IA desligável), explicação salva no JSON e interface Streamlit implementados e testados (258 testes no `pytest`). O que falta está em [docs/pendencias.md](docs/pendencias.md). **Resultado no OWASP Benchmark:** regras de padrão analisam de 72% a 100% dos casos, sem erros nos casos analisados; regras de fluxo analisam de 0% a 2% (motor linear; ver [docs/limitacoes.md](docs/limitacoes.md)). Plano em vigor: [docs/Plano_de_Marcos_TCC1.1.md](docs/Plano_de_Marcos_TCC1.1.md). **Pendentes (dependem de pessoas):** aprovação do orientador do escopo ampliado, classificação humana das explicações da IA e cronometragem da demonstração. Guia passo a passo: [docs/como_executar.md](docs/como_executar.md).
 
 ---
 
@@ -77,9 +77,12 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
                 ┌────────────────────────────────┼────────────────────────────────┐
                 ▼                                ▼                                ▼
  4. USO   src/interpretador_ia.py       src/avaliador.py                 app.py (interface)
-          Gemini explica os achados     TP/FP/TN/FN contra o             relatório em abas,
-          (valida IDs; nunca detecta)   gabarito do Benchmark            explicação da IA e
-                │                                │                       downloads
+          via src/llm.py (provedor):    TP/FP/TN/FN contra o             relatório em abas,
+          explica e sugere código       gabarito do Benchmark            explicação, diff da
+          corrigido (valida IDs e                │                       correção (correcao.py),
+          linhas; nunca detecta;                 │                       downloads e "abrir
+          cache em src/cache_ia.py)              │                       relatório salvo"
+                │                                │
                 ▼                                ▼
           tools/revisao_ia.py           resultados/<data>_<regra>_*/
           → resultados/                 metricas.json → tools/analise_erros.py
@@ -93,7 +96,7 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 
 - A **detecção** (etapa 2) é toda feita por código do projeto, sem IA. O parser só fornece a estrutura do código; fontes, destinos e critérios ficam em `src/regras/`.
 - As três entradas usam o **mesmo** `src/scanner.py`; a interface só prepara os arquivos (`src/entrada.py`) e a avaliação só sorteia a amostra.
-- A IA (etapa 4) recebe o relatório pronto e explica achados que já existem; se ela falhar, o relatório continua válido.
+- A IA (etapa 4) recebe o relatório pronto e explica achados que já existem, sugerindo código corrigido (não verificado); se ela falhar, o relatório continua válido. Com `LLM_PROVIDER=nenhum`, nada é enviado.
 - As páginas do Benchmark só leem o que está em `resultados/`.
 
 ## O que são "os logs" neste projeto

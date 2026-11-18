@@ -1,6 +1,6 @@
 # Pendências do projeto
 
-**Data:** 16/11/2026 · **Entrega prevista:** 15/12/2026 (29 dias) · **Branch de trabalho:** `feature/update1.1`
+**Data:** 18/11/2026 · **Entrega prevista:** 15/12/2026 (27 dias) · **Branch de trabalho:** `feature/update1.1`
 
 Lista única do que falta fazer, decidir ou verificar, com a issue de cada item. Atualize a data e marque `[x]` ao concluir; o histórico de cada decisão fica em [`decisoes.md`](decisoes.md) e as limitações aceitas em [`limitacoes.md`](limitacoes.md).
 
@@ -17,6 +17,7 @@ Lista única do que falta fazer, decidir ou verificar, com a issue de cada item.
 7. [Interface e ambiente](#7-interface-e-ambiente)
 8. [Texto do TCC e apresentação](#8-texto-do-tcc-e-apresentação)
 9. [Concluído em 16/11/2026](#9-concluído-em-16112026)
+10. [Concluído em 18/11/2026](#10-concluído-em-18112026)
 
 ---
 
@@ -26,7 +27,7 @@ Itens que o orientador pediu na reunião de 14/11 ou que bloqueiam outros:
 
 | # | Pendência | Issue | Resp. | Situação |
 |---|---|---|---|---|
-| 1 | Testar "Abrir relatório salvo" no navegador e fazer o merge da PR #56 | #55, PR #56 | A | Aguardando teste do autor |
+| 1 | Testar "Abrir relatório salvo" no navegador (PR #56 mergeada em 18/11) | #55 | A | Falta o teste do autor no navegador |
 | 2 | Revisão humana dos artefatos na análise geral (aprovada pelo orientador) | #48 | D | Não iniciado |
 | 3 | Melhorar a análise e a apresentação dos dados do Benchmark (pedido do orientador) | #49 | D | Não iniciado; Benchmark não está clonado nesta máquina |
 | 4 | "Melhorar a apresentação do projeto" e "outros detalhes" (pedido do orientador, sem detalhe) | #11 | A, O | Definir com o orientador o que entra |
@@ -67,7 +68,8 @@ O ciclo **corrigir → verificar** (#50) aplica a correção da IA numa cópia, 
 - [ ] **Cota:** chave gratuita com 20 requisições/dia e 5/minuto. Um pedido de explicação com o prompt v2 leva de 1 a 2 minutos. Alternativa em configuração: créditos do Google Cloud (provedor `vertex`, ainda **não validado**: falta `gcloud` e login). Issue **#25**.
 - [ ] **Revisão humana das explicações:** 15 de 20 geradas (prompt v1); faltam 5 (casos 02, 09, 12, 18 e 19) e **a classificação humana de todas** (fidelidade, correção técnica, informação inventada, clareza). Issue **#15**.
 - [ ] **Revisão humana do código corrigido** (prompt v2): nenhuma correção foi revisada por uma pessoa. Entra na fase **#48**.
-- [ ] **Modelo no `.env`:** usar `GEMINI_MODEL=gemini-3.5-flash` (modelo final). Os modelos `*-live-preview` não servem para este uso.
+- [x] **Modelo no `.env`:** `GEMINI_MODEL=gemini-3.5-flash` (conferido em 18/11 no `.env` da pasta principal).
+- [ ] **Sobrecarga do Google (503/504):** em 18/11 até um pedido mínimo falhou em 4 modelos. Há nova tentativa com espera (10 s e 30 s) em 503, mas não há solução do nosso lado; na banca, usar o cache ou "Abrir relatório salvo".
 - [ ] **Causa do travamento com schema** (504 com schema estruturado no v2): contornado sem schema; a causa exata não foi verificada.
 - [ ] **Por que a cota cita `gemini-3.6-flash`** se a requisição usa `gemini-3.5-flash`: não apurado; não muda o resultado.
 
@@ -80,7 +82,7 @@ O ciclo **corrigir → verificar** (#50) aplica a correção da IA numa cópia, 
 | 0 | #44 | Teste de contrato do JSON | **Concluída** |
 | 1 | #45 | Provedor de LLM, IA desligável | **Concluída** |
 | 2 | #46 | Prompt com código corrigido | **Concluída** (piloto real: 6 de 6) |
-| — | #55 | Explicação salva no JSON/CSV, cache | Implementada; falta teste no navegador e o merge (PR #56) |
+| — | #55 | Explicação salva no JSON/CSV, cache | **Mergeada** (PR #56, 18/11); falta o teste no navegador |
 | 3 | #47 | JSON Schema, severidade, confiança, OWASP, SARIF 2.1.0 | Próxima |
 | 4 | #48 | Revisão humana na análise geral | Pendente (pedido da reunião) |
 | 5 | #49 | Análise e apresentação do Benchmark | Pendente (pedido da reunião) |
@@ -103,7 +105,7 @@ O ciclo **corrigir → verificar** (#50) aplica a correção da IA numa cópia, 
 
 - [ ] **Smart App Control:** bloqueava a DLL do pandas 3.1.1; resolvido fixando `pandas==3.1.0`. Risco: outra dependência nativa atualizada pode ser bloqueada do mesmo jeito (diagnóstico em `como_executar.md`, seção 4).
 - [ ] **`.env` em duas pastas:** a interface lê o `.env` da pasta onde roda; a cópia da pasta da branch não acompanha o original.
-- [ ] **Cabeçalho de `docs/como_executar.md` desatualizado** (diz "117 testes", data 04/11); hoje são 257.
+- [x] **Cabeçalho de `docs/como_executar.md`** atualizado em 18/11 (258 testes).
 - [ ] **Interface não aberta em navegador real** em parte das verificações (vários testes usam `AppTest`).
 - [ ] **Revalidar a instalação limpa** depois das mudanças de 16/11 (pandas fixado, provedores novos). Issue **#16**.
 
@@ -127,4 +129,11 @@ O ciclo **corrigir → verificar** (#50) aplica a correção da IA numa cópia, 
 - [x] Fase 1: provedores de LLM (Gemini, Vertex, desligado) (#45).
 - [x] Fase 2: prompt v2 com código corrigido; correção do 504; piloto real (#46).
 - [x] Bloqueio do pandas pelo Smart App Control resolvido (pandas 3.1.0).
-- [x] Explicação da IA salva no JSON e no CSV, "Abrir relatório salvo" e cache local (#55; falta o merge).
+- [x] Explicação da IA salva no JSON e no CSV, "Abrir relatório salvo" e cache local (#55; mergeada em 18/11, PR #56).
+
+## 10. Concluído em 18/11/2026
+
+- [x] PR #56 mergeada na `main`.
+- [x] 503 investigado (sobrecarga do Google); nova tentativa com espera e mensagem clara na interface.
+- [x] README atualizado: estado, árvore e diagrama com `llm.py`, `correcao.py` e `cache_ia.py`.
+- [x] Contagem de testes atualizada em `como_executar.md`; contradição sobre `PROMPT_MELHORIAS_TCC.md` corrigida em `decisoes.md`.
