@@ -1,7 +1,7 @@
 # Como executar o projeto (guia passo a passo)
 
 > **Data:** 04/11/2026 (revisado após a revalidação da instalação limpa na `main`)
-> **Estado verificado:** Windows 11, Python 3.14.0, Streamlit 1.66.1, `pytest` com **117 testes passando** (~4 s). Comandos executados de verdade, a partir da raiz do repositório, com o `.venv` do projeto.
+> **Estado verificado:** Windows 11, Python 3.14.0, Streamlit 1.66.1, `pytest` com **258 testes passando** (~13 s; atualizado em 18/11/2026). Comandos executados de verdade, a partir da raiz do repositório, com o `.venv` do projeto.
 > **Regras registradas:** 11 (SQLI001, XSS001, HASH001, WEAKRAND001, CRYPTO001, COOKIE001, CMDI001, PATH001, LDAPI001, XPATH001, TRUST001). Este guia não assume uma lista fixa: veja a seção 1.4 para listar.
 > **Não verificado neste guia:** (a) abrir a interface Streamlit em navegador e clicar nos botões (a descrição da seção 6 vem da leitura de `app.py`; o modo sem API é coberto por `tests/test_app.py`); (b) chamada real à IA (sem uso de chave); (c) instalação do zero em máquina limpa (isso foi validado em outra etapa, ver `docs/decisoes.md`, seção M7).
 
@@ -222,7 +222,7 @@ Use o `achados.csv` para ler os problemas encontrados e o `relatorio.csv` para v
 .venv\Scripts\python.exe -m pytest -q
 ```
 
-Resultado em 04/11/2026: `117 passed` (~4 s). Os testes não usam a internet nem chave de API (a IA é testada com um cliente falso). Os arquivos estão em `tests/` (`test_scanner.py`, `test_sqli.py`, `test_avaliador.py`, `test_interpretador.py`, `test_app.py`). Se novas regras forem adicionadas, o número de testes aumentará; os testes não dependem da quantidade de regras.
+Resultado em 18/11/2026: `258 passed` (~13 s; eram 117 em 04/11). Os testes não usam a internet nem chave de API (a IA é testada com um cliente falso). Os arquivos estão em `tests/` (`test_scanner.py`, `test_sqli.py`, `test_avaliador.py`, `test_interpretador.py`, `test_app.py`). Se novas regras forem adicionadas, o número de testes aumentará; os testes não dependem da quantidade de regras.
 
 **Teste de contrato do JSON (desde 16/11/2026, issue #44):** `tests/test_contrato_json.py` impede que um campo existente do relatório seja removido ou renomeado (campos novos são permitidos, desde que opcionais), confere se todos os relatórios e interpretações gravados em `resultados/` continuam sendo lidos e compara o resultado do scanner em `exemplos_dev/` com a referência `tests/referencia/exemplos_dev.json`. Se uma mudança de regra alterar esse resultado **de propósito**, regenere a referência, confira o diff e explique o motivo no commit:
 
@@ -280,9 +280,9 @@ A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto 
 | `429 RESOURCE_EXHAUSTED` (`...PerMinute...FreeTier` ou `...PerDay...FreeTier`) | Chave na camada gratuita: 5 requisições por minuto e 20 por dia | Esperar o tempo indicado em `retryDelay` (por minuto) ou o dia seguinte (por dia). O interpretador não repete chamadas em 429 para não gastar cota. Para mais volume, ativar billing no projeto da chave. |
 | `402 RESOURCE_EXHAUSTED` ("Your prepayment credits are depleted") (verificado em 16/11/2026) | Os créditos pré-pagos do projeto da chave acabaram | Recarregar ou gerenciar o billing em AI Studio (`ai.studio/projects`). Trocar de modelo não resolve. O relatório continua válido. |
 | `504 DEADLINE_EXCEEDED` ("Deadline expired before operation could complete") (verificado em 16/11/2026) | A resposta passou do prazo. Com prazo de 30 s, o v2 sempre estourava; com schema estruturado, o modelo travou até 180 s | Desde 16/11 o prazo padrão é 180 s (`LLM_TIMEOUT_S`) e o v2 não envia schema. Se ainda ocorrer, aumente `LLM_TIMEOUT_S` ou analise menos arquivos por vez. Não há nova tentativa automática em 504. |
-| `503 UNAVAILABLE` ("high demand") | Servidor sobrecarregado (transitório) | Esperar e tentar de novo, ou trocar `GEMINI_MODEL` para outro modelo. |
+| `503 UNAVAILABLE` ("high demand") (verificado em 18/11/2026) | Servidor do Google sobrecarregado (transitório). **Não depende do tamanho do arquivo:** em 18/11 até um pedido mínimo recebeu 503 ou 504 em `gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.8-flash` e `gemini-flash-latest` | Desde 18/11 o interpretador espera 10 s e 30 s e tenta de novo (até 2 vezes a mais); se continuar, a interface mostra "o Gemini está sobrecarregado". Tentar de novo em alguns minutos; na demonstração, usar o cache ou "Abrir relatório salvo". |
 | `400 INVALID_ARGUMENT` | Requisição recusada pela API (ocorreu quando o schema Pydantic era enviado; já corrigido com `SCHEMA_GEMINI`) | Se reaparecer após mexer em `src/interpretador_ia.py`, verifique o schema enviado. |
-| Status `falha` na interpretação | Timeout, cota, rede ou resposta fora do formato (2 tentativas, 1 s de espera) | O relatório técnico **não é afetado**; tente de novo mais tarde. |
+| Status `falha` na interpretação | Timeout, cota, rede ou resposta fora do formato (2 tentativas, 1 s de espera; em 503, mais 2 com 10 s e 30 s) | O relatório técnico **não é afetado**; tente de novo mais tarde. |
 | Explicação com `rejeitadas` | A IA citou ID inexistente/duplicado ou deixou um achado sem explicação | É o comportamento esperado de proteção; o ID inventado é descartado. |
 
 Na interface, quando não há achado, o botão "Pedir explicação" fica desabilitado (a IA não tem o que explicar).

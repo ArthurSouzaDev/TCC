@@ -229,3 +229,10 @@
 - **Objetivo:** reunir num documento tudo o que falta (pedido do autor).
 - **Arquivos:** `docs/pendencias.md` (novo), `README.md`.
 - **Conteúdo:** prioridades da entrega, motor de fluxo (#20, #21, #52), JDK (#50), IA (#25, #15), fases #47 a #52, Benchmark (#12, #22), ambiente, texto e apresentação (#16).
+
+## 2026-11-18 (503 do Gemini e pendências de documentação)
+
+- **Objetivo:** investigar o 503 relatado pelo autor, fazer o merge da PR #56 (pedido do autor) e fechar pendências de documentação.
+- **Arquivos:** `src/interpretador_ia.py`, `app.py`, `tests/test_interpretador.py`, `README.md`, `docs/{como_executar,limitacoes,decisoes,pendencias,progresso}.md`.
+- **Verificações:** teste real da API (7 requisições, pedido mínimo): 503/504 em 4 modelos, chave válida; `pytest` 258 passed.
+- **Pendências:** tentar de novo a IA real quando o Google normalizar.

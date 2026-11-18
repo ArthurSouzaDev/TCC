@@ -76,3 +76,39 @@ def test_prazo_estourado_nao_repete():
 
     r = interpretar(relatorio(), lento, "fake", tentativas=3, espera_s=0)
     assert r.status == "falha" and r.tentativas == 1 and len(chamadas) == 1
+
+
+def test_sobrecarga_503_espera_e_repete(monkeypatch):
+    """503 UNAVAILABLE é sobrecarga temporária do Google (18/11/2026): espera e repete, uma vez por espera."""
+    import src.interpretador_ia as mod
+    esperas, chamadas = [], []
+    monkeypatch.setattr(mod.time, "sleep", esperas.append)
+
+    def sobrecarregado(p):
+        chamadas.append(1)
+        if len(chamadas) < 3:
+            raise RuntimeError("503 UNAVAILABLE. This model is currently experiencing high demand.")
+        return resposta("F-0001")
+
+    r = interpretar(relatorio(), sobrecarregado, "fake", tentativas=1, esperas_sobrecarga=(10.0, 30.0))
+    assert r.status in ("ok", "parcial") and r.tentativas == 3 and esperas == [10.0, 30.0]
+
+
+def test_sobrecarga_503_desiste_depois_das_esperas(monkeypatch):
+    import src.interpretador_ia as mod
+    esperas = []
+    monkeypatch.setattr(mod.time, "sleep", esperas.append)
+
+    def sempre_503(p):
+        raise RuntimeError("503 UNAVAILABLE. high demand")
+
+    r = interpretar(relatorio(), sempre_503, "fake", tentativas=2, esperas_sobrecarga=(1.0, 2.0))
+    assert r.status == "falha" and r.tentativas == 3 and esperas == [1.0, 2.0]
+    assert "sobrecarregado" in mod.mensagem_para_pessoa(r.erro)
+
+
+def test_mensagem_para_pessoa():
+    from src.interpretador_ia import mensagem_para_pessoa
+    assert "504" in mensagem_para_pessoa("ServerError: 504 DEADLINE_EXCEEDED")
+    assert "Cota" in mensagem_para_pessoa("ClientError: 429 RESOURCE_EXHAUSTED")
+    assert mensagem_para_pessoa("TimeoutError: x").startswith("IA indisponível")

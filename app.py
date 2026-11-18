@@ -10,7 +10,7 @@ from src.cache_ia import com_cache
 from src.config import carregar_env
 from src.correcao import aplicar, diff
 from src.entrada import EntradaInvalida, abrir_relatorio_salvo, adicionar, analisar_textos, ler_zip
-from src.interpretador_ia import cliente_do_provedor, interpretar
+from src.interpretador_ia import cliente_do_provedor, interpretar, mensagem_para_pessoa
 from src.llm import ia_desligada
 from src.regras import REGRAS
 from src.relatorio import com_ia, exportar_csv, exportar_csv_achados, linhas_achados, linhas_arquivos
@@ -177,7 +177,7 @@ if rel:
             except Exception as e:  # modo sem API: o relatório continua disponível
                 ia2.warning(f"IA indisponível ({e}). O relatório técnico continua válido.")
         if interp and interp.status == "falha":
-            ia2.warning(f"IA indisponível: {interp.erro}. O relatório técnico continua válido.")
+            ia2.warning(f"{mensagem_para_pessoa(interp.erro)} O relatório técnico continua válido.")
         elif interp:
             ia2.caption(f"Explicações de `{interp.modelo}` em cada achado, em azul. A IA não cria nem altera achados." +
                         (" Resposta reaproveitada do cache local: nenhuma requisição gasta."
