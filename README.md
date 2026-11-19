@@ -122,7 +122,7 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 | Esquemas e validação | Pydantic | Implementado |
 | Interface | Streamlit (local) | Implementado |
 | Formatos de saída | JSON (relatório técnico completo); CSV para Excel: `relatorio.csv` (relatório completo, em seções) e `achados.csv` (tabela de triagem e correção) | Implementado |
-| IA para interpretação | Gemini via `google-genai` (provedor padrão, escolhido em `LLM_PROVIDER`; `nenhum` desliga a IA); modelo em `GEMINI_MODEL`; **modelo final: `gemini-3.5-flash`** (decisão de 12/11/2026) | Implementado; 15 de 20 explicações da revisão geradas (prompt v1). Código corrigido (prompt v2, 16/11/2026): implementado e testado com IA simulada; sem resultado real ainda (créditos, #25) |
+| IA para interpretação | Gemini via `google-genai` (provedor padrão, escolhido em `LLM_PROVIDER`; `nenhum` desliga a IA); modelo em `GEMINI_MODEL` e reserva em `GEMINI_MODEL_RESERVA`; **desde 19/11/2026: `gemini-3.5-flash-lite`, reserva `gemini-3.1-flash-lite`** (a revisão #15 usou `gemini-3.5-flash`) | Implementado; 15 de 20 explicações da revisão geradas (prompt v1). Código corrigido (prompt v2, 16/11/2026): implementado e testado com IA simulada; sem resultado real ainda (créditos, #25) |
 | Testes | pytest | Implementado |
 | Versionamento | Git | Implementado |
 | Dados de avaliação | OWASP Benchmark Java, commit fixado, filtro por CWE de cada regra | Implementado |
@@ -139,12 +139,13 @@ TCC/
 ├── LICENSE
 ├── requirements.txt                 # dependências com versões fixadas
 ├── .gitignore                       # ignora .venv/, .env, resultados/tmp/, dados/benchmark/BenchmarkJava/
-├── .env.example                     # modelo do .env (LLM_PROVIDER, GEMINI_API_KEY, GEMINI_MODEL), sem segredos
+├── .env.example                     # modelo do .env (LLM_PROVIDER, GEMINI_API_KEY, GEMINI_MODEL, GEMINI_MODEL_RESERVA), sem segredos
 │
 ├── app.py                           # interface Streamlit: página do scanner (um ou vários .java/.zip)
 ├── pages/                           # páginas extras da interface, sobre o OWASP Benchmark
 │   ├── 1_Benchmark_-_Revisão_da_IA.py   # revisão humana das explicações da IA
-│   └── 2_Benchmark_-_Resultados.py      # cobertura e métricas de cada regra no Benchmark
+│   ├── 2_Benchmark_-_Resultados.py      # cobertura e métricas de cada regra no Benchmark
+│   └── 3_Leitor_de_achados.py           # abre um achados.csv: filtros, correção da IA e triagem
 │
 ├── src/                             # código do projeto
 │   ├── parser_java.py               # adapta o tree-sitter: métodos, instruções e expressões, com linhas
@@ -171,6 +172,7 @@ TCC/
 │   ├── interpretador_ia.py          # pede à IA explicação e código corrigido (prompt v2; v1 na revisão) e valida a resposta
 │   ├── correcao.py                  # aplica a correção da IA numa cópia do texto e gera o diff
 │   ├── cache_ia.py                  # cache local das respostas da IA (F5 não gasta outra requisição)
+│   ├── leitor_achados.py            # lê, filtra e grava o achados.csv (página Leitor de achados)
 │   ├── llm.py                       # provedores de IA (Gemini padrão; `nenhum` desliga a IA)
 │   ├── avaliador.py                 # TP/FP/TN/FN, métricas e cobertura contra o gabarito
 │   ├── visualizacao.py              # leitura de resultados e avaliação humana para as páginas

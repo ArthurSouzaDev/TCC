@@ -13,10 +13,12 @@ se for passada.
 from __future__ import annotations
 
 import csv
+import json
+import os
 from pathlib import Path
 
 from .regras.guia import GUIA
-from .schemas import Interpretacao, RelatorioExecucao
+from .schemas import Interpretacao, ItemCorrecao, RelatorioExecucao
 
 SEP = ";"
 SITUACAO_INICIAL = "a verificar"
@@ -27,10 +29,13 @@ RESULTADO = {
     "nao_suportado": "Não analisado: construção Java não suportada",
     "erro_interno": "Não analisado: erro interno do scanner",
 }
-COLUNAS_ACHADOS = ["ID", "Vulnerabilidade", "Regra", "CWE", "Categoria OWASP Top 10", "Arquivo", "Método",
-                   "Linha", "Todas as linhas", "Código na linha", "Evidência", "Por que foi sinalizado", "Fonte",
-                   "Destino", "Caminho do dado", "O que significa", "Como corrigir", "Referência",
-                   "Explicação da IA", "Correção sugerida pela IA", "Código corrigido pela IA (não verificado)", "Situação", "Responsável", "Observações"]
+# Ordem pensada para "o que preciso corrigir" (19/11/2026): onde, o código, a correção (IA e orientação fixa) e o
+# acompanhamento primeiro; detalhes técnicos no fim. Os nomes das colunas não mudaram.
+COLUNAS_ACHADOS = ["ID", "Vulnerabilidade", "Arquivo", "Linha", "Código na linha", "Por que foi sinalizado",
+                   "Correção sugerida pela IA", "Código corrigido pela IA (não verificado)", "Explicação da IA",
+                   "Como corrigir", "Situação", "Responsável", "Observações",
+                   "Categoria OWASP Top 10", "Regra", "CWE", "Método", "Todas as linhas", "Evidência", "Fonte",
+                   "Destino", "Caminho do dado", "O que significa", "Referência"]
 COLUNAS_ARQUIVOS = ["Arquivo", "Resultado", "Estado (técnico)", "Achados", "IDs dos achados", "Regras executadas",
                     "O que não foi analisado", "Erro", "Hash SHA-256"]
 COLUNAS_LIMITACOES = ["Arquivo", "Linha", "Regra", "Método", "Motivo"]
@@ -127,13 +132,92 @@ def _escrever(caminho: Path, colunas: list[str], linhas: list[dict]) -> None:
         w.writerows(linhas)
 
 
-def com_ia(rel: RelatorioExecucao, interp: Interpretacao | None) -> RelatorioExecucao:
-    """Cópia do relatório com a explicação da IA no campo `interpretacao_ia` (#55); achados intactos."""
-    return rel.model_copy(update={"interpretacao_ia": interp}) if interp is not None else rel
+def plano_de_correcao(rel: RelatorioExecucao, codigos: dict[str, str] | None = None,
+                      interp: Interpretacao | None = None) -> list[ItemCorrecao]:
+    """Um item por achado, com a correção da IA quando houver e a orientação fixa da regra sempre."""
+    explic = {e.id_achado: e for e in interp.explicacoes} if interp else {}
+    itens = []
+    for l in linhas_achados(rel, codigos, interp):
+        e = explic.get(l["ID"])
+        resumo_ia = e.correcao_sugerida if e and e.correcao_sugerida else None
+        itens.append(ItemCorrecao(
+            id_achado=l["ID"], vulnerabilidade=l["Vulnerabilidade"], arquivo=l["Arquivo"], linha=l["Linha"],
+            codigo_atual=l["Código na linha"], por_que=l["Por que foi sinalizado"],
+            o_que_fazer=resumo_ia or l["Como corrigir"],
+            codigo_corrigido=e.codigo_corrigido if e else None,
+            substitui_linhas=f"{e.linha_inicio} a {e.linha_fim}" if e and e.codigo_corrigido else None,
+            explicacao_ia=e.explicacao if e else None, orientacao_da_regra=l["Como corrigir"],
+            origem_da_sugestao=f"IA ({interp.modelo}), não verificada" if e else "orientação fixa da regra"))
+    return itens
 
 
-def exportar_json(rel: RelatorioExecucao, caminho: Path, interp: Interpretacao | None = None) -> None:
-    caminho.write_text(com_ia(rel, interp).model_dump_json(indent=2), encoding="utf-8")
+def com_ia(rel: RelatorioExecucao, interp: Interpretacao | None,
+           codigos: dict[str, str] | None = None) -> RelatorioExecucao:
+    """Cópia do relatório com a explicação da IA em `interpretacao_ia` (#55), o código-fonte em `codigos_fonte`
+    (só dos arquivos do relatório) e, no topo, o `plano_de_correcao`. Achados intactos; sem IA nem código (ex.:
+    linha de comando, Benchmark), devolve `rel` sem mudança."""
+    extra: dict = {}
+    if interp is not None:
+        extra["interpretacao_ia"] = interp
+    nomes = {a.arquivo for a in rel.arquivos}
+    if codigos and (fonte := {n: t for n, t in codigos.items() if n in nomes}):
+        extra["codigos_fonte"] = fonte
+    if extra and any(a.achados for a in rel.arquivos):
+        extra["plano_de_correcao"] = plano_de_correcao(rel, codigos, interp)
+    return rel.model_copy(update=extra) if extra else rel
+
+
+def exportar_json(rel: RelatorioExecucao, caminho: Path, interp: Interpretacao | None = None,
+                  codigos: dict[str, str] | None = None) -> None:
+    caminho.write_text(com_ia(rel, interp, codigos).model_dump_json(indent=2), encoding="utf-8")
+
+
+# Gravação automática (pedido do autor, 18/11): cada explicação da IA gerada na interface fica guardada com o
+# código-fonte, para ser consultada depois em "Abrir relatório salvo". Contém o código analisado: fica fora do Git.
+PASTA_EXECUCOES = Path("resultados/execucoes")  # EXECUCOES_DIR no .env troca a pasta
+
+
+def _pasta_execucoes(pasta: Path | None) -> Path:
+    return pasta or Path(os.environ.get("EXECUCOES_DIR") or PASTA_EXECUCOES)
+
+
+def salvar_execucao(rel: RelatorioExecucao, interp: Interpretacao | None, codigos: dict[str, str] | None,
+                    pasta: Path | None = None) -> Path:
+    """Grava `<pasta>/<execucao_id>/` com relatorio.json (IA + código-fonte), relatorio.csv e achados.csv.
+
+    A mesma execução gravada de novo (ex.: pedir a explicação outra vez) substitui a anterior, mas mantém a
+    triagem já feita no achados.csv (Situação, Responsável, Observações)."""
+    from .leitor_achados import EDITAVEIS, CsvInvalido, aplicar_edicoes, gravar, ler  # local: evita ciclo
+
+    destino = _pasta_execucoes(pasta) / rel.execucao_id
+    destino.mkdir(parents=True, exist_ok=True)
+    triagem = {}
+    if (destino / "achados.csv").exists():
+        try:
+            triagem = {l["ID"]: {c: l[c] for c in EDITAVEIS} for l in ler((destino / "achados.csv").read_bytes())}
+        except (CsvInvalido, OSError):
+            triagem = {}
+    exportar_json(rel, destino / "relatorio.json", interp, codigos)
+    exportar_csv(rel, destino / "relatorio.csv", codigos, interp)
+    linhas = linhas_achados(rel, codigos, interp)
+    gravar(aplicar_edicoes(linhas, triagem) if triagem else linhas, destino / "achados.csv")
+    return destino
+
+
+def listar_execucoes(pasta: Path | None = None) -> list[dict]:
+    """Execuções gravadas, da mais recente para a mais antiga: caminho do relatorio.json e um resumo para a lista.
+    Arquivos ilegíveis são ignorados."""
+    saida = []
+    for arq in sorted(_pasta_execucoes(pasta).glob("*/relatorio.json"), key=lambda p: p.parent.name, reverse=True):
+        try:
+            d = json.loads(arq.read_text(encoding="utf-8"))
+            ia = d.get("interpretacao_ia") or {}
+            saida.append({"caminho": arq, "iniciado_em": d["iniciado_em"], "entrada": d["entrada"],
+                          "achados": sum(len(a.get("achados", [])) for a in d["arquivos"]),
+                          "modelo": ia.get("modelo"), "com_codigo": bool(d.get("codigos_fonte"))})
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return saida
 
 
 def exportar_csv(rel: RelatorioExecucao, caminho: Path, codigos: dict[str, str] | None = None,
@@ -161,7 +245,9 @@ def exportar_csv(rel: RelatorioExecucao, caminho: Path, codigos: dict[str, str] 
               COLUNAS_LIMITACOES, lim)
         if interp:
             w.writerow(["EXPLICAÇÃO DA IA"])
-            w.writerows([("Modelo", interp.modelo), ("Versão do prompt", interp.versao_prompt), ("Status", interp.status), ("Tempo (s)", interp.tempo_s),
+            w.writerows([("Modelo", interp.modelo),
+                         *((("Modelo principal falhou (resposta do reserva)", interp.falha_modelo_principal),)
+                           if interp.falha_modelo_principal else ()), ("Versão do prompt", interp.versao_prompt), ("Status", interp.status), ("Tempo (s)", interp.tempo_s),
                          ("Tentativas", interp.tentativas), ("Erro", interp.erro or ""),
                          *(("Rejeitado/pendente", m) for m in interp.rejeitadas)])
             w.writerow(["Observação", "As explicações estão na seção ACHADOS. A IA não cria nem altera achados."])

@@ -290,3 +290,26 @@ Não encontrado: arquivos faltando no clone, dependências fora do `requirements
 - **Feito:** em 503, o interpretador espera 10 s e 30 s e tenta de novo (`ESPERAS_SOBRECARGA_S`); 429 e 504 continuam sem nova tentativa. A interface traduz o erro técnico numa frase (`mensagem_para_pessoa`): sobrecarga, prazo ou cota.
 - **Alternativa descartada:** trocar o modelo automaticamente em 503: mudaria o modelo registrado sem o autor decidir, e os outros modelos estavam igualmente sobrecarregados.
 - **Verificação:** 3 testes novos em `tests/test_interpretador.py` (repete e acerta na 3ª; desiste depois das esperas; mensagens). `pytest`: 258 passed.
+
+## 2026-11-18 · Gravação automática da correção da IA com o código-fonte
+- **Problema:** a explicação e o código corrigido pela IA só ficavam guardados se a pessoa baixasse o JSON; o cache (`resultados/tmp/cache_ia/`) guarda só a resposta bruta, sem dizer a que código pertence. O JSON também não levava o código-fonte, então o diff não aparecia ao reabrir.
+- **Feito (pedido do autor):** campo opcional `codigos_fonte` em `RelatorioExecucao` (só na exportação; fora do prompt v1, que continua idêntico). `salvar_execucao` grava `resultados/execucoes/<execucao_id>/` (JSON + CSVs) sempre que a IA responde sem falha; "Abrir relatório salvo" lista essas execuções e reabre com o trecho e o diff. O JSON baixado também passa a levar o código.
+- **Privacidade:** a pasta contém o código analisado e está no `.gitignore`.
+- **Verificação:** suíte completa, 259 passed (testes novos em `test_salvar_ia.py` e `test_app.py`).
+
+## 2026-11-18 · Leitor de achados
+- **Pedido do autor:** ler o `achados.csv` dentro da interface. Página `pages/3_Leitor_de_achados.py` e módulo `src/leitor_achados.py`.
+- **Escolhas:** só as colunas de acompanhamento (Situação, Responsável, Observações) são editáveis, para a planilha não divergir do relatório técnico; a gravação vai para o `achados.csv` da execução, e o `relatorio.json` não é alterado. Lê UTF-8 com BOM e também Windows-1252, com `;` ou `,` (CSV salvo pelo Excel). Valores de Situação sugeridos: a verificar, confirmado, falso positivo, corrigido, risco aceito.
+- **Verificação:** `tests/test_leitor_achados.py` (8 testes, incluindo a página com `AppTest`); suíte completa 267 passed.
+
+## 2026-11-19 · Modelo principal e modelo reserva
+- **Pedido do autor:** usar a mesma configuração de outro projeto: principal `gemini-3.5-flash-lite`, secundário `gemini-3.1-flash-lite`. Antes havia um modelo só (`gemini-3.5-flash`), que repetia no 503 e desistia em 429/504.
+- **Feito:** variável opcional `GEMINI_MODEL_RESERVA`; `cliente_reserva()` cria o mesmo provedor com o outro modelo. `interpretar(..., reserva=)` manda o prompt para a reserva quando o principal falha por qualquer motivo; com reserva, o principal não espera em 503. O campo opcional `Interpretacao.falha_modelo_principal` registra o erro do principal, e `modelo` passa a ser o que respondeu (aparece na interface, no JSON e no CSV). Cada modelo tem o seu cache, para uma resposta da reserva nunca ser atribuída ao principal.
+- **Fora do escopo:** `tools/revisao_ia.py` (revisão #15) continua com um modelo só, para não misturar modelos na avaliação; `tools/piloto_ia_v2.py` também não usa reserva.
+- **Verificação:** `tests/test_modelo_reserva.py` (7 testes, modelos simulados); suíte completa 275 passed. **Não testado com a API real.**
+
+## 2026-11-19 · Relatórios orientados a "o que corrigir"
+- **Problema (relato do autor):** depois de rodar o scanner e a IA, era difícil achar nos relatórios o que corrigir. A IA já estava nos dois, mas no CSV ficava entre a 19ª e a 21ª de 24 colunas e, no JSON, só na linha ~400, separada dos achados (ligada por ID) e misturada ao prompt e à resposta bruta.
+- **Feito:** (1) seção `plano_de_correcao` no topo do JSON exportado (modelo `ItemCorrecao`, campo opcional; fora do prompt v1 e descartada ao reabrir, pois é derivada); sem IA, usa a orientação fixa da regra. Só nas exportações da interface (com IA ou código): a linha de comando e o Benchmark continuam iguais. (2) `COLUNAS_ACHADOS` reordenado: correção logo depois do código, detalhes técnicos no fim; nomes iguais, então planilhas antigas continuam abrindo no Leitor de achados. (3) `salvar_execucao` passa a manter a triagem (Situação, Responsável, Observações) ao regravar uma execução.
+- A execução real de 19/11 (`20261119T132615`, 11 achados, IA pela reserva `gemini-3.1-flash-lite` após 503 no principal) foi regravada no formato novo, sem nova requisição.
+- **Verificação:** suíte completa, 281 passed.

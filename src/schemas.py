@@ -58,6 +58,24 @@ class Cobertura(Modelo):
     erro_interno: int = 0
 
 
+class ItemCorrecao(Modelo):
+    """Um achado em forma de tarefa: onde está, o código atual, o que fazer e o código sugerido. Derivado dos
+    achados, da orientação fixa da regra e da IA; só existe nos relatórios exportados."""
+
+    id_achado: str
+    vulnerabilidade: str
+    arquivo: str
+    linha: int
+    codigo_atual: str
+    por_que: str
+    o_que_fazer: str  # resumo da IA ou, sem IA, a orientação fixa da regra
+    codigo_corrigido: str | None = None  # sugestão da IA, NÃO verificada
+    substitui_linhas: str | None = None  # "8 a 9"
+    explicacao_ia: str | None = None
+    orientacao_da_regra: str
+    origem_da_sugestao: str  # "IA (<modelo>), não verificada" | "orientação fixa da regra"
+
+
 class RelatorioExecucao(Modelo):
     """Relatório técnico de uma execução (os "logs" que a IA interpreta)."""
 
@@ -66,6 +84,9 @@ class RelatorioExecucao(Modelo):
     versao_scanner: str
     versoes_regras: list[str]
     entrada: str
+    # O que corrigir, um item por achado, logo no topo para leitura humana (19/11/2026). Só nos relatórios
+    # exportados pela interface (com IA ou código); None nos demais. Nunca vai para a IA.
+    plano_de_correcao: list[ItemCorrecao] | None = None
     arquivos: list[RelatorioArquivo]
     cobertura: Cobertura
     limitacoes_gerais: list[str] = [
@@ -75,6 +96,9 @@ class RelatorioExecucao(Modelo):
     # Explicação e correção da IA, quando pedidas (#55). Só preenchido na exportação: os achados acima nunca
     # são alterados pela IA. Ausente/None em relatórios antigos e em execuções sem IA.
     interpretacao_ia: Interpretacao | None = None
+    # Código-fonte analisado ({arquivo: texto}), para reabrir o relatório com o trecho e o diff da correção da IA.
+    # Só preenchido na exportação e na gravação automática (resultados/execucoes/); nunca vai para a IA.
+    codigos_fonte: dict[str, str] | None = None
 
 
 class Explicacao(Modelo):
@@ -109,6 +133,9 @@ class Interpretacao(Modelo):
     # "v1": prompt original (SQL Injection, só explicação; usado na revisão da IA, #15).
     # "v2": 11 regras, com trecho do código e código corrigido (#46). Gravações antigas são v1.
     versao_prompt: str = "v1"
+    # Modelo reserva (GEMINI_MODEL_RESERVA, 19/11/2026): quando o principal falha e a reserva responde, `modelo` é o
+    # da reserva e aqui fica "<modelo principal>: <erro>". None quando o principal respondeu ou não há reserva.
+    falha_modelo_principal: str | None = None
 
 
 RelatorioExecucao.model_rebuild()  # resolve a referência a Interpretacao, definida depois

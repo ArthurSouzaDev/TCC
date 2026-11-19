@@ -48,6 +48,8 @@ def test_f5_nao_gasta_outra_requisicao(monkeypatch, tmp_path):
     monkeypatch.setitem(llm.PROVEDORES, "falso", Falso)
     monkeypatch.setenv("LLM_PROVIDER", "falso")
     monkeypatch.setenv("LLM_CACHE_DIR", str(tmp_path))
+    monkeypatch.setenv("EXECUCOES_DIR", str(tmp_path / "execucoes"))
+    monkeypatch.setenv("GEMINI_MODEL_RESERVA", "")  # independe do .env da máquina
     for sessao in range(2):  # a segunda sessão simula o F5
         at = AppTest.from_file("../app.py", default_timeout=30).run()
         _botao(at, "Executar scanner").click().run()
@@ -65,6 +67,8 @@ def test_codigo_corrigido_pela_ia_aparece_como_diff(monkeypatch, tmp_path):
     from src import llm
 
     monkeypatch.setenv("LLM_CACHE_DIR", str(tmp_path))
+    monkeypatch.setenv("EXECUCOES_DIR", str(tmp_path / "execucoes"))
+    monkeypatch.setenv("GEMINI_MODEL_RESERVA", "")  # independe do .env da máquina
 
     class Falso:
         nome, modelo = "falso", "falso-1"
@@ -86,6 +90,18 @@ def test_codigo_corrigido_pela_ia_aparece_como_diff(monkeypatch, tmp_path):
     diffs = [c.value for c in at.code if c.language == "diff"]
     assert diffs and "+        PreparedStatement ps" in diffs[0] and '-        stmt.executeQuery(sql);' in diffs[0]
     assert any("não verificada" in m.value for m in at.markdown)
+
+    # gravação automática (18/11): a execução fica salva com o código e reabre, em outra sessão, com o mesmo diff
+    salvos = list((tmp_path / "execucoes").glob("*/relatorio.json"))
+    assert len(salvos) == 1 and (salvos[0].parent / "achados.csv").exists()
+    assert any("Salvo automaticamente" in c.value for c in at.caption)
+    at = AppTest.from_file("../app.py", default_timeout=30).run()
+    at.radio[0].set_value("Abrir relatório salvo").run()
+    next(s for s in at.selectbox if s.label.startswith("Execuções salvas")).select_index(0).run()
+    assert not at.exception
+    assert any("código-fonte incluído" in c.value for c in at.caption)
+    diffs2 = [c.value for c in at.code if c.language == "diff"]
+    assert diffs2 == diffs
 
 
 def test_atalhos_de_regras_e_revisao_dedicada():

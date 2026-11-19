@@ -81,13 +81,15 @@ def analisar_textos(arquivos: dict[str, str], regras: list[str] | None = None) -
     return rel.model_copy(update={"arquivos": arquivos_rel, "entrada": entrada})
 
 
-def abrir_relatorio_salvo(dados: bytes) -> tuple[RelatorioExecucao, Interpretacao | None]:
-    """Relatório JSON baixado na interface -> (relatório sem o campo da IA, interpretação da IA ou None). #55
+def abrir_relatorio_salvo(dados: bytes) -> tuple[RelatorioExecucao, Interpretacao | None, dict[str, str]]:
+    """Relatório JSON salvo pela interface -> (relatório sem os campos de exportação, interpretação da IA ou None,
+    código-fonte {arquivo: texto}). #55
 
-    Relatórios antigos, sem `interpretacao_ia`, também são aceitos. Levanta EntradaInvalida se não for um
-    relatório deste scanner."""
+    Relatórios antigos, sem `interpretacao_ia` ou sem `codigos_fonte`, também são aceitos (código vazio).
+    Levanta EntradaInvalida se não for um relatório deste scanner."""
     try:
         carregado = RelatorioExecucao.model_validate_json(dados)
     except (ValidationError, ValueError) as e:
         raise EntradaInvalida(f"não é um relatório deste scanner ({str(e).splitlines()[0][:120]})") from e
-    return carregado.model_copy(update={"interpretacao_ia": None}), carregado.interpretacao_ia
+    rel = carregado.model_copy(update={"interpretacao_ia": None, "codigos_fonte": None, "plano_de_correcao": None})
+    return rel, carregado.interpretacao_ia, dict(carregado.codigos_fonte or {})
