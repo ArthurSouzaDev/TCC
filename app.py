@@ -10,10 +10,12 @@ from src.cache_ia import com_cache
 from src.config import carregar_env
 from src.correcao import aplicar, diff
 from src.entrada import EntradaInvalida, abrir_relatorio_salvo, adicionar, analisar_textos, ler_zip
-from src.interpretador_ia import cliente_do_provedor, interpretar, mensagem_para_pessoa
+from src.leitor_achados import data_legivel
+from src.interpretador_ia import cliente_do_provedor, cliente_reserva, interpretar, mensagem_para_pessoa
 from src.llm import ia_desligada
 from src.regras import REGRAS
-from src.relatorio import com_ia, exportar_csv, exportar_csv_achados, linhas_achados, linhas_arquivos
+from src.relatorio import (com_ia, exportar_csv, exportar_csv_achados, linhas_achados, linhas_arquivos,
+                           listar_execucoes, salvar_execucao)
 from src.visualizacao import DESCRICAO, TIPO, trecho_texto
 
 carregar_env()
@@ -60,24 +62,40 @@ elif origem == "Enviar arquivos":
                 st.error(f"{up.name}: {e}")
         else:
             adicionar(arquivos, up.name, up.getvalue().decode("utf-8", "replace"))
-else:  # reabrir um relatório baixado desta interface, com a explicação da IA, sem nova requisição (#55)
-    salvo = st.file_uploader("Relatório JSON baixado nesta interface (botão \"Relatório completo (JSON)\")",
-                             type=["json"])
+else:  # reabrir um relatório salvo, com a explicação da IA e o código, sem nova requisição (#55)
+    salvas = listar_execucoes()
+    escolhida = st.selectbox(
+        f"Execuções salvas automaticamente nesta máquina ({len(salvas)})", salvas, index=None,
+        format_func=lambda s: f"{data_legivel(s['iniciado_em'])} · {s['entrada']} · {s['achados']} achado(s) · " +
+                              (f"IA: {s['modelo']}" if s["modelo"] else "sem IA"),
+        placeholder="Escolha uma execução" if salvas else "Nenhuma ainda: são salvas ao pedir a explicação da IA",
+        disabled=not salvas)
+    salvo = st.file_uploader("Ou envie um relatório JSON baixado nesta interface (botão \"Relatório completo "
+                             "(JSON)\")", type=["json"])
     if salvo is not None:
+        nome, dados, marca = salvo.name, salvo.getvalue(), (salvo.name, salvo.size)
+    elif escolhida is not None:
+        caminho = escolhida["caminho"]
+        nome, dados, marca = caminho.parent.name, caminho.read_bytes(), (str(caminho), caminho.stat().st_mtime)
+    else:
+        nome = dados = marca = None
+    if dados is not None:
         try:
-            carregado, ia = abrir_relatorio_salvo(salvo.getvalue())
+            carregado, ia, cod = abrir_relatorio_salvo(dados)
         except EntradaInvalida as e:
-            st.error(f"{salvo.name}: {e}")
+            st.error(f"{nome}: {e}")
         else:
-            marca = (salvo.name, salvo.size)
             if st.session_state.get("rel_salvo") != marca:  # carrega uma vez; não desfaz o que vier depois
                 st.session_state["rel"], st.session_state["interp"] = carregado, ia
-                st.session_state["rel_codigos"] = {}
+                st.session_state["rel_codigos"] = cod
                 st.session_state["rel_salvo"] = marca
+                st.session_state.pop("interp_pasta", None)
             st.caption(f"Relatório de {carregado.iniciado_em} · {carregado.cobertura.total} arquivo(s) · " +
                        (f"explicação da IA incluída ({ia.modelo}, {len(ia.explicacoes)} achado(s))" if ia
                         else "sem explicação da IA") +
-                       ". O código-fonte não fica no JSON: o trecho e o diff não aparecem, só o código corrigido.")
+                       (" · código-fonte incluído: o trecho e o diff da correção aparecem." if cod else
+                        ". Relatório sem o código-fonte (gravado antes de 18/11/2026): o trecho e o diff não "
+                        "aparecem, só o código corrigido."))
 if arquivos:
     linhas_total = sum(len(c.splitlines()) for c in arquivos.values())
     st.caption(f"**{len(arquivos)} arquivo(s)** · {linhas_total} linhas no total")
@@ -171,18 +189,38 @@ if rel:
             try:
                 cliente, modelo = cliente_do_provedor()
                 cliente = com_cache(cliente, modelo)  # mesmo código e modelo: reaproveita a resposta (#55)
+                reserva = cliente_reserva()  # GEMINI_MODEL_RESERVA: usado só se o principal falhar
+                if reserva:
+                    reserva = (com_cache(reserva[0], reserva[1]), reserva[1])  # cache próprio de cada modelo
                 with st.spinner("Consultando a IA (pode levar 1 a 2 minutos)..."):
-                    st.session_state["interp"] = interp = interpretar(rel, cliente, modelo, codigos=codigos)
-                st.session_state["interp_cache"] = cliente.do_cache
+                    st.session_state["interp"] = interp = interpretar(rel, cliente, modelo, codigos=codigos,
+                                                                      reserva=reserva)
+                usado = reserva[0] if reserva and interp.falha_modelo_principal else cliente
+                st.session_state["interp_cache"] = usado.do_cache
+                st.session_state.pop("interp_pasta", None)
+                if interp.status != "falha":  # guarda para consultar depois, com o código-fonte
+                    try:
+                        st.session_state["interp_pasta"] = salvar_execucao(rel, interp, codigos)
+                    except OSError as e:
+                        ia2.warning(f"A explicação não pôde ser salva em disco ({e}). Baixe o JSON abaixo.")
             except Exception as e:  # modo sem API: o relatório continua disponível
                 ia2.warning(f"IA indisponível ({e}). O relatório técnico continua válido.")
         if interp and interp.status == "falha":
-            ia2.warning(f"{mensagem_para_pessoa(interp.erro)} O relatório técnico continua válido.")
+            ia2.warning(("Os dois modelos falharam (principal e reserva). " if interp.falha_modelo_principal else "")
+                        + f"{mensagem_para_pessoa(interp.erro)} O relatório técnico continua válido.")
         elif interp:
+            if interp.falha_modelo_principal:
+                principal, _, motivo = interp.falha_modelo_principal.partition(": ")
+                ia2.info(f"O modelo principal (`{principal}`) não respondeu "
+                         f"({mensagem_para_pessoa(motivo).split('(')[0].strip().rstrip('.')}). "
+                         f"A resposta veio do modelo reserva, `{interp.modelo}`.")
             ia2.caption(f"Explicações de `{interp.modelo}` em cada achado, em azul. A IA não cria nem altera achados." +
                         (" Resposta reaproveitada do cache local: nenhuma requisição gasta."
                          if st.session_state.get("interp_cache") else "") +
-                        " Para guardar, baixe o **Relatório completo (JSON)** abaixo: ele leva a explicação.")
+                        (f" Salvo automaticamente em `{st.session_state['interp_pasta'].as_posix()}` (JSON com "
+                         "o código-fonte e CSVs); reabra em \"Abrir relatório salvo\"."
+                         if st.session_state.get("interp_pasta") else
+                         " Para guardar, baixe o **Relatório completo (JSON)** abaixo: ele leva a explicação."))
     explic = {e.id_achado: e for e in interp.explicacoes} if interp else {}
 
     filtro = None
@@ -273,9 +311,10 @@ if rel:
     e1.download_button("Relatório completo (CSV)", csv_completo, "relatorio.csv", "text/csv", type="primary",
                        help="Tudo o que está no JSON, em seções: resumo da execução, arquivos, achados (com código, "
                             "o que significa e como corrigir), limitações e, se pedida, a explicação da IA.")
-    e2.download_button("Relatório completo (JSON)", com_ia(rel, interp).model_dump_json(indent=2), "relatorio.json",
-                       "application/json",
-                       help="Relatório técnico e, se pedida, a explicação e o código corrigido da IA (campo "
-                            "interpretacao_ia). Pode ser reaberto em \"Abrir relatório salvo\", sem nova requisição.")
+    e2.download_button("Relatório completo (JSON)", com_ia(rel, interp, codigos).model_dump_json(indent=2),
+                       "relatorio.json", "application/json",
+                       help="Relatório técnico, o código-fonte analisado (campo codigos_fonte) e, se pedida, a "
+                            "explicação e o código corrigido da IA (campo interpretacao_ia). Pode ser reaberto em "
+                            "\"Abrir relatório salvo\", sem nova requisição, com o trecho e o diff da correção.")
     e3.download_button("Só achados, para triagem (CSV)", csv_achados, "achados.csv", "text/csv",
                        help="Uma tabela simples, um achado por linha, boa para filtrar e marcar Situação/Responsável.")

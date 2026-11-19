@@ -245,6 +245,7 @@ $env:ATUALIZAR_REFERENCIA = "1"; .venv\Scripts\python.exe -m pytest tests/test_c
    ```
    GEMINI_API_KEY=sua_chave_aqui
    GEMINI_MODEL=nome_do_modelo
+   GEMINI_MODEL_RESERVA=nome_do_modelo_reserva   # opcional
    ```
 3. O `.env` está no `.gitignore`: **nunca** o envie ao Git nem o cole em relatórios.
 
@@ -267,7 +268,7 @@ O código de autorização vale uma vez e por poucos minutos; ele não é uma ch
 
 Outros provedores (Claude, modelo local) podem ser acrescentados em `src/llm.py` sem mudar o interpretador nem a interface; nenhum foi implementado ainda. `tools/revisao_ia.py` usa sempre o Gemini, para não misturar modelos na revisão da IA.
 
-Modelo: **use `GEMINI_MODEL=gemini-3.5-flash`** (modelo final do projeto, decidido em 12/11/2026; ver `docs/decisoes.md`). Com ele foram geradas 15 explicações reais na revisão da IA. O `gemini-3.8-flash` respondeu 503 nas três tentativas feitas em 03/11/2026.
+Modelos (desde 19/11/2026): **principal `GEMINI_MODEL=gemini-3.5-flash-lite`** e **reserva `GEMINI_MODEL_RESERVA=gemini-3.1-flash-lite`**. Se o principal falhar (sobrecarga 503, cota 429, prazo 504 ou resposta fora do formato), o mesmo pedido vai na hora para a reserva, sem as esperas de 10 s e 30 s; a interface avisa, e a interpretação grava o modelo que respondeu (`modelo`) e o erro do principal (`falha_modelo_principal`). Cada modelo tem o seu cache. Deixar `GEMINI_MODEL_RESERVA` vazio desliga a reserva. As 15 explicações da revisão da IA (#15) foram geradas com o `gemini-3.5-flash` (decisão de 12/11/2026); `tools/revisao_ia.py` não usa reserva, para não misturar modelos. O `gemini-3.8-flash` respondeu 503 nas três tentativas feitas em 03/11/2026.
 
 A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto "free" sem permissão gerou 403 durante o desenvolvimento.
 
@@ -328,9 +329,11 @@ O navegador abre em `http://localhost:8501`. Para encerrar, `Ctrl+C` no terminal
 | **Aba Limitações** | Trechos que o scanner não conseguiu analisar (linha, regra, motivo). |
 | **Aba JSON** | O relatório técnico completo, navegável (setas abrem e fecham cada parte). |
 | **Relatório completo (CSV) / Relatório completo (JSON) / Só achados, para triagem (CSV)** | O CSV completo tem tudo o que está no JSON, em seções; o de triagem é uma tabela simples de achados (ver 3.5). Os três incluem a explicação e o código corrigido da IA, se ela foi pedida. No JSON, ficam no campo `interpretacao_ia` (desde 16/11/2026, #55; antes havia um botão "Explicação JSON" separado). |
-| **Abrir relatório salvo** (origem, no passo 1) | Reabre um `relatorio.json` baixado da interface: mostra os achados e a explicação da IA **sem nova requisição**, e permite baixar os CSVs de novo. O JSON não guarda o código-fonte, então o trecho e o diff não aparecem; o código corrigido aparece sozinho. |
+| **Abrir relatório salvo** (origem, no passo 1) | Lista as execuções **salvas automaticamente** e também aceita um `relatorio.json` baixado da interface. Mostra os achados, a explicação da IA e o diff do código corrigido **sem nova requisição**, e permite baixar os CSVs de novo. Relatórios gravados antes de 18/11/2026 não têm o código-fonte: neles o trecho e o diff não aparecem, só o código corrigido. |
+| **O que corrigir** | No `relatorio.json` exportado pela interface, a seção `plano_de_correcao` vem **no topo**: um item por achado com arquivo, linha, código atual, o que fazer, código corrigido pela IA (e as linhas que ele substitui), explicação e de onde veio a sugestão (IA, não verificada, ou orientação fixa da regra). No `achados.csv`, as colunas de correção vêm logo depois do código: ID, Vulnerabilidade, Arquivo, Linha, Código na linha, Por que foi sinalizado, Correção sugerida pela IA, Código corrigido pela IA, Explicação da IA, Como corrigir, Situação…; os detalhes técnicos ficam no fim. |
+| **Gravação automática** | Cada vez que a explicação da IA é gerada (sem falha), a interface grava `resultados/execucoes/<execucao_id>/` com `relatorio.json` (relatório, IA e código-fonte, campo `codigos_fonte`), `relatorio.csv` e `achados.csv`. Pedir a explicação de novo na mesma execução substitui a gravação. A pasta contém o código analisado e fica **fora do Git**; para mudar o lugar, use `EXECUCOES_DIR` no `.env`. |
 
-**Recarregar a página (F5) apaga o resultado da tela.** Para não gastar outra requisição: (a) baixe o **Relatório completo (JSON)** e reabra-o em "Abrir relatório salvo"; ou (b) analise o mesmo código de novo e peça a explicação: a resposta é reaproveitada do **cache local** (`resultados/tmp/cache_ia/`, fora do Git) quando o código, as regras e o modelo são os mesmos. Para limpar o cache, apague a pasta; para mudar o lugar, use `LLM_CACHE_DIR` no `.env`.
+**Recarregar a página (F5) apaga o resultado da tela.** Para não gastar outra requisição: (a) escolha a execução em "Abrir relatório salvo" (gravada automaticamente) ou reabra lá o **Relatório completo (JSON)** baixado; ou (b) analise o mesmo código de novo e peça a explicação: a resposta é reaproveitada do **cache local** (`resultados/tmp/cache_ia/`, fora do Git) quando o código, as regras e o modelo são os mesmos. Para limpar o cache, apague a pasta; para mudar o lugar, use `LLM_CACHE_DIR` no `.env`.
 
 ### 6.2 Roteiro rápido para testar
 
@@ -364,6 +367,20 @@ O `avaliacao_humana.csv` **não é apagado** quando `tools/revisao_ia.py` roda d
 Lê os `metricas.json` e `analise_erros.md` de `resultados/` (não roda nada). Mostra a faixa de cobertura das regras de padrão e de fluxo, um gráfico de cobertura na avaliação final por regra, a tabela completa com filtros (regras, fase, versões descartadas) e o `analise_erros.md` da execução escolhida.
 
 ---
+
+### 6.5 Página "Leitor de achados" (menu lateral)
+
+Abre a planilha de triagem `achados.csv` de uma **execução salva** (lista de `resultados/execucoes/`) ou de um arquivo enviado (também um que já foi aberto e salvo no Excel). Não roda o scanner nem a IA.
+
+| Parte | O que faz |
+|---|---|
+| **1. Qual análise revisar** | A análise salva mais recente abre sozinha; dá para escolher outra ou enviar um `achados.csv`. |
+| **Visão geral** | Problemas encontrados, quantos já foram revisados (com barra de progresso), quantos têm correção da IA e arquivos afetados. |
+| **2. Filtros** | Tipo de problema, arquivo, situação, busca de texto e "Mostrar só os que faltam revisar". |
+| **Aba Um a um** | Um problema por vez (◀ ▶): o que foi encontrado, por que é um risco, **código atual ao lado da correção sugerida pela IA** (ou da orientação fixa, sem IA), explicação da IA e, recolhidos, os detalhes técnicos (regra, CWE, OWASP, caminho do dado). Embaixo, a decisão: Situação (🟡 a verificar, 🔴 confirmado, ⚪ falso positivo, 🟢 corrigido, 🔵 risco aceito), Responsável e Observações; *Salvar e ir para o próximo* agiliza a triagem. |
+| **Aba Lista completa** | Tabela só de leitura com a situação de cada problema. |
+| **Aba Resumo em gráficos** | Problemas por tipo e por situação. |
+| **Guardar** | Em análises salvas, cada decisão é gravada na hora no `achados.csv` da execução (o `relatorio.json` não muda). Em planilha enviada, as decisões ficam na sessão: use *Baixar planilha com a triagem*. |
 
 ## 7. Avaliação no OWASP Benchmark
 

@@ -13,6 +13,7 @@ Duas versões de prompt (gravada em `Interpretacao.versao_prompt`):
 from __future__ import annotations
 
 import json
+import os
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -122,8 +123,8 @@ def _prompt_v2(rel: RelatorioExecucao, trechos: dict[str, tuple[int, int, str]])
 def montar_prompt(rel: RelatorioExecucao, versao: str = "v1", codigos: dict[str, str] | None = None) -> str:
     """v1 (padrão desta função, por compatibilidade): idêntico ao original. v2: achados + trechos de código."""
     if versao == "v1":
-        # sem o campo interpretacao_ia (#55): o texto do v1 fica idêntico ao usado na revisão (#15)
-        corpo = rel.model_dump_json(indent=2, exclude={"interpretacao_ia"})
+        # sem os campos de exportação (#55): o texto do v1 fica idêntico ao usado na revisão (#15)
+        corpo = rel.model_dump_json(indent=2, exclude={"interpretacao_ia", "codigos_fonte", "plano_de_correcao"})
         return f"{INSTRUCAO}\n\nRELATÓRIO:\n{corpo}"
     if versao == "v2":
         return _prompt_v2(rel, _trechos(rel, codigos))
@@ -142,29 +143,10 @@ def _validar_codigo(ex: Explicacao, limites: tuple[int, int, str] | None) -> str
     return None
 
 
-def interpretar(
-    rel: RelatorioExecucao,
-    cliente: Cliente,
-    modelo: str = "?",
-    tentativas: int = 2,
-    espera_s: float = 1.0,
-    esperas_sobrecarga: tuple[float, ...] = ESPERAS_SOBRECARGA_S,
-    versao_prompt: str = "v2",
-    codigos: dict[str, str] | None = None,
-) -> Interpretacao:
-    """Nunca levanta exceção por falha da API: devolve status 'falha' e o relatório segue válido.
-
-    `codigos` (arquivo -> texto) é usado no v2 quando o arquivo não está mais no disco (ex.: interface).
-    `tentativas` vale para erros comuns; um 503 (servidor sobrecarregado) ganha uma tentativa extra para cada
-    espera de `esperas_sobrecarga`. 429 e 504 não são repetidos."""
-    trechos = _trechos(rel, codigos) if versao_prompt == "v2" else {}
-    prompt = _prompt_v2(rel, trechos) if versao_prompt == "v2" else montar_prompt(rel, versao_prompt)
-    ids = {a.id for arq in rel.arquivos for a in arq.achados}
-    if not ids:
-        return Interpretacao(status="ok", modelo=modelo, prompt=prompt, versao_prompt=versao_prompt)
-
-    inicio = time.monotonic()
-    bruta, erro, feitas, comuns, sobrecargas = "", None, 0, 0, 0
+def _chamar(cliente: Cliente, prompt: str, tentativas: int, espera_s: float,
+            esperas_sobrecarga: tuple[float, ...]) -> tuple[str, RespostaIA | None, str | None, int]:
+    """Chama um modelo com as regras de nova tentativa. Devolve (saída bruta, resposta válida, erro, chamadas)."""
+    bruta, erro, feitas, comuns, sobrecargas, resposta = "", None, 0, 0, 0, None
     while True:
         feitas += 1
         try:
@@ -188,10 +170,49 @@ def interpretar(
         if comuns >= tentativas:
             break
         time.sleep(espera_s)
+    return bruta, resposta, erro, feitas
+
+
+def interpretar(
+    rel: RelatorioExecucao,
+    cliente: Cliente,
+    modelo: str = "?",
+    tentativas: int = 2,
+    espera_s: float = 1.0,
+    esperas_sobrecarga: tuple[float, ...] = ESPERAS_SOBRECARGA_S,
+    versao_prompt: str = "v2",
+    codigos: dict[str, str] | None = None,
+    reserva: tuple[Cliente, str] | None = None,
+) -> Interpretacao:
+    """Nunca levanta exceção por falha da API: devolve status 'falha' e o relatório segue válido.
+
+    `codigos` (arquivo -> texto) é usado no v2 quando o arquivo não está mais no disco (ex.: interface).
+    `tentativas` vale para erros comuns; um 503 (servidor sobrecarregado) ganha uma tentativa extra para cada
+    espera de `esperas_sobrecarga`. 429 e 504 não são repetidos.
+
+    `reserva` = (cliente, modelo) do modelo secundário (GEMINI_MODEL_RESERVA). Se o principal falhar por qualquer
+    motivo, o mesmo prompt vai para a reserva; com reserva, o principal não espera em 503 (a reserva é a
+    alternativa mais rápida). `modelo` da interpretação passa a ser o que respondeu, e o erro do principal fica
+    em `falha_modelo_principal`."""
+    trechos = _trechos(rel, codigos) if versao_prompt == "v2" else {}
+    prompt = _prompt_v2(rel, trechos) if versao_prompt == "v2" else montar_prompt(rel, versao_prompt)
+    ids = {a.id for arq in rel.arquivos for a in arq.achados}
+    if not ids:
+        return Interpretacao(status="ok", modelo=modelo, prompt=prompt, versao_prompt=versao_prompt)
+
+    inicio = time.monotonic()
+    bruta, resposta, erro, feitas = _chamar(cliente, prompt, tentativas, espera_s,
+                                            esperas_sobrecarga if reserva is None else ())
+    falha_principal = None
+    if erro is not None and reserva is not None:
+        falha_principal = f"{modelo}: {erro}"
+        cliente, modelo = reserva
+        bruta, resposta, erro, mais = _chamar(cliente, prompt, tentativas, espera_s, esperas_sobrecarga)
+        feitas += mais
     tempo = round(time.monotonic() - inicio, 3)
 
     base = dict(modelo=modelo, tempo_s=tempo, tentativas=feitas, prompt=prompt, saida_bruta=bruta,
-                versao_prompt=versao_prompt)
+                versao_prompt=versao_prompt, falha_modelo_principal=falha_principal)
     if erro is not None:
         return Interpretacao(status="falha", erro=erro, **base)
 
@@ -252,10 +273,24 @@ def cliente_do_provedor(provedor: LlmProvider | None = None, schema: dict | None
     return como_cliente(provedor, schema), provedor.modelo
 
 
+def cliente_reserva(provedor: LlmProvider | None = None, schema: dict | None = None) -> tuple[Cliente, str] | None:
+    """(cliente, modelo) do modelo secundário (GEMINI_MODEL_RESERVA), no mesmo provedor do principal; None se não
+    estiver configurado, se for igual ao principal ou se a IA estiver desligada."""
+    reserva = (os.environ.get("GEMINI_MODEL_RESERVA") or "").strip()
+    provedor = provedor or obter_provedor()
+    if not reserva or isinstance(provedor, DesligadoProvider) or reserva == provedor.modelo:
+        return None
+    try:
+        segundo = type(provedor)(modelo=reserva)
+    except TypeError:  # provedor que não aceita escolher o modelo: sem reserva
+        return None
+    return como_cliente(segundo, schema), reserva
+
+
 def cliente_gemini(timeout_s: float | None = None) -> tuple[Cliente, str]:
     """Cliente Gemini com o schema do prompt v1 (requer GEMINI_API_KEY e GEMINI_MODEL). Mantido para
     tools/revisao_ia.py: a revisão da IA (#15) usa sempre o Gemini e o prompt v1, qualquer que seja LLM_PROVIDER."""
     return cliente_do_provedor(GeminiProvider(timeout_s=timeout_s), SCHEMA_GEMINI)
 
 
-__all__ = ["interpretar", "mensagem_para_pessoa", "registrar", "cliente_gemini", "cliente_do_provedor", "montar_prompt", "json"]
+__all__ = ["interpretar", "mensagem_para_pessoa", "registrar", "cliente_gemini", "cliente_do_provedor", "cliente_reserva", "montar_prompt", "json"]

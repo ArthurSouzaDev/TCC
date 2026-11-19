@@ -44,8 +44,8 @@ def test_prompt_v1_nao_mudou():
     assert gravada["prompt"] == f"{INSTRUCAO}\n\nRELATÓRIO:\n{relatorio}", \
         "o prompt v1 não pode mudar: as explicações da revisão humana (#15) foram geradas com ele"
     rel = analisar_pasta(SQLI)
-    assert montar_prompt(rel) == f"{INSTRUCAO}\n\nRELATÓRIO:\n{rel.model_dump_json(indent=2, exclude={'interpretacao_ia'})}"
-    assert "interpretacao_ia" not in montar_prompt(rel)  # campo de #55 não entra no texto do v1
+    assert montar_prompt(rel) == f"{INSTRUCAO}\n\nRELATÓRIO:\n{rel.model_dump_json(indent=2, exclude={'interpretacao_ia', 'codigos_fonte', 'plano_de_correcao'})}"
+    assert "interpretacao_ia" not in montar_prompt(rel) and "codigos_fonte" not in montar_prompt(rel)  # campos de exportação fora do v1
 
 
 def test_v1_descarta_codigo_e_registra_versao():

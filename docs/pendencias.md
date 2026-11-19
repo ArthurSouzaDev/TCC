@@ -29,7 +29,7 @@ Itens que o orientador pediu na reunião de 14/11 ou que bloqueiam outros:
 |---|---|---|---|---|
 | 1 | Testar "Abrir relatório salvo" no navegador (PR #56 mergeada em 18/11) | #55 | A | Falta o teste do autor no navegador |
 | 2 | Revisão humana dos artefatos na análise geral (aprovada pelo orientador) | #48 | D | Não iniciado |
-| 3 | Melhorar a análise e a apresentação dos dados do Benchmark (pedido do orientador) | #49 | D | Não iniciado; Benchmark não está clonado nesta máquina |
+| 3 | Melhorar a análise e a apresentação dos dados do Benchmark (pedido do orientador) | #49 | D | Não iniciado; Benchmark clonado em 18/11 |
 | 4 | "Melhorar a apresentação do projeto" e "outros detalhes" (pedido do orientador, sem detalhe) | #11 | A, O | Definir com o orientador o que entra |
 | 5 | Decidir o JDK para o ciclo corrigir → verificar | #50 | A | Decisão adiada pelo autor |
 | 6 | Cota da IA estável para a demonstração | #25 | A | Chave gratuita funcionando; créditos do Google Cloud em pesquisa |
@@ -68,7 +68,8 @@ O ciclo **corrigir → verificar** (#50) aplica a correção da IA numa cópia, 
 - [ ] **Cota:** chave gratuita com 20 requisições/dia e 5/minuto. Um pedido de explicação com o prompt v2 leva de 1 a 2 minutos. Alternativa em configuração: créditos do Google Cloud (provedor `vertex`, ainda **não validado**: falta `gcloud` e login). Issue **#25**.
 - [ ] **Revisão humana das explicações:** 15 de 20 geradas (prompt v1); faltam 5 (casos 02, 09, 12, 18 e 19) e **a classificação humana de todas** (fidelidade, correção técnica, informação inventada, clareza). Issue **#15**.
 - [ ] **Revisão humana do código corrigido** (prompt v2): nenhuma correção foi revisada por uma pessoa. Entra na fase **#48**.
-- [x] **Modelo no `.env`:** `GEMINI_MODEL=gemini-3.5-flash` (conferido em 18/11 no `.env` da pasta principal).
+- [x] **Modelo no `.env`:** desde 19/11, `GEMINI_MODEL=gemini-3.5-flash-lite` e `GEMINI_MODEL_RESERVA=gemini-3.1-flash-lite` (alinhado ao outro projeto do autor).
+- [ ] **Testar a reserva com a API real:** só foi verificada com modelos simulados; confirmar que os dois nomes de modelo são aceitos pela chave.
 - [ ] **Sobrecarga do Google (503/504):** em 18/11 até um pedido mínimo falhou em 4 modelos. Há nova tentativa com espera (10 s e 30 s) em 503, mas não há solução do nosso lado; na banca, usar o cache ou "Abrir relatório salvo".
 - [ ] **Causa do travamento com schema** (504 com schema estruturado no v2): contornado sem schema; a causa exata não foi verificada.
 - [ ] **Por que a cota cita `gemini-3.6-flash`** se a requisição usa `gemini-3.5-flash`: não apurado; não muda o resultado.
@@ -97,7 +98,7 @@ O ciclo **corrigir → verificar** (#50) aplica a correção da IA numa cópia, 
 - [ ] **Cobertura baixa** das regras de fluxo (SQLI 2%, XSS e demais 0%): decidir como apresentar no texto, ou se o motor será ampliado (seção 2). Issue **#12**.
 - [ ] **Ajustes pós-piloto** de HASH001 e CMDI001 reduzem a independência dessas medições: registrar a posição do orientador. Issue **#22**.
 - [ ] **Reexecução da WEAKRAND001 na mesma amostra** (12/11, depois da correção do parser): confirmar com o orientador que é aceita. Não foi discutida na reunião de 14/11.
-- [ ] **Clonar o Benchmark nesta máquina** (`dados/benchmark/BenchmarkJava`, commit `1fa16b8`), necessário para a fase #49 e para a página de revisão.
+- [x] **Clonar o Benchmark nesta máquina** (`dados/benchmark/BenchmarkJava`, commit `1fa16b8`): feito em 18/11; os 21 arquivos da planilha de revisão foram encontrados.
 
 ---
 
