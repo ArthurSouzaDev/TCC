@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -25,7 +26,7 @@ from .llm import DesligadoProvider, GeminiProvider, IaDesligada, LlmProvider, co
 from .schemas import Explicacao, Interpretacao, RelatorioExecucao, RespostaIA
 
 Cliente = Callable[[str], str]  # recebe o prompt, devolve o JSON bruto
-VERSOES_PROMPT = ("v1", "v2")
+VERSOES_PROMPT = ("v1", "v2", "v3")
 MARGEM_TRECHO = 5
 # 503 UNAVAILABLE ("high demand"): sobrecarga temporária do Google, sem relação com o pedido. Em 18/11/2026 até um
 # pedido mínimo recebeu 503/504 em vários modelos. Vale esperar e repetir: uma espera por nova tentativa.
@@ -68,6 +69,30 @@ INSTRUCAO_V2 = (
 )
 
 
+# --- v3 (19/11/2026, auditoria das correções: prompt-correcao-vulnerabilidades.md) ---
+# O v2 continua aqui sem mudança, para os resultados gravados com ele (piloto de 16/11) serem reproduzíveis.
+INSTRUCAO_V3 = INSTRUCAO_V2.replace(
+    "4. Nunca escreva exploits",
+    "4. O codigo_corrigido precisa COMPILAR no Java 17 e rodar sem erro:\n"
+    "   a) use só a API padrão do Java (java.*, javax.*) e o que já existe no trecho; NÃO use bibliotecas "
+    "externas (ex.: OWASP Java Encoder, Apache Commons) nem classes que não existem (ex.: um VariableResolver "
+    "inventado). Se precisar de uma classe auxiliar, escreva-a dentro do próprio código (classe anônima ou lambda);\n"
+    "   b) em imports, liste o nome completo de cada classe fora de java.lang que o código novo usa "
+    "(ex.: \"java.security.SecureRandom\"); as que o arquivo já importa são ignoradas. Lista vazia se nenhuma;\n"
+    "   c) valores de request.getParameter(...) e de qualquer entrada podem ser null: verifique null (e vazio, "
+    "quando fizer sentido) ANTES de chamar qualquer método neles e rejeite o valor inválido (exceção ou retorno "
+    "seguro);\n"
+    "   d) validações falham fechadas: o que não passar na verificação é recusado;\n"
+    "   e) não repita chamadas com efeito colateral (ex.: cipher.doFinal, leitura de stream): chame uma vez e "
+    "guarde o resultado numa variável;\n"
+    "   f) siga a diretriz_de_correcao do achado, quando houver.\n"
+    "5. Nunca escreva exploits",
+).replace("5. Arquivos 'parcial'", "6. Arquivos 'parcial'").replace(
+    '"codigo_corrigido":"...","linha_inicio":8,"linha_fim":9}',
+    '"codigo_corrigido":"...","linha_inicio":8,"linha_fim":9,"imports":["java.security.SecureRandom"]}')
+assert INSTRUCAO_V3 != INSTRUCAO_V2 and "6. Arquivos" in INSTRUCAO_V3 and '"imports"' in INSTRUCAO_V3
+
+
 # Schema simples para a API (o do Pydantic tem additionalProperties, que o Gemini recusa).
 # A validação estrita continua sendo feita localmente com RespostaIA.
 SCHEMA_GEMINI = {
@@ -97,7 +122,8 @@ def _trechos(rel: RelatorioExecucao, codigos: dict[str, str] | None) -> dict[str
     return saida
 
 
-def _prompt_v2(rel: RelatorioExecucao, trechos: dict[str, tuple[int, int, str]]) -> str:
+def _prompt_v2(rel: RelatorioExecucao, trechos: dict[str, tuple[int, int, str]], versao: str = "v2") -> str:
+    """Prompt com achados e trechos. v3 = instrução do v3 e a diretriz de correção de cada regra."""
     from .regras import REGRAS
     from .regras.guia import GUIA
 
@@ -114,10 +140,13 @@ def _prompt_v2(rel: RelatorioExecucao, trechos: dict[str, tuple[int, int, str]])
                 "motivo_do_scanner": x.motivo, "orientacao_de_correcao": g.get("como_corrigir", ""),
                 "referencia": g.get("referencia", ""),
             }
+            if versao == "v3" and g.get("diretriz_ia"):
+                dados["diretriz_de_correcao"] = g["diretriz_ia"]
             cabecalho = f"TRECHO (linhas {ini} a {fim}):" if trecho else "TRECHO: (código indisponível)"
             blocos.append(f"ACHADO {x.id}\n{json.dumps(dados, ensure_ascii=False, indent=2)}\n"
                           f"{cabecalho}\n{trecho}")
-    return f"{INSTRUCAO_V2}\n\n" + "\n\n".join(blocos)
+    instrucao = INSTRUCAO_V3 if versao == "v3" else INSTRUCAO_V2
+    return f"{instrucao}\n\n" + "\n\n".join(blocos)
 
 
 def montar_prompt(rel: RelatorioExecucao, versao: str = "v1", codigos: dict[str, str] | None = None) -> str:
@@ -126,8 +155,8 @@ def montar_prompt(rel: RelatorioExecucao, versao: str = "v1", codigos: dict[str,
         # sem os campos de exportação (#55): o texto do v1 fica idêntico ao usado na revisão (#15)
         corpo = rel.model_dump_json(indent=2, exclude={"interpretacao_ia", "codigos_fonte", "plano_de_correcao"})
         return f"{INSTRUCAO}\n\nRELATÓRIO:\n{corpo}"
-    if versao == "v2":
-        return _prompt_v2(rel, _trechos(rel, codigos))
+    if versao in ("v2", "v3"):
+        return _prompt_v2(rel, _trechos(rel, codigos), versao)
     raise ValueError(f"versão de prompt desconhecida: {versao!r} (opções: {', '.join(VERSOES_PROMPT)})")
 
 
@@ -173,6 +202,32 @@ def _chamar(cliente: Cliente, prompt: str, tentativas: int, espera_s: float,
     return bruta, resposta, erro, feitas
 
 
+_IMPORT = re.compile(r"(static\s+)?[A-Za-z_]\w*(\.[A-Za-z_]\w*)+(\.\*)?")
+# pacotes da plataforma (JDK, Jakarta/Java EE, DOM/SAX): o resto é biblioteca que o projeto precisa declarar
+_PLATAFORMA = ("java.", "javax.", "jakarta.", "org.w3c.dom.", "org.xml.sax.")
+# nome qualificado de classe usado direto no código (ex.: org.owasp.encoder.Encode.forHtml)
+_QUALIFICADO = re.compile(r"\b((?:[a-z_]\w*\.){2,}[A-Z]\w*)")
+
+
+def _normalizar_imports(imports: list[str]) -> tuple[list[str], list[str]]:
+    """"import java.util.List;" -> "java.util.List". Devolve (válidos sem repetição, inválidos)."""
+    validos, invalidos = [], []
+    for bruto in imports:
+        i = bruto.strip().removeprefix("import").strip().rstrip(";").strip()
+        (validos if _IMPORT.fullmatch(i) else invalidos).append(i if _IMPORT.fullmatch(i) else bruto)
+    return list(dict.fromkeys(validos)), invalidos
+
+
+def _avisos_codigo(ex: Explicacao) -> list[str]:
+    """Sinais de que o código sugerido pode não compilar no projeto: dependência fora da plataforma Java."""
+    externos = [i.removeprefix("static ").strip() for i in ex.imports
+                if not i.removeprefix("static ").strip().startswith(_PLATAFORMA)]
+    externos += [q for q in _QUALIFICADO.findall(ex.codigo_corrigido or "") if not q.startswith(_PLATAFORMA)]
+    externos = list(dict.fromkeys(externos))
+    return [f"o código sugerido usa {', '.join(externos)}, fora da biblioteca padrão do Java: confirme que a "
+            "dependência existe no projeto (pom.xml) antes de usar"] if externos else []
+
+
 def interpretar(
     rel: RelatorioExecucao,
     cliente: Cliente,
@@ -180,7 +235,7 @@ def interpretar(
     tentativas: int = 2,
     espera_s: float = 1.0,
     esperas_sobrecarga: tuple[float, ...] = ESPERAS_SOBRECARGA_S,
-    versao_prompt: str = "v2",
+    versao_prompt: str = "v3",
     codigos: dict[str, str] | None = None,
     reserva: tuple[Cliente, str] | None = None,
 ) -> Interpretacao:
@@ -194,8 +249,9 @@ def interpretar(
     motivo, o mesmo prompt vai para a reserva; com reserva, o principal não espera em 503 (a reserva é a
     alternativa mais rápida). `modelo` da interpretação passa a ser o que respondeu, e o erro do principal fica
     em `falha_modelo_principal`."""
-    trechos = _trechos(rel, codigos) if versao_prompt == "v2" else {}
-    prompt = _prompt_v2(rel, trechos) if versao_prompt == "v2" else montar_prompt(rel, versao_prompt)
+    com_codigo = versao_prompt in ("v2", "v3")
+    trechos = _trechos(rel, codigos) if com_codigo else {}
+    prompt = _prompt_v2(rel, trechos, versao_prompt) if com_codigo else montar_prompt(rel, versao_prompt)
     ids = {a.id for arq in rel.arquivos for a in arq.achados}
     if not ids:
         return Interpretacao(status="ok", modelo=modelo, prompt=prompt, versao_prompt=versao_prompt)
@@ -218,6 +274,7 @@ def interpretar(
 
     aceitas: list[Explicacao] = []
     rejeitadas: list[str] = []
+    avisos: list[str] = []
     vistos: set[str] = set()
     for ex in resposta.explicacoes:
         if ex.id_achado not in ids:
@@ -230,16 +287,25 @@ def interpretar(
         if ex.codigo_corrigido is not None and not ex.codigo_corrigido.strip():
             ex = ex.model_copy(update={"codigo_corrigido": None})
         if ex.codigo_corrigido is not None:
-            motivo = _validar_codigo(ex, trechos.get(ex.id_achado)) if versao_prompt == "v2" else "prompt v1"
+            motivo = _validar_codigo(ex, trechos.get(ex.id_achado)) if com_codigo else "prompt v1"
             if motivo:  # a explicação fica; só o código é descartado
                 rejeitadas.append(f"código corrigido de {ex.id_achado} descartado: {motivo}")
-                ex = ex.model_copy(update={"codigo_corrigido": None, "linha_inicio": None, "linha_fim": None})
+                ex = ex.model_copy(update={"codigo_corrigido": None, "linha_inicio": None, "linha_fim": None,
+                                           "imports": []})
+        if ex.codigo_corrigido is None and ex.imports:
+            ex = ex.model_copy(update={"imports": []})  # sem código, imports não têm onde ir
+        if ex.imports:
+            validos, invalidos = _normalizar_imports(ex.imports)
+            rejeitadas.extend(f"import inválido em {ex.id_achado} descartado: {i!r}" for i in invalidos)
+            ex = ex.model_copy(update={"imports": validos})
+        if ex.codigo_corrigido:
+            avisos.extend(f"{ex.id_achado}: {a}" for a in _avisos_codigo(ex))
         aceitas.append(ex)
     faltando = ids - vistos
     status = "ok" if not rejeitadas and not faltando else "parcial"
     if faltando:
         rejeitadas.append(f"sem explicação para: {', '.join(sorted(faltando))}")
-    return Interpretacao(status=status, explicacoes=aceitas, rejeitadas=rejeitadas, **base)
+    return Interpretacao(status=status, explicacoes=aceitas, rejeitadas=rejeitadas, avisos=avisos, **base)
 
 
 def mensagem_para_pessoa(erro: str | None) -> str:

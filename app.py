@@ -8,7 +8,7 @@ import streamlit as st
 
 from src.cache_ia import com_cache
 from src.config import carregar_env
-from src.correcao import aplicar, diff
+from src.correcao import aplicar, com_imports, diff
 from src.entrada import EntradaInvalida, abrir_relatorio_salvo, adicionar, analisar_textos, ler_zip
 from src.leitor_achados import data_legivel
 from src.interpretador_ia import cliente_do_provedor, cliente_reserva, interpretar, mensagem_para_pessoa
@@ -261,16 +261,22 @@ if rel:
                         st.markdown(f"**Código corrigido sugerido pela IA** (substitui as linhas {e.linha_inicio} a "
                                     f"{e.linha_fim}; **não verificado**):")
                         st.code(e.codigo_corrigido, language="java")
+                        if e.imports:
+                            st.caption("Acrescente no topo do arquivo: " +
+                                       " ".join(f"`import {i};`" for i in e.imports))
                     elif e.codigo_corrigido:
                         st.markdown(f"**Código corrigido sugerido pela IA** (linhas {e.linha_inicio} a "
                                     f"{e.linha_fim}). Sugestão **não verificada**: não foi compilada nem "
                                     "analisada de novo pelo scanner. Revise antes de usar.")
                         try:
-                            corrigido = aplicar(codigos[arq_x], e.linha_inicio, e.linha_fim, e.codigo_corrigido)
+                            corrigido = com_imports(aplicar(codigos[arq_x], e.linha_inicio, e.linha_fim,
+                                                            e.codigo_corrigido), e.imports)
                             st.code(diff(codigos[arq_x], corrigido, arq_x), language="diff")
                         except ValueError:
                             st.code(e.codigo_corrigido, language="java")
         if interp:
+            for m in interp.avisos:
+                st.warning(f"Atenção na correção sugerida: {m}")
             for m in interp.rejeitadas:
                 st.caption(f"Rejeitado/pendente na resposta da IA: {m}")
     with aba_tab:

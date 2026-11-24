@@ -1,0 +1,13 @@
+{
+  "id": "F-0011",
+  "linha_inicio": 27,
+  "linha_fim": 31,
+  "imports": [
+    "java.nio.ByteBuffer",
+    "java.security.SecureRandom",
+    "javax.crypto.spec.GCMParameterSpec"
+  ],
+  "regra": "CRYPTO001",
+  "arquivo_original": "util/SecurityUtils.java",
+  "codigo_corrigido": "        KeyGenerator keyGen = KeyGenerator.getInstance(\"AES\");\n        keyGen.init(256);\n        SecretKey key = keyGen.generateKey();\n        // IV (nonce) de 12 bytes, aleatório e novo a cada cifragem; tag de autenticação de 128 bits\n        byte[] iv = new byte[12];\n        new SecureRandom().nextBytes(iv);\n        GCMParameterSpec gcmSpec = new GCMParameterSpec(128, iv);\n        Cipher cipher = Cipher.getInstance(\"AES/GCM/NoPadding\");\n        cipher.init(Cipher.ENCRYPT_MODE, key, gcmSpec);\n        byte[] cifrado = cipher.doFinal(data);\n        // o IV não é secreto, mas é necessário para decifrar: vai junto, no início do resultado\n        return ByteBuffer.allocate(iv.length + cifrado.length).put(iv).put(cifrado).array();"
+}

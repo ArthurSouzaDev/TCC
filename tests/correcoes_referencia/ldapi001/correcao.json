@@ -1,0 +1,9 @@
+{
+  "id": "F-0007",
+  "linha_inicio": 13,
+  "linha_fim": 14,
+  "imports": [],
+  "regra": "LDAPI001",
+  "arquivo_original": "service/DirectoryService.java",
+  "codigo_corrigido": "        String uid = request.getParameter(\"uid\");\n        if (uid == null || uid.isEmpty()) {\n            throw new IllegalArgumentException(\"uid obrigatório\");\n        }\n        // escape de filtro LDAP pela RFC 4515 (código hexadecimal de cada caractere especial)\n        StringBuilder safeUid = new StringBuilder();\n        for (char c : uid.toCharArray()) {\n            switch (c) {\n                case '\\\\': safeUid.append(\"\\\\5c\"); break;\n                case '*': safeUid.append(\"\\\\2a\"); break;\n                case '(': safeUid.append(\"\\\\28\"); break;\n                case ')': safeUid.append(\"\\\\29\"); break;\n                case '\\0': safeUid.append(\"\\\\00\"); break;\n                default: safeUid.append(c);\n            }\n        }\n        String searchFilter = \"(uid=\" + safeUid + \")\";"
+}

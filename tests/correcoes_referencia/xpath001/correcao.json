@@ -1,0 +1,9 @@
+{
+  "id": "F-0008",
+  "linha_inicio": 12,
+  "linha_fim": 16,
+  "imports": [],
+  "regra": "XPATH001",
+  "arquivo_original": "service/XmlConfigService.java",
+  "codigo_corrigido": "        String username = request.getParameter(\"user\");\n        String password = request.getParameter(\"pass\");\n        if (username == null || password == null) {\n            throw new IllegalArgumentException(\"Usuário e senha obrigatórios\");\n        }\n        XPath xpath = XPathFactory.newInstance().newXPath();\n        // variáveis XPath ($u, $p): a entrada nunca entra no texto da expressão\n        xpath.setXPathVariableResolver(nome -> {\n            switch (nome.getLocalPart()) {\n                case \"u\": return username;\n                case \"p\": return password;\n                default: return null;\n            }\n        });\n        return xpath.evaluate(\"/users/user[@name=$u and @password=$p]/role/text()\", configDoc);"
+}

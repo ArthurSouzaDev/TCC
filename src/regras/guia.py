@@ -17,8 +17,11 @@ GUIA = {
         resumo="Entrada do usuário é escrita na resposta HTML sem escape.",
         significado="Um valor vindo da requisição é escrito na página sem escape. Um atacante pode injetar um "
                     "script que roda no navegador de outros usuários.",
-        como_corrigir="Escape a saída conforme o contexto (ex.: Encode.forHtml do OWASP Java Encoder) ou use um "
-                      "mecanismo de template que escape automaticamente.",
+        como_corrigir="Escape a saída conforme o contexto antes de escrevê-la no HTML: troque &, <, >, \" e ' pelas "
+                      "entidades (&amp; &lt; &gt; &quot; &#x27;), em Java puro ou com uma biblioteca já declarada no "
+                      "projeto (ex.: OWASP Java Encoder), ou use um template que escape automaticamente.",
+        diretriz_ia="Escape em Java puro, sem biblioteca externa: se o valor for null, use \"\"; depois troque, nesta "
+                    "ordem, & por &amp;, < por &lt;, > por &gt;, \" por &quot; e ' por &#x27;.",
         referencia="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"),
     "CMDI001": dict(
         tipo="fluxo", owasp="A03:2021 Injeção",
@@ -26,7 +29,11 @@ GUIA = {
         significado="Um valor vindo da requisição chega a um comando do sistema operacional. Um atacante pode "
                     "executar comandos no servidor.",
         como_corrigir="Evite montar comandos com a entrada. Se for inevitável, use ProcessBuilder com argumentos "
-                      "separados e aceite só valores de uma lista permitida.",
+                      "separados e aceite só valores de uma lista permitida (recusando valor nulo e valor que comece "
+                      "com '-', que seria lido como opção do comando).",
+        diretriz_ia="Verifique null ANTES de qualquer método no valor. Aceite só uma lista permitida (ex.: regex de "
+                    "caracteres seguros, com tamanho máximo) e recuse valor que comece com '-'. Use ProcessBuilder "
+                    "com o comando e cada argumento separados; nunca concatene a entrada num texto de comando.",
         referencia="https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"),
     "PATH001": dict(
         tipo="fluxo", owasp="A01:2021 Quebra de controle de acesso",
@@ -34,21 +41,35 @@ GUIA = {
         significado="Um valor vindo da requisição monta o caminho de um arquivo. Com '../', um atacante pode "
                     "ler ou gravar arquivos fora da pasta prevista.",
         como_corrigir="Não use a entrada como caminho: mapeie um identificador para arquivos permitidos, ou "
-                      "normalize o caminho e confira que ele continua dentro da pasta base.",
+                      "recuse valor nulo, resolva o caminho canônico e confira que ele começa com o caminho "
+                      "canônico da pasta base seguido do separador (File.separator), para evitar o desvio por "
+                      "prefixo (ex.: /uploads_malicioso).",
+        diretriz_ia="Verifique null (e vazio) antes. Monte o arquivo com new File(pastaBase, nome) e compare "
+                    "arquivo.getCanonicalPath() com pastaBase.getCanonicalPath() + File.separator usando startsWith; "
+                    "comparar com o texto da pasta sem o separador deixa passar /pasta_maliciosa.",
         referencia="https://owasp.org/www-community/attacks/Path_Traversal"),
     "LDAPI001": dict(
         tipo="fluxo", owasp="A03:2021 Injeção",
         resumo="Entrada do usuário chega ao filtro de uma busca LDAP.",
         significado="Um valor vindo da requisição entra num filtro de busca LDAP. Um atacante pode mudar o "
                     "filtro e obter dados de outros usuários.",
-        como_corrigir="Escape os caracteres especiais de filtro LDAP na entrada ou aceite só valores de uma lista permitida.",
+        como_corrigir="Recuse valor nulo e escape os caracteres especiais do filtro LDAP pela RFC 4515 (\\ -> \\5c, "
+                      "* -> \\2a, ( -> \\28, ) -> \\29, NUL -> \\00), ou passe o valor como argumento do filtro "
+                      "(\"(uid={0})\" com filterArgs), ou aceite só valores de uma lista permitida.",
+        diretriz_ia="Verifique null (e vazio) antes de usar o valor. Escape pela RFC 4515 com códigos hexadecimais: "
+                    "\\ vira \\5c, * vira \\2a, ( vira \\28, ) vira \\29 e o caractere NUL vira \\00 (troque "
+                    "a barra primeiro, ou percorra caractere a caractere com StringBuilder).",
         referencia="https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html"),
     "XPATH001": dict(
         tipo="fluxo", owasp="A03:2021 Injeção",
         resumo="Entrada do usuário chega a uma expressão XPath.",
         significado="Um valor vindo da requisição entra numa expressão XPath. Um atacante pode mudar a consulta "
                     "ao XML e ler dados que não deveria.",
-        como_corrigir="Use variáveis XPath (XPathVariableResolver) em vez de concatenar a entrada, ou valide a entrada.",
+        como_corrigir="Use variáveis XPath ($nome na expressão, resolvidas por um XPathVariableResolver) em vez de "
+                      "concatenar a entrada, recusando valores nulos.",
+        diretriz_ia="Use variáveis na expressão ($u, $p) e implemente o XPathVariableResolver no próprio código, como "
+                    "lambda (nome -> ...) que olha nome.getLocalPart() e devolve o valor; não referencie classe "
+                    "auxiliar que não existe no trecho. Verifique null antes.",
         referencia="https://owasp.org/www-community/attacks/XPATH_Injection"),
     "TRUST001": dict(
         tipo="fluxo", owasp="A04:2021 Design inseguro",
@@ -77,7 +98,14 @@ GUIA = {
         resumo="Algoritmo ou modo fraco (DES, ECB...) em Cipher.getInstance.",
         significado="O código usa um algoritmo ou modo de criptografia fraco (como DES ou ECB), que pode ser "
                     "quebrado ou revelar padrões dos dados.",
-        como_corrigir="Use AES em modo autenticado (AES/GCM/NoPadding) com chave de tamanho adequado.",
+        como_corrigir="Use AES em modo autenticado (AES/GCM/NoPadding) com chave de tamanho adequado e um IV (nonce) "
+                      "de 12 bytes gerado por SecureRandom a cada cifragem, passado em GCMParameterSpec(128, iv); "
+                      "guarde o IV junto com o texto cifrado (ele não é secreto) para decifrar.",
+        diretriz_ia="Para AES/GCM/NoPadding: gere um IV novo de 12 bytes com java.security.SecureRandom, crie "
+                    "javax.crypto.spec.GCMParameterSpec(128, iv) e chame cipher.init(Cipher.ENCRYPT_MODE, chave, spec). "
+                    "Inclua no intervalo substituído a linha do cipher.init e devolva o IV junto com o cifrado. Chame "
+                    "cipher.doFinal UMA vez e guarde o resultado numa variável: cifrar de novo com o mesmo IV lança "
+                    "IllegalStateException no GCM. Liste os imports.",
         referencia="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"),
     "COOKIE001": dict(
         tipo="padrão", owasp="A05:2021 Configuração incorreta de segurança",

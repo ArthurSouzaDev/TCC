@@ -288,9 +288,11 @@ A chave precisa ser de um projeto/conta com acesso à API; uma chave de projeto 
 
 Na interface, quando não há achado, o botão "Pedir explicação" fica desabilitado (a IA não tem o que explicar).
 
-### 5.3 Código corrigido pela IA (prompt v2)
+### 5.3 Código corrigido pela IA (prompt v2; v3 desde 19/11/2026)
 
 Desde 16/11/2026 (issue #46), a explicação pedida na interface usa o **prompt v2**: para cada achado, a IA recebe o trecho do código e devolve a explicação, uma correção resumida e o **código corrigido**. No cartão do achado aparece o diff (linhas removidas com `-`, novas com `+`); na planilha `achados.csv`, a coluna "Código corrigido pela IA (não verificado)". O código **não é compilado nem verificado**: revise antes de usar (ver `limitacoes.md`, 4.4).
+
+Desde 19/11/2026 o padrão é o **prompt v3**: além do v2, exige código que compile no Java 17 só com a API padrão (sem bibliotecas externas nem classes inexistentes), verificação de `null` nas entradas, validações que falham fechadas e a lista de `imports`; cada regra envia uma diretriz própria. Os imports entram no diff e na coluna "Imports necessários (IA)" do CSV; quando o código usa um pacote fora da plataforma Java (ex.: `org.owasp.encoder`), aparece um aviso. Correções de referência e o piloto real: [`correcoes_referencia.md`](correcoes_referencia.md).
 
 Piloto com a IA real, numa única requisição (6 exemplos: SQLI, CMDI, XSS, HASH, CRYPTO e COOKIE):
 

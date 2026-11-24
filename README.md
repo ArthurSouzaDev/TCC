@@ -122,7 +122,7 @@ Projeto de TCC 1 de Arthur Souza. Entrega prevista para **15/12/2026**.
 | Esquemas e validação | Pydantic | Implementado |
 | Interface | Streamlit (local) | Implementado |
 | Formatos de saída | JSON (relatório técnico completo); CSV para Excel: `relatorio.csv` (relatório completo, em seções) e `achados.csv` (tabela de triagem e correção) | Implementado |
-| IA para interpretação | Gemini via `google-genai` (provedor padrão, escolhido em `LLM_PROVIDER`; `nenhum` desliga a IA); modelo em `GEMINI_MODEL` e reserva em `GEMINI_MODEL_RESERVA`; **desde 19/11/2026: `gemini-3.5-flash-lite`, reserva `gemini-3.1-flash-lite`** (a revisão #15 usou `gemini-3.5-flash`) | Implementado; 15 de 20 explicações da revisão geradas (prompt v1). Código corrigido (prompt v2, 16/11/2026): implementado e testado com IA simulada; sem resultado real ainda (créditos, #25) |
+| IA para interpretação | Gemini via `google-genai` (provedor padrão, escolhido em `LLM_PROVIDER`; `nenhum` desliga a IA); modelo em `GEMINI_MODEL` e reserva em `GEMINI_MODEL_RESERVA`; **desde 19/11/2026: `gemini-3.5-flash-lite`, reserva `gemini-3.1-flash-lite`** (a revisão #15 usou `gemini-3.5-flash`) | Implementado; 15 de 20 explicações da revisão geradas (prompt v1). Código corrigido: prompt v2 (16/11/2026) e v3 (19/11/2026, compilável, null-safety, imports; ver docs/correcoes_referencia.md); piloto real do v3 em 19/11 cumpriu os requisitos nos 6 casos auditados, com um erro de execução (doFinal duplicado) corrigido na diretriz |
 | Testes | pytest | Implementado |
 | Versionamento | Git | Implementado |
 | Dados de avaliação | OWASP Benchmark Java, commit fixado, filtro por CWE de cada regra | Implementado |
@@ -169,7 +169,7 @@ TCC/
 │   ├── schemas.py                   # modelos Pydantic do relatório e da explicação
 │   ├── relatorio.py                 # exportação: relatorio.json, relatorio.csv (completo) e achados.csv (triagem)
 │   ├── entrada.py                   # entrada da interface: vários .java ou .zip, com nomes originais
-│   ├── interpretador_ia.py          # pede à IA explicação e código corrigido (prompt v2; v1 na revisão) e valida a resposta
+│   ├── interpretador_ia.py          # pede à IA explicação e código corrigido (prompt v3; v1 na revisão) e valida a resposta
 │   ├── correcao.py                  # aplica a correção da IA numa cópia do texto e gera o diff
 │   ├── cache_ia.py                  # cache local das respostas da IA (F5 não gasta outra requisição)
 │   ├── leitor_achados.py            # lê, filtra e grava o achados.csv (página Leitor de achados)
