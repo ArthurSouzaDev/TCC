@@ -207,6 +207,7 @@ TCC/
 │   └── tmp/                                    # saídas de teste (fora do Git)
 │
 └── docs/
+    ├── documentacao.md / .pdf       # documentação resumida: como o projeto funciona e como executar
     ├── como_executar.md             # guia passo a passo (instalação, CLI, interface, IA, Benchmark)
     ├── limitacoes.md                # limitações: scanner, regras, IA (cota e prompt), avaliação e interface
     ├── pendencias.md                # o que falta fazer, decidir ou verificar (motor, JDK, IA, fases, texto)
