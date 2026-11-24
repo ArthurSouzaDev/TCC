@@ -1,0 +1,9 @@
+{
+  "id": "F-0006",
+  "linha_inicio": 24,
+  "linha_fim": 27,
+  "imports": [],
+  "regra": "XSS001",
+  "arquivo_original": "controller/UserController.java",
+  "codigo_corrigido": "        String displayName = request.getParameter(\"displayName\");\n        // escape HTML em Java puro (sem biblioteca externa); '&' primeiro para não escapar duas vezes\n        String safeName = displayName == null ? \"\" : displayName\n                .replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\")\n                .replace(\"\\\"\", \"&quot;\").replace(\"'\", \"&#x27;\");\n        response.setContentType(\"text/html;charset=UTF-8\");\n        PrintWriter out = response.getWriter();\n        out.println(\"<div class='banner'>Bem-vindo, \" + safeName + \"!</div>\");"
+}

@@ -32,7 +32,8 @@ RESULTADO = {
 # Ordem pensada para "o que preciso corrigir" (19/11/2026): onde, o código, a correção (IA e orientação fixa) e o
 # acompanhamento primeiro; detalhes técnicos no fim. Os nomes das colunas não mudaram.
 COLUNAS_ACHADOS = ["ID", "Vulnerabilidade", "Arquivo", "Linha", "Código na linha", "Por que foi sinalizado",
-                   "Correção sugerida pela IA", "Código corrigido pela IA (não verificado)", "Explicação da IA",
+                   "Correção sugerida pela IA", "Código corrigido pela IA (não verificado)",
+                   "Imports necessários (IA)", "Explicação da IA",
                    "Como corrigir", "Situação", "Responsável", "Observações",
                    "Categoria OWASP Top 10", "Regra", "CWE", "Método", "Todas as linhas", "Evidência", "Fonte",
                    "Destino", "Caminho do dado", "O que significa", "Referência"]
@@ -82,6 +83,7 @@ def linhas_achados(rel: RelatorioExecucao, codigos: dict[str, str] | None = None
                 "Explicação da IA": explic[x.id].explicacao if x.id in explic else "",
                 "Correção sugerida pela IA": (explic[x.id].correcao_sugerida or "") if x.id in explic else "",
                 "Código corrigido pela IA (não verificado)": _codigo_ia(explic.get(x.id)),
+                "Imports necessários (IA)": ", ".join(explic[x.id].imports) if x.id in explic else "",
                 "Situação": SITUACAO_INICIAL, "Responsável": "", "Observações": "",
             })
     return linhas
@@ -147,7 +149,8 @@ def plano_de_correcao(rel: RelatorioExecucao, codigos: dict[str, str] | None = N
             codigo_corrigido=e.codigo_corrigido if e else None,
             substitui_linhas=f"{e.linha_inicio} a {e.linha_fim}" if e and e.codigo_corrigido else None,
             explicacao_ia=e.explicacao if e else None, orientacao_da_regra=l["Como corrigir"],
-            origem_da_sugestao=f"IA ({interp.modelo}), não verificada" if e else "orientação fixa da regra"))
+            origem_da_sugestao=f"IA ({interp.modelo}), não verificada" if e else "orientação fixa da regra",
+            imports_necessarios=list(e.imports) if e else []))
     return itens
 
 
@@ -249,7 +252,8 @@ def exportar_csv(rel: RelatorioExecucao, caminho: Path, codigos: dict[str, str] 
                          *((("Modelo principal falhou (resposta do reserva)", interp.falha_modelo_principal),)
                            if interp.falha_modelo_principal else ()), ("Versão do prompt", interp.versao_prompt), ("Status", interp.status), ("Tempo (s)", interp.tempo_s),
                          ("Tentativas", interp.tentativas), ("Erro", interp.erro or ""),
-                         *(("Rejeitado/pendente", m) for m in interp.rejeitadas)])
+                         *(("Rejeitado/pendente", m) for m in interp.rejeitadas),
+                         *(("Aviso", m) for m in interp.avisos)])
             w.writerow(["Observação", "As explicações estão na seção ACHADOS. A IA não cria nem altera achados."])
 
 

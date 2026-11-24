@@ -68,6 +68,9 @@ O ciclo **corrigir → verificar** (#50) aplica a correção da IA numa cópia, 
 - [ ] **Cota:** chave gratuita com 20 requisições/dia e 5/minuto. Um pedido de explicação com o prompt v2 leva de 1 a 2 minutos. Alternativa em configuração: créditos do Google Cloud (provedor `vertex`, ainda **não validado**: falta `gcloud` e login). Issue **#25**.
 - [ ] **Revisão humana das explicações:** 15 de 20 geradas (prompt v1); faltam 5 (casos 02, 09, 12, 18 e 19) e **a classificação humana de todas** (fidelidade, correção técnica, informação inventada, clareza). Issue **#15**.
 - [ ] **Revisão humana do código corrigido** (prompt v2): nenhuma correção foi revisada por uma pessoa. Entra na fase **#48**.
+- [x] **Auditoria das correções da IA (19/11):** prompt v3 e correções de referência dos 6 casos (`correcoes_referencia.md`).
+- [ ] **Confirmar o reforço do v3 com a IA real** (`doFinal` uma vez no CRYPTO001): a requisição de 19/11 recebeu 503 nos dois modelos. Rodar `resultados/tmp/piloto_v3.py` (fora do Git) ou pedir a explicação na interface.
+- [ ] **Compilar as correções de referência** quando houver JDK (#50); hoje só a sintaxe é verificada.
 - [x] **Modelo no `.env`:** desde 19/11, `GEMINI_MODEL=gemini-3.5-flash-lite` e `GEMINI_MODEL_RESERVA=gemini-3.1-flash-lite` (alinhado ao outro projeto do autor).
 - [ ] **Testar a reserva com a API real:** só foi verificada com modelos simulados; confirmar que os dois nomes de modelo são aceitos pela chave.
 - [ ] **Sobrecarga do Google (503/504):** em 18/11 até um pedido mínimo falhou em 4 modelos. Há nova tentativa com espera (10 s e 30 s) em 503, mas não há solução do nosso lado; na banca, usar o cache ou "Abrir relatório salvo".

@@ -41,3 +41,22 @@ def diff(original: str, corrigido: str, nome: str = "arquivo.java") -> str:
         original.splitlines(keepends=True), corrigido.splitlines(keepends=True),
         fromfile=f"a/{nome}", tofile=f"b/{nome}", n=2,
     ))
+
+
+def com_imports(codigo: str, imports: list[str]) -> str:
+    """Código com os `import` que faltam, logo depois do último import (ou do `package`, ou no início).
+
+    `imports` no formato "java.security.SecureRandom" (sem `import` nem `;`). Os já presentes não se repetem;
+    o texto original não é modificado."""
+    linhas = codigo.splitlines(keepends=True)
+    quebra = "\r\n" if linhas and linhas[0].endswith("\r\n") else "\n"
+    presentes = {l.strip().removeprefix("import").strip().rstrip(";").strip()
+                 for l in linhas if l.lstrip().startswith("import ")}
+    novos = [f"import {i};{quebra}" for i in dict.fromkeys(imports) if i not in presentes]
+    if not novos:
+        return codigo
+    pos = 0
+    for n, l in enumerate(linhas):
+        if l.lstrip().startswith(("import ", "package ")):
+            pos = n + 1
+    return "".join(linhas[:pos] + novos + linhas[pos:])

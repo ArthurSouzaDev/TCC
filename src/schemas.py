@@ -74,6 +74,7 @@ class ItemCorrecao(Modelo):
     explicacao_ia: str | None = None
     orientacao_da_regra: str
     origem_da_sugestao: str  # "IA (<modelo>), não verificada" | "orientação fixa da regra"
+    imports_necessarios: list[str] = []  # acrescentar no topo do arquivo junto com o codigo_corrigido
 
 
 class RelatorioExecucao(Modelo):
@@ -110,6 +111,9 @@ class Explicacao(Modelo):
     codigo_corrigido: str | None = None
     linha_inicio: int | None = None
     linha_fim: int | None = None
+    # Prompt v3 (19/11/2026): classes fora de java.lang que o código novo usa, em nome completo
+    # ("java.security.SecureRandom"). A interface acrescenta as que faltam no topo do arquivo, no diff.
+    imports: list[str] = []
 
 
 class RespostaIA(Modelo):
@@ -132,7 +136,10 @@ class Interpretacao(Modelo):
     saida_bruta: str = ""
     # "v1": prompt original (SQL Injection, só explicação; usado na revisão da IA, #15).
     # "v2": 11 regras, com trecho do código e código corrigido (#46). Gravações antigas são v1.
+    # "v3" (19/11/2026): v2 + exigências de compilação (JDK 17 puro, imports, null-safety) e diretriz por regra.
     versao_prompt: str = "v1"
+    # Avisos sobre o código sugerido que não invalidam a resposta (ex.: depende de biblioteca fora do JDK). v3.
+    avisos: list[str] = []
     # Modelo reserva (GEMINI_MODEL_RESERVA, 19/11/2026): quando o principal falha e a reserva responde, `modelo` é o
     # da reserva e aqui fica "<modelo principal>: <erro>". None quando o principal respondeu ou não há reserva.
     falha_modelo_principal: str | None = None

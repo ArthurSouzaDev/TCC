@@ -1,0 +1,9 @@
+{
+  "id": "F-0004",
+  "linha_inicio": 11,
+  "linha_fim": 12,
+  "imports": [],
+  "regra": "CMDI001",
+  "arquivo_original": "controller/SystemController.java",
+  "codigo_corrigido": "        String targetHost = request.getParameter(\"host\");\n        // nulo, caracteres fora da lista permitida ou início com '-' (seria lido como opção do ping): recusa\n        if (targetHost == null || !targetHost.matches(\"[a-zA-Z0-9.-]{1,253}\") || targetHost.startsWith(\"-\")) {\n            throw new IllegalArgumentException(\"Host inválido\");\n        }\n        return new ProcessBuilder(\"ping\", \"-c\", \"1\", targetHost).start();"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "F-0003",
+  "linha_inicio": 13,
+  "linha_fim": 15,
+  "imports": [],
+  "regra": "PATH001",
+  "arquivo_original": "controller/DocumentController.java",
+  "codigo_corrigido": "        String reportName = request.getParameter(\"file\");\n        if (reportName == null || reportName.isEmpty()) {\n            throw new IllegalArgumentException(\"Nome do relatório obrigatório\");\n        }\n        File baseDir = new File(\"/var/www/uploads\");\n        File reportFile = new File(baseDir, reportName);\n        // o separador no fim impede o desvio por prefixo (ex.: /var/www/uploads_malicioso)\n        String basePath = baseDir.getCanonicalPath() + File.separator;\n        if (!reportFile.getCanonicalPath().startsWith(basePath)) {\n            throw new SecurityException(\"Acesso fora do diretório permitido\");\n        }\n        return new FileInputStream(reportFile);"
+}

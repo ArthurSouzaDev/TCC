@@ -129,6 +129,9 @@ with aba_um:
                 st.markdown("**Correção sugerida pela IA** " +
                             (f"({intervalo.strip('[]')})" if intervalo else ""))
                 st.code(codigo, language="java")
+                if d.get("Imports necessários (IA)"):
+                    st.caption("Acrescente no topo do arquivo: " + " ".join(
+                        f"`import {i.strip()};`" for i in d["Imports necessários (IA)"].split(",")))
                 st.caption("⚠️ Sugestão **não verificada**: não foi compilada nem testada. Revise antes de usar.")
             else:
                 st.markdown("**Como corrigir**")

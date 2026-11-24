@@ -55,8 +55,8 @@ def test_v1_descarta_codigo_e_registra_versao():
 
 
 def test_versao_desconhecida():
-    with pytest.raises(ValueError, match="v3"):
-        montar_prompt(analisar_pasta(SQLI), "v3")
+    with pytest.raises(ValueError, match="v9"):
+        montar_prompt(analisar_pasta(SQLI), "v9")
 
 
 # --- prompt v2 ---
@@ -86,7 +86,7 @@ def test_v2_usa_codigo_em_memoria_quando_o_arquivo_nao_existe():
 def test_codigo_corrigido_valido_e_aceito():
     rel = analisar_pasta(SQLI)
     r = interpretar(rel, responder({"id_achado": "F-0001", **CORRECAO_SQLI}), "fake")
-    assert r.status == "ok" and r.versao_prompt == "v2"
+    assert r.status == "ok" and r.versao_prompt == "v3"
     e = r.explicacoes[0]
     assert (e.linha_inicio, e.linha_fim) == (6, 9) and "prepareStatement" in e.codigo_corrigido
 
